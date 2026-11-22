@@ -137,7 +137,7 @@ export const slides = [
         },
         {
           heading: 'xAI',
-          points: ['**Grok 4.7** $2 / $6', '**Grok Build** $1 / $2'],
+          points: ['**Grok 4.7** $2 / $6'],
         },
       ],
     },
@@ -319,13 +319,13 @@ OpenAI(base_url="https://api.x.ai/v1").responses.create(...)`,
       code: `420,000 messages a month (1,000 people, 20 messages a working day)
 
 z-ai/glm-5.3-flash            $    31.72   China   open weights
+deepseek/deepseek-v4.1-flash  $    48.11   China   open weights
 openai/gpt-6-luna             $   105.00   USA
 qwen/qwen3.8-flash            $   133.98   China   open weights
-deepseek/deepseek-v4.1-flash  $   289.80   China   open weights
 anthropic/claude-opus-5.5     $ 4,200.00   USA
 openai/gpt-6-astra            $10,500.00   USA`,
       highlights: [
-        'Prices checked 10 November 2026 — see `data/prices.json`',
+        'Prices checked 22 November 2026 — see `data/prices.json`',
         'From the `price-calculator` playground',
       ],
     },

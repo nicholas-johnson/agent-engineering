@@ -1,5 +1,5 @@
 {
-  "checked": "2026-11-10",
+  "checked": "2026-11-22",
   "source": "https://openrouter.ai/api/v1/models",
   "models": [
     {
@@ -192,27 +192,12 @@
     },
     {
       "id": "x-ai/grok-4.7",
-      "name": "SpaceXAI: Grok 4.7",
+      "name": "SpaceXSI: Grok 4.7",
       "lab": "xAI",
       "country": "USA",
       "input_per_million": 2.0,
       "output_per_million": 6.0,
       "context_window": 500000,
-      "open_weights": false,
-      "inputs": [
-        "text",
-        "image",
-        "file"
-      ]
-    },
-    {
-      "id": "x-ai/grok-build-0.1",
-      "name": "SpaceXAI: Grok Build 0.1",
-      "lab": "xAI",
-      "country": "USA",
-      "input_per_million": 1.0,
-      "output_per_million": 2.0,
-      "context_window": 256000,
       "open_weights": false,
       "inputs": [
         "text",
@@ -275,8 +260,8 @@
       "name": "DeepSeek: DeepSeek V4 Pro 0813",
       "lab": "DeepSeek",
       "country": "China",
-      "input_per_million": 0.111,
-      "output_per_million": 4.44,
+      "input_per_million": 1.32,
+      "output_per_million": 3.96,
       "context_window": 1048576,
       "open_weights": true,
       "inputs": [
@@ -288,8 +273,8 @@
       "name": "DeepSeek: DeepSeek V4.1 Flash",
       "lab": "DeepSeek",
       "country": "China",
-      "input_per_million": 0.3,
-      "output_per_million": 1.2,
+      "input_per_million": 0.0498,
+      "output_per_million": 0.1992,
       "context_window": 1048576,
       "open_weights": true,
       "inputs": [
@@ -332,8 +317,8 @@
       "name": "MoonshotAI: Kimi K3.1 Pro",
       "lab": "Moonshot (Kimi)",
       "country": "China",
-      "input_per_million": 2.0,
-      "output_per_million": 10.0,
+      "input_per_million": 0.2403,
+      "output_per_million": 8.4023,
       "context_window": 1048576,
       "open_weights": true,
       "inputs": [
@@ -401,14 +386,14 @@
       ]
     },
     {
-      "id": "baidu/ernie-5.5-flash-preview",
-      "name": "Baidu: ERNIE-5.5-Flash-Preview",
+      "id": "baidu/ernie-light-dt-1.0-intl",
+      "name": "Baidu: ERNIE-Light-DT-1.0",
       "lab": "Baidu",
       "country": "China",
-      "input_per_million": 0.28,
-      "output_per_million": 1.13,
+      "input_per_million": 1.13,
+      "output_per_million": 3.94,
       "context_window": 1024000,
-      "open_weights": true,
+      "open_weights": false,
       "inputs": [
         "text"
       ]
@@ -434,7 +419,7 @@
       "country": "China",
       "input_per_million": 0.435,
       "output_per_million": 0.87,
-      "context_window": 1050000,
+      "context_window": 1048576,
       "open_weights": true,
       "inputs": [
         "text",
@@ -479,7 +464,7 @@
       "input_per_million": 0.3,
       "output_per_million": 1.5,
       "context_window": 192000,
-      "open_weights": false,
+      "open_weights": true,
       "inputs": [
         "text",
         "image"
