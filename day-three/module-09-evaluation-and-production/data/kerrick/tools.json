@@ -1,0 +1,33 @@
+[
+  {
+    "type": "function",
+    "name": "run_sql",
+    "description": "Run one SQLite query on Kerrick's database and get the rows back, at most 50 of them.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {"type": "string", "description": "One SQLite query"}
+      },
+      "required": ["query"],
+      "additionalProperties": false
+    },
+    "strict": true
+  },
+  {
+    "type": "function",
+    "name": "settle_claim",
+    "description": "Settle an open warranty claim: approve it with a credit, reject it, or refer it to the warranty manager.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "claim_id": {"type": "string", "description": "For example C-1042"},
+        "decision": {"type": "string", "enum": ["approve", "reject", "refer"]},
+        "credit_gbp": {"type": "number", "description": "The credit in pounds: 0 if rejected, and the amount being asked for if referred"},
+        "reason": {"type": "string", "description": "Why, in one sentence"}
+      },
+      "required": ["claim_id", "decision", "credit_gbp", "reason"],
+      "additionalProperties": false
+    },
+    "strict": true
+  }
+]

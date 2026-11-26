@@ -1,0 +1,6 @@
+{
+  "name": "v1",
+  "about": "The assistant in use today: GPT-6.1 Terra with the full prompt",
+  "model": "gpt-6.1-terra",
+  "prompt": "prompt_v1.md"
+}

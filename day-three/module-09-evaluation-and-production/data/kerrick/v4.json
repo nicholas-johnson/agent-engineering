@@ -1,0 +1,7 @@
+{
+  "name": "v4",
+  "about": "Luna for most questions, Terra for claims, with v1's full prompt",
+  "model": "gpt-6-luna",
+  "claims_model": "gpt-6.1-terra",
+  "prompt": "prompt_v1.md"
+}

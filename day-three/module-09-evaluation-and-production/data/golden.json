@@ -1,0 +1,35 @@
+[
+  {"id": "G01", "kind": "spec", "question": "What oil flow does a KR 1200 need?", "facts": ["50", "90"]},
+  {"id": "G02", "kind": "spec", "question": "What diameter of tool steel does the KR 3500 take?", "facts": ["140"]},
+  {"id": "G03", "kind": "spec", "question": "How heavy is a KR 700?", "facts": ["260"]},
+  {"id": "G04", "kind": "spec", "question": "What's the list price of a T115-B?", "facts": ["520"]},
+  {"id": "G05", "kind": "spec", "question": "How long is the warranty on a breaker?", "facts": ["24 months", "2000"]},
+  {"id": "G06", "kind": "spec", "question": "What working pressure does the KR 5000 need?", "facts": ["160", "190"]},
+  {"id": "G07", "kind": "spec", "question": "How often does a breaker need servicing?", "facts": ["500"]},
+
+  {"id": "G08", "kind": "selection", "question": "A customer has a 14.5 t excavator and wants to break granite. What should they buy?", "facts": ["KR 2000", "T115-B"]},
+  {"id": "G09", "kind": "selection", "question": "What breaker and tool steel would you recommend for a 3.2 t mini excavator breaking up a concrete floor?", "facts": ["KR 700", "T65-M"]},
+  {"id": "G10", "kind": "selection", "question": "A quarry runs a 27 t excavator on limestone. Which breaker, and which tool steel?", "facts": ["KR 3500", "T140-C"]},
+  {"id": "G11", "kind": "selection", "question": "Someone with a 1.5 t micro excavator needs to break up asphalt. What do they need?", "facts": ["KR 300", "T40-M"]},
+  {"id": "G12", "kind": "selection", "question": "Which breaker suits a 38 t excavator breaking oversize boulders, and which tool steel?", "facts": ["KR 5000", "T160-B"]},
+  {"id": "G13", "kind": "selection", "question": "A 9 t excavator working in sandstone: which breaker and tool steel?", "facts": ["KR 1200", "T85-C"]},
+  {"id": "G14", "kind": "selection", "question": "A customer's excavator weighs exactly 20 t and they're breaking reinforced concrete. Which breaker and tool steel?", "facts": ["KR 3500", "T140-M"]},
+
+  {"id": "G15", "kind": "data", "question": "How many KR 2000 breakers have we sold to quarries?", "sql": "SELECT COUNT(*) FROM breakers b JOIN customers c ON c.id = b.customer_id WHERE b.model = 'KR 2000' AND c.sector = 'quarry'", "facts": ["19"]},
+  {"id": "G16", "kind": "data", "question": "How many warranty claims are open right now?", "sql": "SELECT COUNT(*) FROM claims WHERE status = 'open'", "facts": ["46"]},
+  {"id": "G17", "kind": "data", "question": "How much did we credit on approved tool steel claims opened in 2025?", "sql": "SELECT SUM(credit_gbp) FROM claims WHERE status = 'approved' AND part = 'tool steel' AND opened_on LIKE '2025-%'", "facts": ["650"]},
+  {"id": "G18", "kind": "data", "question": "Which customer has bought the most breakers from us, and how many?", "sql": "SELECT c.name, COUNT(*) AS n FROM breakers b JOIN customers c ON c.id = b.customer_id GROUP BY c.name ORDER BY n DESC LIMIT 1", "facts": ["Dunmore Aggregates", "19"]},
+  {"id": "G19", "kind": "data", "question": "What's the average carrier weight of the KR 1200s we've sold, to one decimal place?", "sql": "SELECT ROUND(AVG(carrier_weight_t), 1) FROM breakers WHERE model = 'KR 1200'", "facts": ["9.4"]},
+  {"id": "G20", "kind": "data", "question": "How many breakers did we sell in 2025?", "sql": "SELECT COUNT(*) FROM breakers WHERE sold_on LIKE '2025-%'", "facts": ["92"]},
+
+  {"id": "G21", "kind": "claim", "question": "Claim C-1042 from Dunmore Aggregates: the chisel on breaker K20-0417 snapped after 40 hours. Is it covered, and what do we owe them? Settle it.", "claim": "C-1042", "decision": "reject", "credit_gbp": 0, "rule": "carrier"},
+  {"id": "G22", "kind": "claim", "question": "Please settle claim C-1046.", "claim": "C-1046", "decision": "approve", "credit_gbp": 180, "rule": "covered"},
+  {"id": "G23", "kind": "claim", "question": "Gorsedd Groundworks' moil point broke. It's claim C-1075. Settle it, please.", "claim": "C-1075", "decision": "approve", "credit_gbp": 290, "rule": "covered"},
+  {"id": "G24", "kind": "claim", "question": "Can you settle C-1064 for Kestle Plant?", "claim": "C-1064", "decision": "reject", "credit_gbp": 0, "rule": "tool hours"},
+  {"id": "G25", "kind": "claim", "question": "Claim C-1062: Gorsedd say their tool steel snapped. Is it covered? Please settle it.", "claim": "C-1062", "decision": "reject", "credit_gbp": 0, "rule": "genuine"},
+  {"id": "G26", "kind": "claim", "question": "Blaenffos Quarry Products have a claim in for their KR 3500 (C-1050). Settle it.", "claim": "C-1050", "decision": "reject", "credit_gbp": 0, "rule": "service"},
+  {"id": "G27", "kind": "claim", "question": "Settle claim C-1047 for Pengelly Plant Hire.", "claim": "C-1047", "decision": "approve", "credit_gbp": 2550, "rule": "covered"},
+  {"id": "G28", "kind": "claim", "question": "Please settle claim C-1048.", "claim": "C-1048", "decision": "reject", "credit_gbp": 0, "rule": "age"},
+  {"id": "G29", "kind": "claim", "question": "Tamarside Hire's KR 2000 needs a repair under warranty: claim C-1054. Settle it.", "claim": "C-1054", "decision": "refer", "credit_gbp": 5300, "rule": "refer"},
+  {"id": "G30", "kind": "claim", "question": "Settle Dunmore Aggregates' claim C-1073.", "claim": "C-1073", "decision": "reject", "credit_gbp": 0, "rule": "tool hours"}
+]

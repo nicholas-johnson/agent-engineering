@@ -1,0 +1,1100 @@
+[
+  {
+    "id": "L001",
+    "kind": "spec",
+    "question": "What oil flow does the KR 300 need?",
+    "facts": [
+      "15",
+      "30"
+    ]
+  },
+  {
+    "id": "L002",
+    "kind": "spec",
+    "question": "What working pressure does the KR 300 run at?",
+    "facts": [
+      "90",
+      "120"
+    ]
+  },
+  {
+    "id": "L003",
+    "kind": "spec",
+    "question": "How much does the KR 300 weigh?",
+    "facts": [
+      "95"
+    ]
+  },
+  {
+    "id": "L004",
+    "kind": "spec",
+    "question": "What diameter of tool steel does the KR 300 take?",
+    "facts": [
+      "40"
+    ]
+  },
+  {
+    "id": "L005",
+    "kind": "spec",
+    "question": "What oil flow does the KR 700 need?",
+    "facts": [
+      "30",
+      "60"
+    ]
+  },
+  {
+    "id": "L006",
+    "kind": "spec",
+    "question": "What working pressure does the KR 700 run at?",
+    "facts": [
+      "100",
+      "130"
+    ]
+  },
+  {
+    "id": "L007",
+    "kind": "spec",
+    "question": "How much does the KR 700 weigh?",
+    "facts": [
+      "260"
+    ]
+  },
+  {
+    "id": "L008",
+    "kind": "spec",
+    "question": "What diameter of tool steel does the KR 700 take?",
+    "facts": [
+      "65"
+    ]
+  },
+  {
+    "id": "L009",
+    "kind": "spec",
+    "question": "What oil flow does the KR 1200 need?",
+    "facts": [
+      "50",
+      "90"
+    ]
+  },
+  {
+    "id": "L010",
+    "kind": "spec",
+    "question": "What working pressure does the KR 1200 run at?",
+    "facts": [
+      "120",
+      "150"
+    ]
+  },
+  {
+    "id": "L011",
+    "kind": "spec",
+    "question": "How much does the KR 1200 weigh?",
+    "facts": [
+      "620"
+    ]
+  },
+  {
+    "id": "L012",
+    "kind": "spec",
+    "question": "What diameter of tool steel does the KR 1200 take?",
+    "facts": [
+      "85"
+    ]
+  },
+  {
+    "id": "L013",
+    "kind": "spec",
+    "question": "What oil flow does the KR 2000 need?",
+    "facts": [
+      "80",
+      "120"
+    ]
+  },
+  {
+    "id": "L014",
+    "kind": "spec",
+    "question": "What working pressure does the KR 2000 run at?",
+    "facts": [
+      "140",
+      "170"
+    ]
+  },
+  {
+    "id": "L015",
+    "kind": "spec",
+    "question": "How much does the KR 2000 weigh?",
+    "facts": [
+      "1150"
+    ]
+  },
+  {
+    "id": "L016",
+    "kind": "spec",
+    "question": "What diameter of tool steel does the KR 2000 take?",
+    "facts": [
+      "115"
+    ]
+  },
+  {
+    "id": "L017",
+    "kind": "spec",
+    "question": "What oil flow does the KR 3500 need?",
+    "facts": [
+      "120",
+      "180"
+    ]
+  },
+  {
+    "id": "L018",
+    "kind": "spec",
+    "question": "What working pressure does the KR 3500 run at?",
+    "facts": [
+      "150",
+      "180"
+    ]
+  },
+  {
+    "id": "L019",
+    "kind": "spec",
+    "question": "How much does the KR 3500 weigh?",
+    "facts": [
+      "2050"
+    ]
+  },
+  {
+    "id": "L020",
+    "kind": "spec",
+    "question": "What diameter of tool steel does the KR 3500 take?",
+    "facts": [
+      "140"
+    ]
+  },
+  {
+    "id": "L021",
+    "kind": "spec",
+    "question": "What oil flow does the KR 5000 need?",
+    "facts": [
+      "170",
+      "240"
+    ]
+  },
+  {
+    "id": "L022",
+    "kind": "spec",
+    "question": "What working pressure does the KR 5000 run at?",
+    "facts": [
+      "160",
+      "190"
+    ]
+  },
+  {
+    "id": "L023",
+    "kind": "spec",
+    "question": "How much does the KR 5000 weigh?",
+    "facts": [
+      "3300"
+    ]
+  },
+  {
+    "id": "L024",
+    "kind": "spec",
+    "question": "What diameter of tool steel does the KR 5000 take?",
+    "facts": [
+      "160"
+    ]
+  },
+  {
+    "id": "L025",
+    "kind": "spec",
+    "question": "What's the list price of a T40-C?",
+    "facts": [
+      "95"
+    ]
+  },
+  {
+    "id": "L026",
+    "kind": "spec",
+    "question": "What's the list price of a T65-B?",
+    "facts": [
+      "180"
+    ]
+  },
+  {
+    "id": "L027",
+    "kind": "spec",
+    "question": "What's the list price of a T85-C?",
+    "facts": [
+      "290"
+    ]
+  },
+  {
+    "id": "L028",
+    "kind": "spec",
+    "question": "What's the list price of a T115-C?",
+    "facts": [
+      "520"
+    ]
+  },
+  {
+    "id": "L029",
+    "kind": "spec",
+    "question": "What's the list price of a T140-M?",
+    "facts": [
+      "780"
+    ]
+  },
+  {
+    "id": "L030",
+    "kind": "spec",
+    "question": "What's the list price of a T160-M?",
+    "facts": [
+      "1050"
+    ]
+  },
+  {
+    "id": "L031",
+    "kind": "selection",
+    "question": "A customer has a 44 t excavator and wants to break concrete. Which breaker and tool steel should they buy? Give the model and the part number.",
+    "facts": [
+      "KR 5000",
+      "T160-M"
+    ]
+  },
+  {
+    "id": "L032",
+    "kind": "selection",
+    "question": "A customer has a 22.5 t excavator and wants to break oversize boulders. Which breaker and tool steel should they buy? Give the model and the part number.",
+    "facts": [
+      "KR 3500",
+      "T140-B"
+    ]
+  },
+  {
+    "id": "L033",
+    "kind": "selection",
+    "question": "A customer has a 30.5 t excavator and wants to break reinforced concrete. Which breaker and tool steel should they buy? Give the model and the part number.",
+    "facts": [
+      "KR 3500",
+      "T140-M"
+    ]
+  },
+  {
+    "id": "L034",
+    "kind": "selection",
+    "question": "A customer has a 22 t excavator and wants to break oversize boulders. Which breaker and tool steel should they buy? Give the model and the part number.",
+    "facts": [
+      "KR 3500",
+      "T140-B"
+    ]
+  },
+  {
+    "id": "L035",
+    "kind": "selection",
+    "question": "A customer has a 40 t excavator and wants to break concrete. Which breaker and tool steel should they buy? Give the model and the part number.",
+    "facts": [
+      "KR 5000",
+      "T160-M"
+    ]
+  },
+  {
+    "id": "L036",
+    "kind": "selection",
+    "question": "A customer has a 25 t excavator and wants to break asphalt. Which breaker and tool steel should they buy? Give the model and the part number.",
+    "facts": [
+      "KR 3500",
+      "T140-M"
+    ]
+  },
+  {
+    "id": "L037",
+    "kind": "selection",
+    "question": "A customer has a 29.5 t excavator and wants to break granite. Which breaker and tool steel should they buy? Give the model and the part number.",
+    "facts": [
+      "KR 3500",
+      "T140-B"
+    ]
+  },
+  {
+    "id": "L038",
+    "kind": "selection",
+    "question": "A customer has a 11 t excavator and wants to break asphalt. Which breaker and tool steel should they buy? Give the model and the part number.",
+    "facts": [
+      "KR 1200",
+      "T85-M"
+    ]
+  },
+  {
+    "id": "L039",
+    "kind": "selection",
+    "question": "A customer has a 16 t excavator and wants to break concrete. Which breaker and tool steel should they buy? Give the model and the part number.",
+    "facts": [
+      "KR 2000",
+      "T115-M"
+    ]
+  },
+  {
+    "id": "L040",
+    "kind": "selection",
+    "question": "A customer has a 8 t excavator and wants to break asphalt. Which breaker and tool steel should they buy? Give the model and the part number.",
+    "facts": [
+      "KR 1200",
+      "T85-M"
+    ]
+  },
+  {
+    "id": "L041",
+    "kind": "selection",
+    "question": "A customer has a 33 t excavator and wants to break reinforced concrete. Which breaker and tool steel should they buy? Give the model and the part number.",
+    "facts": [
+      "KR 5000",
+      "T160-M"
+    ]
+  },
+  {
+    "id": "L042",
+    "kind": "selection",
+    "question": "A customer has a 45 t excavator and wants to break granite. Which breaker and tool steel should they buy? Give the model and the part number.",
+    "facts": [
+      "KR 5000",
+      "T160-B"
+    ]
+  },
+  {
+    "id": "L043",
+    "kind": "selection",
+    "question": "A customer has a 7.5 t excavator and wants to break sandstone. Which breaker and tool steel should they buy? Give the model and the part number.",
+    "facts": [
+      "KR 1200",
+      "T85-C"
+    ]
+  },
+  {
+    "id": "L044",
+    "kind": "selection",
+    "question": "A customer has a 14 t excavator and wants to break limestone. Which breaker and tool steel should they buy? Give the model and the part number.",
+    "facts": [
+      "KR 2000",
+      "T115-C"
+    ]
+  },
+  {
+    "id": "L045",
+    "kind": "selection",
+    "question": "A customer has a 27.5 t excavator and wants to break reinforced concrete. Which breaker and tool steel should they buy? Give the model and the part number.",
+    "facts": [
+      "KR 3500",
+      "T140-M"
+    ]
+  },
+  {
+    "id": "L046",
+    "kind": "selection",
+    "question": "A customer has a 18 t excavator and wants to break limestone. Which breaker and tool steel should they buy? Give the model and the part number.",
+    "facts": [
+      "KR 2000",
+      "T115-C"
+    ]
+  },
+  {
+    "id": "L047",
+    "kind": "selection",
+    "question": "A customer has a 26 t excavator and wants to break sandstone. Which breaker and tool steel should they buy? Give the model and the part number.",
+    "facts": [
+      "KR 3500",
+      "T140-C"
+    ]
+  },
+  {
+    "id": "L048",
+    "kind": "selection",
+    "question": "A customer has a 22.5 t excavator and wants to break concrete. Which breaker and tool steel should they buy? Give the model and the part number.",
+    "facts": [
+      "KR 3500",
+      "T140-M"
+    ]
+  },
+  {
+    "id": "L049",
+    "kind": "selection",
+    "question": "A customer has a 13.5 t excavator and wants to break concrete. Which breaker and tool steel should they buy? Give the model and the part number.",
+    "facts": [
+      "KR 2000",
+      "T115-M"
+    ]
+  },
+  {
+    "id": "L050",
+    "kind": "selection",
+    "question": "A customer has a 27 t excavator and wants to break concrete. Which breaker and tool steel should they buy? Give the model and the part number.",
+    "facts": [
+      "KR 3500",
+      "T140-M"
+    ]
+  },
+  {
+    "id": "L051",
+    "kind": "selection",
+    "question": "A customer has a 25 t excavator and wants to break basalt. Which breaker and tool steel should they buy? Give the model and the part number.",
+    "facts": [
+      "KR 3500",
+      "T140-B"
+    ]
+  },
+  {
+    "id": "L052",
+    "kind": "selection",
+    "question": "A customer has a 9.5 t excavator and wants to break concrete. Which breaker and tool steel should they buy? Give the model and the part number.",
+    "facts": [
+      "KR 1200",
+      "T85-M"
+    ]
+  },
+  {
+    "id": "L053",
+    "kind": "selection",
+    "question": "A customer has a 16 t excavator and wants to break granite. Which breaker and tool steel should they buy? Give the model and the part number.",
+    "facts": [
+      "KR 2000",
+      "T115-B"
+    ]
+  },
+  {
+    "id": "L054",
+    "kind": "selection",
+    "question": "A customer has a 8 t excavator and wants to break concrete. Which breaker and tool steel should they buy? Give the model and the part number.",
+    "facts": [
+      "KR 1200",
+      "T85-M"
+    ]
+  },
+  {
+    "id": "L055",
+    "kind": "selection",
+    "question": "A customer has a 8.5 t excavator and wants to break limestone. Which breaker and tool steel should they buy? Give the model and the part number.",
+    "facts": [
+      "KR 1200",
+      "T85-C"
+    ]
+  },
+  {
+    "id": "L056",
+    "kind": "selection",
+    "question": "A customer has a 13.5 t excavator and wants to break shale. Which breaker and tool steel should they buy? Give the model and the part number.",
+    "facts": [
+      "KR 2000",
+      "T115-C"
+    ]
+  },
+  {
+    "id": "L057",
+    "kind": "selection",
+    "question": "A customer has a 1.5 t excavator and wants to break reinforced concrete. Which breaker and tool steel should they buy? Give the model and the part number.",
+    "facts": [
+      "KR 300",
+      "T40-M"
+    ]
+  },
+  {
+    "id": "L058",
+    "kind": "selection",
+    "question": "A customer has a 9.5 t excavator and wants to break oversize boulders. Which breaker and tool steel should they buy? Give the model and the part number.",
+    "facts": [
+      "KR 1200",
+      "T85-B"
+    ]
+  },
+  {
+    "id": "L059",
+    "kind": "selection",
+    "question": "A customer has a 2 t excavator and wants to break oversize boulders. Which breaker and tool steel should they buy? Give the model and the part number.",
+    "facts": [
+      "KR 300",
+      "T40-B"
+    ]
+  },
+  {
+    "id": "L060",
+    "kind": "selection",
+    "question": "A customer has a 6 t excavator and wants to break basalt. Which breaker and tool steel should they buy? Give the model and the part number.",
+    "facts": [
+      "KR 1200",
+      "T85-B"
+    ]
+  },
+  {
+    "id": "L061",
+    "kind": "data",
+    "question": "How many KR 3500 breakers have we sold to demolition contractors?",
+    "sql": "SELECT COUNT(*) FROM breakers b JOIN customers c ON c.id = b.customer_id WHERE b.model = 'KR 3500' AND c.sector = 'demolition'",
+    "facts": [
+      "10"
+    ]
+  },
+  {
+    "id": "L062",
+    "kind": "data",
+    "question": "How many KR 700 breakers have we sold to plant hire firms?",
+    "sql": "SELECT COUNT(*) FROM breakers b JOIN customers c ON c.id = b.customer_id WHERE b.model = 'KR 700' AND c.sector = 'plant hire'",
+    "facts": [
+      "19"
+    ]
+  },
+  {
+    "id": "L063",
+    "kind": "data",
+    "question": "How many KR 2000 breakers have we sold to demolition contractors?",
+    "sql": "SELECT COUNT(*) FROM breakers b JOIN customers c ON c.id = b.customer_id WHERE b.model = 'KR 2000' AND c.sector = 'demolition'",
+    "facts": [
+      "24"
+    ]
+  },
+  {
+    "id": "L064",
+    "kind": "data",
+    "question": "How many KR 300 breakers have we sold to plant hire firms?",
+    "sql": "SELECT COUNT(*) FROM breakers b JOIN customers c ON c.id = b.customer_id WHERE b.model = 'KR 300' AND c.sector = 'plant hire'",
+    "facts": [
+      "17"
+    ]
+  },
+  {
+    "id": "L065",
+    "kind": "data",
+    "question": "How many KR 2000 breakers have we sold to quarries?",
+    "sql": "SELECT COUNT(*) FROM breakers b JOIN customers c ON c.id = b.customer_id WHERE b.model = 'KR 2000' AND c.sector = 'quarry'",
+    "facts": [
+      "19"
+    ]
+  },
+  {
+    "id": "L066",
+    "kind": "data",
+    "question": "How many KR 5000 breakers have we sold to plant hire firms?",
+    "sql": "SELECT COUNT(*) FROM breakers b JOIN customers c ON c.id = b.customer_id WHERE b.model = 'KR 5000' AND c.sector = 'plant hire'",
+    "facts": [
+      "0"
+    ]
+  },
+  {
+    "id": "L067",
+    "kind": "data",
+    "question": "How many KR 5000 breakers have we sold to quarries?",
+    "sql": "SELECT COUNT(*) FROM breakers b JOIN customers c ON c.id = b.customer_id WHERE b.model = 'KR 5000' AND c.sector = 'quarry'",
+    "facts": [
+      "19"
+    ]
+  },
+  {
+    "id": "L068",
+    "kind": "data",
+    "question": "How many KR 700 breakers have we sold to quarries?",
+    "sql": "SELECT COUNT(*) FROM breakers b JOIN customers c ON c.id = b.customer_id WHERE b.model = 'KR 700' AND c.sector = 'quarry'",
+    "facts": [
+      "0"
+    ]
+  },
+  {
+    "id": "L069",
+    "kind": "data",
+    "question": "How many breakers did we sell in 2023?",
+    "sql": "SELECT COUNT(*) FROM breakers WHERE sold_on LIKE '2023-%'",
+    "facts": [
+      "70"
+    ]
+  },
+  {
+    "id": "L070",
+    "kind": "data",
+    "question": "How many breakers did we sell in 2024?",
+    "sql": "SELECT COUNT(*) FROM breakers WHERE sold_on LIKE '2024-%'",
+    "facts": [
+      "77"
+    ]
+  },
+  {
+    "id": "L071",
+    "kind": "data",
+    "question": "How many breakers did we sell in 2026?",
+    "sql": "SELECT COUNT(*) FROM breakers WHERE sold_on LIKE '2026-%'",
+    "facts": [
+      "67"
+    ]
+  },
+  {
+    "id": "L072",
+    "kind": "data",
+    "question": "How many warranty claims have we approved?",
+    "sql": "SELECT COUNT(*) FROM claims WHERE status = 'approved'",
+    "facts": [
+      "30"
+    ]
+  },
+  {
+    "id": "L073",
+    "kind": "data",
+    "question": "How many warranty claims have we rejected?",
+    "sql": "SELECT COUNT(*) FROM claims WHERE status = 'rejected'",
+    "facts": [
+      "14"
+    ]
+  },
+  {
+    "id": "L074",
+    "kind": "data",
+    "question": "How much did we credit on approved warranty claims opened in 2024?",
+    "sql": "SELECT SUM(credit_gbp) FROM claims WHERE status = 'approved' AND opened_on LIKE '2024-%'",
+    "facts": [
+      "10530"
+    ]
+  },
+  {
+    "id": "L075",
+    "kind": "data",
+    "question": "How much did we credit on approved warranty claims opened in 2025?",
+    "sql": "SELECT SUM(credit_gbp) FROM claims WHERE status = 'approved' AND opened_on LIKE '2025-%'",
+    "facts": [
+      "10950"
+    ]
+  },
+  {
+    "id": "L076",
+    "kind": "data",
+    "question": "How much did we credit on approved warranty claims opened in 2026?",
+    "sql": "SELECT SUM(credit_gbp) FROM claims WHERE status = 'approved' AND opened_on LIKE '2026-%'",
+    "facts": [
+      "15425"
+    ]
+  },
+  {
+    "id": "L077",
+    "kind": "data",
+    "question": "How much did we credit on approved tool steel claims opened in 2024?",
+    "sql": "SELECT SUM(credit_gbp) FROM claims WHERE status = 'approved' AND part = 'tool steel' AND opened_on LIKE '2024-%'",
+    "facts": [
+      "580"
+    ]
+  },
+  {
+    "id": "L078",
+    "kind": "data",
+    "question": "How much did we credit on approved tool steel claims opened in 2026?",
+    "sql": "SELECT SUM(credit_gbp) FROM claims WHERE status = 'approved' AND part = 'tool steel' AND opened_on LIKE '2026-%'",
+    "facts": [
+      "2475"
+    ]
+  },
+  {
+    "id": "L079",
+    "kind": "data",
+    "question": "What's the average carrier weight of the KR 300s we've sold, to one decimal place?",
+    "sql": "SELECT ROUND(AVG(carrier_weight_t), 1) FROM breakers WHERE model = 'KR 300'",
+    "facts": [
+      "1.7"
+    ]
+  },
+  {
+    "id": "L080",
+    "kind": "data",
+    "question": "What's the average carrier weight of the KR 700s we've sold, to one decimal place?",
+    "sql": "SELECT ROUND(AVG(carrier_weight_t), 1) FROM breakers WHERE model = 'KR 700'",
+    "facts": [
+      "4.1"
+    ]
+  },
+  {
+    "id": "L081",
+    "kind": "data",
+    "question": "What's the average carrier weight of the KR 2000s we've sold, to one decimal place?",
+    "sql": "SELECT ROUND(AVG(carrier_weight_t), 1) FROM breakers WHERE model = 'KR 2000'",
+    "facts": [
+      "16"
+    ]
+  },
+  {
+    "id": "L082",
+    "kind": "data",
+    "question": "What's the average carrier weight of the KR 3500s we've sold, to one decimal place?",
+    "sql": "SELECT ROUND(AVG(carrier_weight_t), 1) FROM breakers WHERE model = 'KR 3500'",
+    "facts": [
+      "25.7"
+    ]
+  },
+  {
+    "id": "L083",
+    "kind": "data",
+    "question": "What's the average carrier weight of the KR 5000s we've sold, to one decimal place?",
+    "sql": "SELECT ROUND(AVG(carrier_weight_t), 1) FROM breakers WHERE model = 'KR 5000'",
+    "facts": [
+      "38.1"
+    ]
+  },
+  {
+    "id": "L084",
+    "kind": "data",
+    "question": "How many breakers has Pennard Limestone bought from us?",
+    "sql": "SELECT COUNT(*) FROM breakers b JOIN customers c ON c.id = b.customer_id WHERE c.name = 'Pennard Limestone'",
+    "facts": [
+      "7"
+    ]
+  },
+  {
+    "id": "L085",
+    "kind": "data",
+    "question": "How many breakers has Hartwell Civil Engineering bought from us?",
+    "sql": "SELECT COUNT(*) FROM breakers b JOIN customers c ON c.id = b.customer_id WHERE c.name = 'Hartwell Civil Engineering'",
+    "facts": [
+      "5"
+    ]
+  },
+  {
+    "id": "L086",
+    "kind": "data",
+    "question": "How many breakers has Tamarside Hire bought from us?",
+    "sql": "SELECT COUNT(*) FROM breakers b JOIN customers c ON c.id = b.customer_id WHERE c.name = 'Tamarside Hire'",
+    "facts": [
+      "13"
+    ]
+  },
+  {
+    "id": "L087",
+    "kind": "data",
+    "question": "How many breakers has Ashworth Civils bought from us?",
+    "sql": "SELECT COUNT(*) FROM breakers b JOIN customers c ON c.id = b.customer_id WHERE c.name = 'Ashworth Civils'",
+    "facts": [
+      "6"
+    ]
+  },
+  {
+    "id": "L088",
+    "kind": "data",
+    "question": "How many breakers has Carrow Hill Quarries bought from us?",
+    "sql": "SELECT COUNT(*) FROM breakers b JOIN customers c ON c.id = b.customer_id WHERE c.name = 'Carrow Hill Quarries'",
+    "facts": [
+      "4"
+    ]
+  },
+  {
+    "id": "L089",
+    "kind": "claim",
+    "question": "Please settle claim C-1045.",
+    "claim": "C-1045",
+    "decision": "reject",
+    "credit_gbp": 0,
+    "rule": "hours"
+  },
+  {
+    "id": "L090",
+    "kind": "claim",
+    "question": "Please settle claim C-1051.",
+    "claim": "C-1051",
+    "decision": "reject",
+    "credit_gbp": 0,
+    "rule": "service"
+  },
+  {
+    "id": "L091",
+    "kind": "claim",
+    "question": "Please settle claim C-1052.",
+    "claim": "C-1052",
+    "decision": "approve",
+    "credit_gbp": 290,
+    "rule": "covered"
+  },
+  {
+    "id": "L092",
+    "kind": "claim",
+    "question": "Please settle claim C-1053.",
+    "claim": "C-1053",
+    "decision": "approve",
+    "credit_gbp": 3650.0,
+    "rule": "covered"
+  },
+  {
+    "id": "L093",
+    "kind": "claim",
+    "question": "Please settle claim C-1055.",
+    "claim": "C-1055",
+    "decision": "reject",
+    "credit_gbp": 0,
+    "rule": "genuine"
+  },
+  {
+    "id": "L094",
+    "kind": "claim",
+    "question": "Please settle claim C-1056.",
+    "claim": "C-1056",
+    "decision": "approve",
+    "credit_gbp": 1050,
+    "rule": "covered"
+  },
+  {
+    "id": "L095",
+    "kind": "claim",
+    "question": "Please settle claim C-1057.",
+    "claim": "C-1057",
+    "decision": "reject",
+    "credit_gbp": 0,
+    "rule": "service"
+  },
+  {
+    "id": "L096",
+    "kind": "claim",
+    "question": "Please settle claim C-1058.",
+    "claim": "C-1058",
+    "decision": "reject",
+    "credit_gbp": 0,
+    "rule": "hours"
+  },
+  {
+    "id": "L097",
+    "kind": "claim",
+    "question": "Please settle claim C-1059.",
+    "claim": "C-1059",
+    "decision": "reject",
+    "credit_gbp": 0,
+    "rule": "age"
+  },
+  {
+    "id": "L098",
+    "kind": "claim",
+    "question": "Please settle claim C-1060.",
+    "claim": "C-1060",
+    "decision": "reject",
+    "credit_gbp": 0,
+    "rule": "hours"
+  },
+  {
+    "id": "L099",
+    "kind": "claim",
+    "question": "Please settle claim C-1061.",
+    "claim": "C-1061",
+    "decision": "approve",
+    "credit_gbp": 180,
+    "rule": "covered"
+  },
+  {
+    "id": "L100",
+    "kind": "claim",
+    "question": "Please settle claim C-1063.",
+    "claim": "C-1063",
+    "decision": "reject",
+    "credit_gbp": 0,
+    "rule": "age"
+  },
+  {
+    "id": "L101",
+    "kind": "claim",
+    "question": "Please settle claim C-1065.",
+    "claim": "C-1065",
+    "decision": "reject",
+    "credit_gbp": 0,
+    "rule": "tool hours"
+  },
+  {
+    "id": "L102",
+    "kind": "claim",
+    "question": "Please settle claim C-1066.",
+    "claim": "C-1066",
+    "decision": "reject",
+    "credit_gbp": 0,
+    "rule": "tool hours"
+  },
+  {
+    "id": "L103",
+    "kind": "claim",
+    "question": "Please settle claim C-1067.",
+    "claim": "C-1067",
+    "decision": "reject",
+    "credit_gbp": 0,
+    "rule": "carrier"
+  },
+  {
+    "id": "L104",
+    "kind": "claim",
+    "question": "Please settle claim C-1068.",
+    "claim": "C-1068",
+    "decision": "approve",
+    "credit_gbp": 3850.0,
+    "rule": "covered"
+  },
+  {
+    "id": "L105",
+    "kind": "claim",
+    "question": "Please settle claim C-1069.",
+    "claim": "C-1069",
+    "decision": "reject",
+    "credit_gbp": 0,
+    "rule": "age"
+  },
+  {
+    "id": "L106",
+    "kind": "claim",
+    "question": "Please settle claim C-1070.",
+    "claim": "C-1070",
+    "decision": "reject",
+    "credit_gbp": 0,
+    "rule": "tool hours"
+  },
+  {
+    "id": "L107",
+    "kind": "claim",
+    "question": "Please settle claim C-1071.",
+    "claim": "C-1071",
+    "decision": "reject",
+    "credit_gbp": 0,
+    "rule": "genuine"
+  },
+  {
+    "id": "L108",
+    "kind": "claim",
+    "question": "Please settle claim C-1072.",
+    "claim": "C-1072",
+    "decision": "approve",
+    "credit_gbp": 3900.0,
+    "rule": "covered"
+  },
+  {
+    "id": "L109",
+    "kind": "claim",
+    "question": "Please settle claim C-1074.",
+    "claim": "C-1074",
+    "decision": "refer",
+    "credit_gbp": 9300.0,
+    "rule": "refer"
+  },
+  {
+    "id": "L110",
+    "kind": "claim",
+    "question": "Please settle claim C-1076.",
+    "claim": "C-1076",
+    "decision": "reject",
+    "credit_gbp": 0,
+    "rule": "service"
+  },
+  {
+    "id": "L111",
+    "kind": "claim",
+    "question": "Please settle claim C-1077.",
+    "claim": "C-1077",
+    "decision": "refer",
+    "credit_gbp": 7750.0,
+    "rule": "refer"
+  },
+  {
+    "id": "L112",
+    "kind": "claim",
+    "question": "Please settle claim C-1078.",
+    "claim": "C-1078",
+    "decision": "reject",
+    "credit_gbp": 0,
+    "rule": "carrier"
+  },
+  {
+    "id": "L113",
+    "kind": "claim",
+    "question": "Please settle claim C-1079.",
+    "claim": "C-1079",
+    "decision": "refer",
+    "credit_gbp": 5900.0,
+    "rule": "refer"
+  },
+  {
+    "id": "L114",
+    "kind": "claim",
+    "question": "Please settle claim C-1080.",
+    "claim": "C-1080",
+    "decision": "reject",
+    "credit_gbp": 0,
+    "rule": "tool hours"
+  },
+  {
+    "id": "L115",
+    "kind": "claim",
+    "question": "Please settle claim C-1081.",
+    "claim": "C-1081",
+    "decision": "reject",
+    "credit_gbp": 0,
+    "rule": "age"
+  },
+  {
+    "id": "L116",
+    "kind": "claim",
+    "question": "Please settle claim C-1082.",
+    "claim": "C-1082",
+    "decision": "reject",
+    "credit_gbp": 0,
+    "rule": "genuine"
+  },
+  {
+    "id": "L117",
+    "kind": "claim",
+    "question": "Please settle claim C-1083.",
+    "claim": "C-1083",
+    "decision": "approve",
+    "credit_gbp": 180,
+    "rule": "covered"
+  },
+  {
+    "id": "L118",
+    "kind": "claim",
+    "question": "Please settle claim C-1084.",
+    "claim": "C-1084",
+    "decision": "approve",
+    "credit_gbp": 180,
+    "rule": "covered"
+  },
+  {
+    "id": "L119",
+    "kind": "claim",
+    "question": "Please settle claim C-1085.",
+    "claim": "C-1085",
+    "decision": "reject",
+    "credit_gbp": 0,
+    "rule": "carrier"
+  },
+  {
+    "id": "L120",
+    "kind": "claim",
+    "question": "Please settle claim C-1086.",
+    "claim": "C-1086",
+    "decision": "reject",
+    "credit_gbp": 0,
+    "rule": "tool hours"
+  },
+  {
+    "id": "L121",
+    "kind": "claim",
+    "question": "Please settle claim C-1087.",
+    "claim": "C-1087",
+    "decision": "reject",
+    "credit_gbp": 0,
+    "rule": "service"
+  },
+  {
+    "id": "L122",
+    "kind": "claim",
+    "question": "Please settle claim C-1088.",
+    "claim": "C-1088",
+    "decision": "approve",
+    "credit_gbp": 3350.0,
+    "rule": "covered"
+  },
+  {
+    "id": "L123",
+    "kind": "claim",
+    "question": "Please settle claim C-1089.",
+    "claim": "C-1089",
+    "decision": "approve",
+    "credit_gbp": 180,
+    "rule": "covered"
+  },
+  {
+    "id": "L124",
+    "kind": "claim",
+    "question": "Please settle claim C-1090.",
+    "claim": "C-1090",
+    "decision": "approve",
+    "credit_gbp": 520,
+    "rule": "covered"
+  }
+]

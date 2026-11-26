@@ -1,0 +1,6 @@
+{
+  "name": "v3",
+  "about": "One change instead of two: GPT-6 Luna with v1's full prompt",
+  "model": "gpt-6-luna",
+  "prompt": "prompt_v1.md"
+}

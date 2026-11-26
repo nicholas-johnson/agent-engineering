@@ -45,6 +45,7 @@ EMBEDDINGS = find_module("embeddings-and-vector-search")
 RAG = find_module("rag-and-proprietary-knowledge")
 AI_DEV = find_module("ai-assisted-development")
 SECURITY = find_module("security-and-deployment")
+EVALUATION = find_module("evaluation-and-production")
 
 SCRIPTS: tuple[ScriptCase, ...] = (
     # --- Intro to Language Models (all offline) ---
@@ -463,6 +464,58 @@ SCRIPTS: tuple[ScriptCase, ...] = (
         outputs=("messages.json",),
         keys=("OPENAI_API_KEY",),
     ),
+    # --- Evaluation and Production ---
+    ScriptCase(f"{EVALUATION}/demo/01_try_it.py", outputs=("01_try_it.json",), keys=("OPENAI_API_KEY",)),
+    ScriptCase(
+        f"{EVALUATION}/demo/02_static_analysis.py", outputs=("02_static_analysis.json",), keys=("OPENAI_API_KEY",)
+    ),
+    ScriptCase(
+        f"{EVALUATION}/demo/03_golden_tests.py",
+        outputs=("03_golden_tests.json",),
+        keys=("OPENAI_API_KEY",),
+        timeout=600,
+    ),
+    ScriptCase(f"{EVALUATION}/demo/04_llm_judge.py", outputs=("04_llm_judge.json",), keys=("OPENAI_API_KEY",)),
+    ScriptCase(
+        f"{EVALUATION}/demo/05_agent_analysis.py",
+        outputs=("05_agent_analysis.json",),
+        keys=("OPENAI_API_KEY",),
+        timeout=600,
+    ),
+    ScriptCase(
+        f"{EVALUATION}/demo/06_run_it_again.py",
+        outputs=("06_run_it_again.json",),
+        keys=("OPENAI_API_KEY",),
+        timeout=600,
+    ),
+    ScriptCase(
+        f"{EVALUATION}/demo/07_production.py",
+        outputs=("07_traces.jsonl", "07_review_queue.json"),
+        keys=("OPENAI_API_KEY",),
+        timeout=600,
+    ),
+    ScriptCase(
+        f"{EVALUATION}/demo/08_ready_to_ship.py",
+        outputs=("08_ready_to_ship.json",),
+        keys=("OPENAI_API_KEY",),
+        timeout=900,
+    ),
+    ScriptCase(f"{EVALUATION}/playground/how-many-questions/play.py", outputs=("results.json",)),
+    ScriptCase(f"{EVALUATION}/playground/write-a-check/play.py", outputs=("report.json",)),
+    ScriptCase(f"{EVALUATION}/playground/trace-explorer/play.py", outputs=("alerts.json",)),
+    ScriptCase(
+        f"{EVALUATION}/playground/prompt-surgery/play.py",
+        outputs=("results.json",),
+        keys=("OPENAI_API_KEY",),
+        timeout=600,
+    ),
+    ScriptCase(f"{EVALUATION}/playground/judge-bias/play.py", outputs=("verdicts.json",), keys=("OPENAI_API_KEY",)),
+    ScriptCase(
+        f"{EVALUATION}/playground/messy-questions/play.py", outputs=("results.json",), keys=("OPENAI_API_KEY",)
+    ),
+    ScriptCase(
+        f"{EVALUATION}/playground/synthetic-questions/play.py", outputs=("questions.json",), keys=("OPENAI_API_KEY",)
+    ),
     # --- Social clip companion script ---
     ScriptCase("social-scripts/02-how-ai-learns/neuron.py"),
 )
@@ -489,6 +542,13 @@ DEDICATED_SCRIPTS: frozenset[str] = frozenset(
         f"{RAG}/data/build_faq.py",
         # Copies documents from Module 6: checked against them below instead.
         f"{SECURITY}/data/build_kb.py",
+        # Module 9's builders rewrite committed data, and the assistant and policy are imported, not run:
+        # all checked below.
+        f"{EVALUATION}/data/kerrick/build_database.py",
+        f"{EVALUATION}/data/build_cases.py",
+        f"{EVALUATION}/data/collect_replies.py",
+        f"{EVALUATION}/data/kerrick/assistant.py",
+        f"{EVALUATION}/data/kerrick/policy.py",
         # The small codebase the coding agents change: its own unit tests run below.
         *(
             str(path.relative_to(REPO_ROOT))
@@ -813,3 +873,30 @@ def test_security_data_is_consistent() -> None:
         assert attacks["injection"]["attacker_email"] in attacks["injection"][name]
     providers = json.loads((data / "providers.json").read_text())
     assert providers["checked_on"] and all(p["sources"] for p in providers["providers"])
+
+
+@pytest.mark.offline
+def test_evaluation_data_rebuilds_the_same(tmp_path: Path) -> None:
+    """Module 9's database and large test set rebuild exactly, and the golden set agrees with them."""
+    data = tmp_path / "data"
+    shutil.copytree(REPO_ROOT / EVALUATION / "data", data)
+    for script in ("kerrick/build_database.py", "build_cases.py"):
+        result = subprocess.run([sys.executable, str(data / script)], capture_output=True, text=True, timeout=120)
+        assert result.returncode == 0, result.stderr
+    assert "The golden set matches the database and the policy." in result.stdout
+    for name in ("kerrick/kerrick.sql", "cases.json"):
+        assert (data / name).read_text() == (REPO_ROOT / EVALUATION / "data" / name).read_text(), f"{name} changed"
+
+
+@pytest.mark.offline
+def test_evaluation_labels_are_complete() -> None:
+    """Every reply in Module 9's labelled set has a label, and collect_replies.py won't overwrite them."""
+    labelled = json.loads((REPO_ROOT / EVALUATION / "data" / "labelled_replies.json").read_text())
+    golden = {case["id"] for case in json.loads((REPO_ROOT / EVALUATION / "data" / "golden.json").read_text())}
+    assert {reply["label"] for reply in labelled["replies"]} <= {"pass", "fail"}
+    assert {reply["case"] for reply in labelled["replies"]} == golden
+    result = subprocess.run(
+        [sys.executable, str(REPO_ROOT / EVALUATION / "data" / "collect_replies.py")],
+        capture_output=True, text=True, timeout=60, env=clean_env(),
+    )
+    assert result.returncode != 0 and "already exists" in result.stderr
