@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Issue finder: mock-up</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f9; color: #1d2430; }
+  header { background: #1d2430; color: white; padding: 12px 24px; display: flex; gap: 24px; align-items: center; }
+  header strong { font-size: 18px; margin-right: 16px; }
+  header button { background: none; border: none; color: #c7cdd8; font-size: 15px; cursor: pointer; padding: 6px 0; }
+  header button.on { color: white; border-bottom: 2px solid #5aa9ff; }
+  main { max-width: 900px; margin: 24px auto; padding: 0 24px; }
+  .mock { background: #fff4d6; border: 1px solid #f0d58a; padding: 8px 12px; border-radius: 6px; font-size: 13px; margin-bottom: 16px; }
+  .search { display: flex; gap: 8px; margin-bottom: 16px; }
+  .search input { flex: 1; font-size: 16px; padding: 10px 12px; border: 1px solid #c7cdd8; border-radius: 6px; }
+  .search button { font-size: 16px; padding: 10px 18px; border: none; border-radius: 6px; background: #2f6fd6; color: white; cursor: pointer; }
+  .asked { color: #5b6575; margin-bottom: 16px; }
+  .group { background: white; border: 1px solid #dde1e8; border-radius: 8px; margin-bottom: 12px; overflow: hidden; }
+  .group h3 { margin: 0; padding: 10px 14px; font-size: 14px; background: #eef2f8; color: #3a4556; }
+  .result { padding: 12px 14px; border-top: 1px solid #eef0f4; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; }
+  .result.grey { opacity: 0.4; }
+  .fix { font-weight: 600; color: #146c43; grid-column: 1; }
+  .fix.none { color: #8a5a00; }
+  .title a { color: #1d2430; }
+  .meta { font-size: 13px; color: #5b6575; grid-column: 1; }
+  .result button { grid-column: 2; grid-row: 1 / span 3; align-self: center; background: white; border: 1px solid #c7cdd8; border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+  .weak { border-style: dashed; }
+  table { width: 100%; border-collapse: collapse; background: white; border: 1px solid #dde1e8; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #eef0f4; font-size: 14px; }
+  th { background: #eef2f8; }
+  tr.problem { cursor: pointer; }
+  tr.problem:hover { background: #f6f9ff; }
+  tr.tickets td { background: #fafbfc; color: #3a4556; }
+  .months { font-family: ui-monospace, monospace; }
+  .nobug { color: #b02a37; font-weight: 600; }
+  .draft { background: white; border: 1px solid #dde1e8; border-radius: 8px; padding: 14px; }
+  .draft textarea { width: 100%; height: 110px; font: inherit; padding: 8px; box-sizing: border-box; }
+  .draft .actions { display: flex; gap: 8px; margin-top: 8px; }
+  .draft .actions button { padding: 8px 14px; border-radius: 6px; border: 1px solid #c7cdd8; background: white; cursor: pointer; }
+  .draft .actions button.post { background: #2f6fd6; color: white; border: none; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <strong>Issue finder</strong>
+  <button class="on" data-view="search">Search</button>
+  <button data-view="areas">Problem areas</button>
+  <button data-view="drafts">Drafts (1)</button>
+</header>
+<main>
+  <p class="mock">Mock-up. The results are written in by hand from <code>data/issue-finder/</code>, not searched.</p>
+
+  <section id="search">
+    <div class="search"><input value="48655" aria-label="Ticket number or text"><button>Find similar</button></div>
+    <p class="asked">#48655 &middot; Northgate Terminals &middot; <em>Contactless tests failing after update</em></p>
+
+    <div class="group">
+      <h3>CTS-1187 and 4 customer tickets</h3>
+      <div class="result">
+        <span class="fix">Fixed in 8.4.2. Workaround: poll timeout 500 ms.</span>
+        <span class="title"><a href="#">CTS-1187</a> CL: poll timeout from rig profile ignored after 8.4 profile migration</span>
+        <span class="meta">Jira bug &middot; Done &middot; affects 8.4.0, 8.4.1</span>
+        <button>Not the same</button>
+      </div>
+      <div class="result">
+        <span class="fix">Upgrade to 8.4.2, or set the poll timeout to 500 ms.</span>
+        <span class="title"><a href="#">#48362</a> Tap transactions all failing since 8.4</span>
+        <span class="meta">Zendesk &middot; Solved &middot; Pellow Payments</span>
+        <button>Not the same</button>
+      </div>
+      <div class="result">
+        <span class="fix">Set the poll timeout to 500 ms.</span>
+        <span class="title"><a href="#">#48433</a> Card not presented errors - urgent</span>
+        <span class="meta">Zendesk &middot; Solved &middot; Ferrier Acquiring &middot; not linked to CTS-1187</span>
+        <button>Not the same</button>
+      </div>
+      <div class="result">
+        <span class="fix">Set the poll timeout to 500 ms.</span>
+        <span class="title"><a href="#">#48375</a> NFC tests timing out</span>
+        <span class="meta">Zendesk &middot; Solved &middot; Tamar Card Services</span>
+        <button>Not the same</button>
+      </div>
+      <div class="result">
+        <span class="fix">Upgrade to 8.4.2, or set the poll timeout to 500 ms.</span>
+        <span class="title"><a href="#">#48470</a> Can't run contactless scheme tests</span>
+        <span class="meta">Zendesk &middot; Solved &middot; Lumen Retail Systems &middot; not linked to CTS-1187</span>
+        <button>Not the same</button>
+      </div>
+    </div>
+
+    <div class="group weak">
+      <h3>Not close: shown in case it helps</h3>
+      <div class="result">
+        <span class="fix none">Different problem: dirty contacts in the contact reader.</span>
+        <span class="title"><a href="#">#48291</a> Card not detected in reader</span>
+        <span class="meta">Zendesk &middot; Solved &middot; Arkwright POS</span>
+        <button>Not the same</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="areas" hidden>
+    <p class="asked">June to November 2026 &middot; click a problem to see its tickets</p>
+    <table>
+      <thead><tr><th>Problem</th><th>Tickets</th><th>Jun Jul Aug Sep Oct Nov</th><th>Jira</th></tr></thead>
+      <tbody>
+        <tr class="problem"><td>Files missing from a release package</td><td>6</td><td class="months">&nbsp;0 &nbsp;&nbsp;3 &nbsp;&nbsp;0 &nbsp;&nbsp;1 &nbsp;&nbsp;2 &nbsp;&nbsp;0</td><td>CTS-1172, CTS-1190</td></tr>
+        <tr class="tickets" hidden><td colspan="4">#48025 Can't load test card images - 6A80 &middot; #48057 Card personalisation fails at step 4 &middot; #48066 Error 6A80 when preparing cards &middot; #48379 Where is the ICC document for TC-41? &middot; #48402 Test plan refers to card 41 but no data &middot; #48526 TC-41 data not in 8.4.2 either?</td></tr>
+        <tr class="problem"><td>Contactless tests fail after upgrading to 8.4</td><td>5</td><td class="months">&nbsp;0 &nbsp;&nbsp;0 &nbsp;&nbsp;0 &nbsp;&nbsp;2 &nbsp;&nbsp;2 &nbsp;&nbsp;1</td><td>CTS-1187</td></tr>
+        <tr class="tickets" hidden><td colspan="4">#48362 Tap transactions all failing since 8.4 &middot; #48375 NFC tests timing out &middot; #48433 Card not presented errors - urgent &middot; #48470 Can't run contactless scheme tests &middot; #48655 Contactless tests failing after update</td></tr>
+        <tr class="problem"><td>Licence rejected after a Windows update</td><td>3</td><td class="months">&nbsp;0 &nbsp;&nbsp;2 &nbsp;&nbsp;0 &nbsp;&nbsp;0 &nbsp;&nbsp;1 &nbsp;&nbsp;0</td><td>CTS-1164</td></tr>
+        <tr class="tickets" hidden><td colspan="4">#47988 Licence expired?? we paid for 2026 &middot; #48031 Activation error LIC-17 after Windows patch &middot; #48488 Suite says unlicensed on 2 of 5 PCs</td></tr>
+        <tr class="problem"><td>Wrong characters in the PDF report</td><td>3</td><td class="months">&nbsp;1 &nbsp;&nbsp;0 &nbsp;&nbsp;0 &nbsp;&nbsp;1 &nbsp;&nbsp;1 &nbsp;&nbsp;0</td><td>CTS-1150 (open since June)</td></tr>
+        <tr class="tickets" hidden><td colspan="4">#47912 Report shows ? instead of letters &middot; #48381 PDF export broken for Polish merchant names &middot; #48441 Strange characters in test report</td></tr>
+        <tr class="problem"><td>Long test runs hang near the end</td><td>2</td><td class="months">&nbsp;0 &nbsp;&nbsp;0 &nbsp;&nbsp;0 &nbsp;&nbsp;0 &nbsp;&nbsp;0 &nbsp;&nbsp;2</td><td>CTS-1205</td></tr>
+        <tr class="tickets" hidden><td colspan="4">#48561 Test run hangs at 98% &middot; #48622 Any update??</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="drafts" hidden>
+    <div class="draft">
+      <p class="asked">New ticket #48655 &middot; Contactless tests failing after update &middot; drafted 08:15</p>
+      <p>Found: <strong>CTS-1187</strong> and 4 customer tickets about the same problem.</p>
+      <textarea>Known issue CTS-1187: 8.4's rig profile migration drops the contactless poll timeout, so the CL-3 reader gives up after 150 ms. Fixed in 8.4.2 (8.4.3 is current). Workaround if they can't upgrade before Thursday: Rig > Profile > Contactless > Poll timeout = 500 ms. Same fix worked for #48362, #48375, #48433 and #48470.</textarea>
+      <div class="actions"><button class="post">Post as internal note</button><button>Discard</button></div>
+    </div>
+  </section>
+</main>
+<script>
+  for (const tab of document.querySelectorAll("header button")) {
+    tab.onclick = () => {
+      for (const other of document.querySelectorAll("header button")) other.classList.toggle("on", other === tab);
+      for (const section of document.querySelectorAll("main section")) section.hidden = section.id !== tab.dataset.view;
+    };
+  }
+  for (const button of document.querySelectorAll(".result button")) {
+    button.onclick = () => {
+      const grey = button.parentElement.classList.toggle("grey");
+      button.textContent = grey ? "Undo" : "Not the same";
+    };
+  }
+  for (const row of document.querySelectorAll("tr.problem")) {
+    row.onclick = () => { row.nextElementSibling.hidden = !row.nextElementSibling.hidden; };
+  }
+</script>
+</body>
+</html>

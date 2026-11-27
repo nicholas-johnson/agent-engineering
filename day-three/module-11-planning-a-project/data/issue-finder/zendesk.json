@@ -1,0 +1,708 @@
+[
+  {
+    "id": 47912,
+    "subject": "Report shows ? instead of letters",
+    "status": "hold",
+    "priority": "normal",
+    "tags": [
+      "report",
+      "pdf"
+    ],
+    "organization": "Pellow Payments",
+    "created_at": "2026-06-18T09:14:00Z",
+    "comments": [
+      {
+        "author": "Marta Kowal",
+        "role": "end-user",
+        "created_at": "2026-06-18T09:14:00Z",
+        "body": "Hi, the PDF test report replaces some letters with question marks. Our merchant name is \"Łódź Test\" and it comes out as \"?ód? Test\". This matters because the report goes to the scheme. We're on 8.3.\n\nThanks, Marta"
+      },
+      {
+        "author": "Sam Okafor (Corbel Support)",
+        "role": "agent",
+        "created_at": "2026-06-18T13:40:00Z",
+        "body": "Thanks Marta, I can reproduce this and I've raised it with engineering. In the meantime the HTML report shows the names correctly."
+      }
+    ]
+  },
+  {
+    "id": 47988,
+    "subject": "Licence expired?? we paid for 2026",
+    "status": "solved",
+    "priority": "urgent",
+    "tags": [
+      "licence"
+    ],
+    "organization": "Arkwright POS",
+    "created_at": "2026-07-01T07:52:00Z",
+    "comments": [
+      {
+        "author": "Ravi Shah",
+        "role": "end-user",
+        "created_at": "2026-07-01T07:52:00Z",
+        "body": "The suite started saying our licence has expired this morning. We renewed in January and it's valid until December. Nothing has changed except Windows updates over the weekend. Version 8.3.1. This is blocking the whole team."
+      },
+      {
+        "author": "Priya Nair (Corbel Support)",
+        "role": "agent",
+        "created_at": "2026-07-01T08:30:00Z",
+        "body": "Sorry about this, Ravi. It looks like the licence service no longer recognises the PC after the update. Engineering are on it. I've attached a temporary licence file that will get you going today."
+      },
+      {
+        "author": "Ravi Shah",
+        "role": "end-user",
+        "created_at": "2026-07-01T09:05:00Z",
+        "body": "Temp licence works, thanks."
+      },
+      {
+        "author": "Priya Nair (Corbel Support)",
+        "role": "agent",
+        "created_at": "2026-07-20T10:00:00Z",
+        "body": "This is fixed in 8.3.3, released today."
+      }
+    ]
+  },
+  {
+    "id": 48025,
+    "subject": "Can't load test card images - 6A80",
+    "status": "solved",
+    "priority": "high",
+    "tags": [
+      "card-images",
+      "applet"
+    ],
+    "organization": "Halse Devices",
+    "created_at": "2026-07-08T14:21:00Z",
+    "comments": [
+      {
+        "author": "Dan Morley",
+        "role": "end-user",
+        "created_at": "2026-07-08T14:21:00Z",
+        "body": "After updating the card images from the 8.3 release, loading TC-12 and TC-14 onto our test cards fails. The images from 8.2 load fine. From the log:\n\nLOAD TC-12.img\nINSTALL [for load] OK\nINSTALL [for install] SW=6A80\nLOAD FAILED"
+      },
+      {
+        "author": "Tom Reid (Corbel Support)",
+        "role": "agent",
+        "created_at": "2026-07-08T15:02:00Z",
+        "body": "Thanks Dan, we're looking at it."
+      },
+      {
+        "author": "Tom Reid (Corbel Support)",
+        "role": "agent",
+        "created_at": "2026-07-18T11:15:00Z",
+        "body": "The 8.3 release shipped an old version of the debit applet (2.1 instead of 2.3), which the new card images don't match. It's fixed in 8.3.3. Until then, please use the applet attached."
+      }
+    ]
+  },
+  {
+    "id": 48031,
+    "subject": "Activation error LIC-17 after Windows patch",
+    "status": "solved",
+    "priority": "high",
+    "tags": [
+      "licence",
+      "activation"
+    ],
+    "organization": "Tamar Card Services",
+    "created_at": "2026-07-09T08:10:00Z",
+    "comments": [
+      {
+        "author": "Owen Price",
+        "role": "end-user",
+        "created_at": "2026-07-09T08:10:00Z",
+        "body": "After this month's Windows patches, activating the suite gives \"LIC-17: hardware mismatch\". Rebooting didn't help.\n\nOwen Price | Test Engineer | Tamar Card Services\nt: 01632 960412\n\nThis email and any files transmitted with it are confidential and intended solely for the use of the individual or entity to whom they are addressed. If you have received this email in error please notify the sender immediately and delete it from your system."
+      },
+      {
+        "author": "Priya Nair (Corbel Support)",
+        "role": "agent",
+        "created_at": "2026-07-09T09:00:00Z",
+        "body": "Hi Owen, this is a known issue with the July Windows update and our licence service. A temporary licence file is attached, and the fix is due in 8.3.3."
+      }
+    ]
+  },
+  {
+    "id": 48057,
+    "subject": "Card personalisation fails at step 4",
+    "status": "solved",
+    "priority": "normal",
+    "tags": [
+      "card-prep"
+    ],
+    "organization": "Ferrier Acquiring",
+    "created_at": "2026-07-14T10:33:00Z",
+    "comments": [
+      {
+        "author": "Grace Adeyemi",
+        "role": "end-user",
+        "created_at": "2026-07-14T10:33:00Z",
+        "body": "The card prep wizard stops at step 4 of 6 (\"Install applet\") with \"Personalisation failed\". We've tried three blank cards. Using 8.3.0."
+      },
+      {
+        "author": "Tom Reid (Corbel Support)",
+        "role": "agent",
+        "created_at": "2026-07-14T11:10:00Z",
+        "body": "Could you send the log from Logs > Card prep?"
+      },
+      {
+        "author": "Grace Adeyemi",
+        "role": "end-user",
+        "created_at": "2026-07-14T12:48:00Z",
+        "body": "Attached. The last line is: INSTALL [for install] TC-07 -> 6A80"
+      },
+      {
+        "author": "Tom Reid (Corbel Support)",
+        "role": "agent",
+        "created_at": "2026-07-14T13:20:00Z",
+        "body": "Thanks Grace, it's a problem with the applet in 8.3. The fix will be in 8.3.3; in the meantime use the applet attached."
+      }
+    ]
+  },
+  {
+    "id": 48066,
+    "subject": "Error 6A80 when preparing cards",
+    "status": "solved",
+    "priority": "normal",
+    "tags": [
+      "card-prep"
+    ],
+    "organization": "Lumen Retail Systems",
+    "created_at": "2026-07-16T15:05:00Z",
+    "comments": [
+      {
+        "author": "Jon Ashby",
+        "role": "end-user",
+        "created_at": "2026-07-16T15:05:00Z",
+        "body": "As title. All cards from the new set. 8.3."
+      },
+      {
+        "author": "Tom Reid (Corbel Support)",
+        "role": "agent",
+        "created_at": "2026-07-16T15:40:00Z",
+        "body": "Known issue, fixed in 8.3.3. Workaround attached."
+      }
+    ]
+  },
+  {
+    "id": 48140,
+    "subject": "Invoice query",
+    "status": "solved",
+    "priority": "low",
+    "tags": [
+      "billing"
+    ],
+    "organization": "Northgate Terminals",
+    "created_at": "2026-08-04T09:00:00Z",
+    "comments": [
+      {
+        "author": "Northgate Accounts",
+        "role": "end-user",
+        "created_at": "2026-08-04T09:00:00Z",
+        "body": "Hi, invoice INV-20931 is for 12 seats but we have 10. Can you check?\n\nThanks, Accounts"
+      },
+      {
+        "author": "Sam Okafor (Corbel Support)",
+        "role": "agent",
+        "created_at": "2026-08-04T10:12:00Z",
+        "body": "I've passed this to our accounts team, who'll reply directly."
+      }
+    ]
+  },
+  {
+    "id": 48203,
+    "subject": "Export contactless results to Excel?",
+    "status": "solved",
+    "priority": "low",
+    "tags": [
+      "report",
+      "question"
+    ],
+    "organization": "Halse Devices",
+    "created_at": "2026-08-19T13:30:00Z",
+    "comments": [
+      {
+        "author": "Dan Morley",
+        "role": "end-user",
+        "created_at": "2026-08-19T13:30:00Z",
+        "body": "Is there a way to get the contactless test results into Excel? The report is PDF only and we need to track results across runs."
+      },
+      {
+        "author": "Sam Okafor (Corbel Support)",
+        "role": "agent",
+        "created_at": "2026-08-19T14:05:00Z",
+        "body": "Not today, though you can export the run log as CSV from Results > Export. I've added your vote to the feature request."
+      }
+    ]
+  },
+  {
+    "id": 48266,
+    "subject": "Contactless limit tests for 2027 scheme rules",
+    "status": "solved",
+    "priority": "low",
+    "tags": [
+      "test-plans",
+      "question"
+    ],
+    "organization": "Ferrier Acquiring",
+    "created_at": "2026-09-02T08:45:00Z",
+    "comments": [
+      {
+        "author": "Grace Adeyemi",
+        "role": "end-user",
+        "created_at": "2026-09-02T08:45:00Z",
+        "body": "The schemes are changing the contactless limit tests from 2027. Will the suite have the new test plans, and when?"
+      },
+      {
+        "author": "Sam Okafor (Corbel Support)",
+        "role": "agent",
+        "created_at": "2026-09-02T09:30:00Z",
+        "body": "Yes, they're planned for 8.5."
+      }
+    ]
+  },
+  {
+    "id": 48291,
+    "subject": "Card not detected in reader",
+    "status": "solved",
+    "priority": "normal",
+    "tags": [
+      "rig",
+      "contact"
+    ],
+    "organization": "Arkwright POS",
+    "created_at": "2026-09-08T11:20:00Z",
+    "comments": [
+      {
+        "author": "Ravi Shah",
+        "role": "end-user",
+        "created_at": "2026-09-08T11:20:00Z",
+        "body": "Our contact reader keeps saying \"Card not detected\" for chip cards, maybe one time in five. We have to take the card out and put it back. 8.3.3."
+      },
+      {
+        "author": "Tom Reid (Corbel Support)",
+        "role": "agent",
+        "created_at": "2026-09-08T12:00:00Z",
+        "body": "That's usually dirty contacts in the reader. Could you clean it with the cleaning card from the rig box and try again?"
+      },
+      {
+        "author": "Ravi Shah",
+        "role": "end-user",
+        "created_at": "2026-09-08T14:30:00Z",
+        "body": "Cleaned it, works now. Thanks!"
+      }
+    ]
+  },
+  {
+    "id": 48362,
+    "subject": "Tap transactions all failing since 8.4",
+    "status": "solved",
+    "priority": "urgent",
+    "tags": [
+      "rig"
+    ],
+    "organization": "Pellow Payments",
+    "created_at": "2026-09-22T08:05:00Z",
+    "comments": [
+      {
+        "author": "Marta Kowal",
+        "role": "end-user",
+        "created_at": "2026-09-22T08:05:00Z",
+        "body": "We upgraded to 8.4 yesterday and now every tap test on our rig times out. Insert and swipe are fine. The rig is a T-200 with the CL-3 reader.\n\nMarta"
+      },
+      {
+        "author": "Sam Okafor (Corbel Support)",
+        "role": "agent",
+        "created_at": "2026-09-22T09:15:00Z",
+        "body": "Thanks Marta, I've reproduced this on a T-200 here and raised it with engineering."
+      },
+      {
+        "author": "Sam Okafor (Corbel Support)",
+        "role": "agent",
+        "created_at": "2026-10-20T09:00:00Z",
+        "body": "This is fixed in 8.4.2, out today. If you can't upgrade yet, set the poll timeout to 500 ms in the rig profile: Rig > Profile > Contactless > Poll timeout."
+      }
+    ]
+  },
+  {
+    "id": 48375,
+    "subject": "NFC tests timing out",
+    "status": "solved",
+    "priority": "high",
+    "tags": [
+      "rig"
+    ],
+    "organization": "Tamar Card Services",
+    "created_at": "2026-09-24T14:12:00Z",
+    "comments": [
+      {
+        "author": "Owen Price",
+        "role": "end-user",
+        "created_at": "2026-09-24T14:12:00Z",
+        "body": "After updating to 8.4 our NFC test cases stop with TIMEOUT before the card is read. From the log:\n\n14:02:11.204 [CL3] RF field on\n14:02:11.355 [CL3] poll: no response (150 ms)\n14:02:11.356 [CL3] abort: TIMEOUT\n14:02:11.357 [RUN] case CL-001 FAILED\n\nOwen Price | Test Engineer | Tamar Card Services\nt: 01632 960412\n\nThis email and any files transmitted with it are confidential and intended solely for the use of the individual or entity to whom they are addressed. If you have received this email in error please notify the sender immediately and delete it from your system."
+      },
+      {
+        "author": "Sam Okafor (Corbel Support)",
+        "role": "agent",
+        "created_at": "2026-09-24T15:00:00Z",
+        "body": "Thanks Owen, another customer has the same problem and engineering are on it. As a workaround, set the poll timeout to 500 ms in the rig profile."
+      }
+    ]
+  },
+  {
+    "id": 48379,
+    "subject": "Where is the ICC document for TC-41?",
+    "status": "solved",
+    "priority": "high",
+    "tags": [
+      "test-plans",
+      "icc"
+    ],
+    "organization": "Lumen Retail Systems",
+    "created_at": "2026-09-25T10:00:00Z",
+    "comments": [
+      {
+        "author": "Jon Ashby",
+        "role": "end-user",
+        "created_at": "2026-09-25T10:00:00Z",
+        "body": "The 8.4 test plan for the new debit scheme uses test card TC-41, but there's no ICC document for it in the release, so we can't personalise the card."
+      },
+      {
+        "author": "Priya Nair (Corbel Support)",
+        "role": "agent",
+        "created_at": "2026-09-25T10:45:00Z",
+        "body": "You're right, it's missing from the package. I've raised it with engineering and attached the document here."
+      }
+    ]
+  },
+  {
+    "id": 48381,
+    "subject": "PDF export broken for Polish merchant names",
+    "status": "hold",
+    "priority": "normal",
+    "tags": [
+      "report",
+      "pdf"
+    ],
+    "organization": "Northgate Terminals",
+    "created_at": "2026-09-25T13:25:00Z",
+    "comments": [
+      {
+        "author": "Lena Fischer",
+        "role": "end-user",
+        "created_at": "2026-09-25T13:25:00Z",
+        "body": "Merchant names with Polish letters (ł, ś, ż) come out as question marks in the PDF report.\n\nKind regards,\nLena Fischer\nCertification Engineer, Northgate Terminals\nPlease consider the environment before printing this email."
+      },
+      {
+        "author": "Sam Okafor (Corbel Support)",
+        "role": "agent",
+        "created_at": "2026-09-25T14:00:00Z",
+        "body": "This is a known issue we're working on. The HTML report shows them correctly in the meantime."
+      }
+    ]
+  },
+  {
+    "id": 48402,
+    "subject": "Test plan refers to card 41 but no data",
+    "status": "solved",
+    "priority": "normal",
+    "tags": [
+      "test-plans"
+    ],
+    "organization": "Ferrier Acquiring",
+    "created_at": "2026-10-01T09:10:00Z",
+    "comments": [
+      {
+        "author": "Grace Adeyemi",
+        "role": "end-user",
+        "created_at": "2026-10-01T09:10:00Z",
+        "body": "Plan DS-2027-B step 3 says \"insert TC-41\". We don't have a TC-41 file."
+      },
+      {
+        "author": "Priya Nair (Corbel Support)",
+        "role": "agent",
+        "created_at": "2026-10-01T09:50:00Z",
+        "body": "It was missing from 8.4. It's attached here, and fixed in 8.4.1."
+      }
+    ]
+  },
+  {
+    "id": 48405,
+    "subject": "Licence dongle not recognised after IT updates",
+    "status": "solved",
+    "priority": "high",
+    "tags": [
+      "licence",
+      "dongle"
+    ],
+    "organization": "Halse Devices",
+    "created_at": "2026-10-01T15:30:00Z",
+    "comments": [
+      {
+        "author": "Dan Morley",
+        "role": "end-user",
+        "created_at": "2026-10-01T15:30:00Z",
+        "body": "Our IT pushed updates to the test PCs and now the USB licence dongle isn't recognised. The suite says \"No licence found\" and the light on the dongle is off."
+      },
+      {
+        "author": "Priya Nair (Corbel Support)",
+        "role": "agent",
+        "created_at": "2026-10-01T16:10:00Z",
+        "body": "This one is different from the licence service problem some customers had in July: your IT's device policy removed the dongle driver. Reinstall the driver from the Corbel downloads page. On locked-down PCs, IT will need to allow it."
+      }
+    ]
+  },
+  {
+    "id": 48433,
+    "subject": "Card not presented errors - urgent",
+    "status": "solved",
+    "priority": "urgent",
+    "tags": [
+      "rig",
+      "urgent"
+    ],
+    "organization": "Ferrier Acquiring",
+    "created_at": "2026-10-06T07:40:00Z",
+    "comments": [
+      {
+        "author": "Grace Adeyemi",
+        "role": "end-user",
+        "created_at": "2026-10-06T07:40:00Z",
+        "body": "Our contactless rig says \"card not presented\" for wave payments, every case. We have a certification window next week, so please treat this as urgent. Suite 8.4."
+      },
+      {
+        "author": "Tom Reid (Corbel Support)",
+        "role": "agent",
+        "created_at": "2026-10-06T08:20:00Z",
+        "body": "This looks like the contactless timeout issue in 8.4. Set the poll timeout to 500 ms in the rig profile; a fix is coming in 8.4.2."
+      },
+      {
+        "author": "Grace Adeyemi",
+        "role": "end-user",
+        "created_at": "2026-10-06T09:02:00Z",
+        "body": "That worked, thank you."
+      }
+    ]
+  },
+  {
+    "id": 48441,
+    "subject": "Strange characters in test report",
+    "status": "hold",
+    "priority": "normal",
+    "tags": [
+      "report"
+    ],
+    "organization": "Pellow Payments",
+    "created_at": "2026-10-08T10:15:00Z",
+    "comments": [
+      {
+        "author": "Marta Kowal",
+        "role": "end-user",
+        "created_at": "2026-10-08T10:15:00Z",
+        "body": "Hi again, the report is still showing ? in our merchant names on 8.4. Is there a date for the fix?\n\nMarta"
+      },
+      {
+        "author": "Sam Okafor (Corbel Support)",
+        "role": "agent",
+        "created_at": "2026-10-08T11:00:00Z",
+        "body": "Still in progress, sorry Marta. The HTML report works in the meantime."
+      }
+    ]
+  },
+  {
+    "id": 48470,
+    "subject": "Can't run contactless scheme tests",
+    "status": "solved",
+    "priority": "high",
+    "tags": [
+      "rig"
+    ],
+    "organization": "Lumen Retail Systems",
+    "created_at": "2026-10-15T13:00:00Z",
+    "comments": [
+      {
+        "author": "Jon Ashby",
+        "role": "end-user",
+        "created_at": "2026-10-15T13:00:00Z",
+        "body": "Running 8.4.1. Every CL case fails at the start with \"no card\". Contact cases pass."
+      },
+      {
+        "author": "Tom Reid (Corbel Support)",
+        "role": "agent",
+        "created_at": "2026-10-15T13:35:00Z",
+        "body": "Please upgrade to 8.4.2, out next week, or set the poll timeout to 500 ms in the meantime."
+      }
+    ]
+  },
+  {
+    "id": 48488,
+    "subject": "Suite says unlicensed on 2 of 5 PCs",
+    "status": "solved",
+    "priority": "normal",
+    "tags": [
+      "licence"
+    ],
+    "organization": "Northgate Terminals",
+    "created_at": "2026-10-19T09:20:00Z",
+    "comments": [
+      {
+        "author": "Lena Fischer",
+        "role": "end-user",
+        "created_at": "2026-10-19T09:20:00Z",
+        "body": "Two of our five test PCs have said \"Unlicensed\" since last week. The other three are fine. All on 8.3.1.\n\nKind regards,\nLena Fischer\nCertification Engineer, Northgate Terminals\nPlease consider the environment before printing this email."
+      },
+      {
+        "author": "Priya Nair (Corbel Support)",
+        "role": "agent",
+        "created_at": "2026-10-19T10:05:00Z",
+        "body": "Those two will have had the Windows update that changes how the PC is identified. Upgrade them to 8.3.3 or later and they'll re-activate on their own."
+      }
+    ]
+  },
+  {
+    "id": 48502,
+    "subject": "Contactless kernel update",
+    "status": "solved",
+    "priority": "low",
+    "tags": [
+      "question"
+    ],
+    "organization": "Arkwright POS",
+    "created_at": "2026-10-22T11:45:00Z",
+    "comments": [
+      {
+        "author": "Ravi Shah",
+        "role": "end-user",
+        "created_at": "2026-10-22T11:45:00Z",
+        "body": "Does the suite support the scheme's new contactless kernel version? Our terminals ship with it in January."
+      },
+      {
+        "author": "Sam Okafor (Corbel Support)",
+        "role": "agent",
+        "created_at": "2026-10-22T12:20:00Z",
+        "body": "Yes, from 8.4."
+      }
+    ]
+  },
+  {
+    "id": 48526,
+    "subject": "TC-41 data not in 8.4.2 either?",
+    "status": "solved",
+    "priority": "high",
+    "tags": [
+      "test-plans",
+      "icc"
+    ],
+    "organization": "Tamar Card Services",
+    "created_at": "2026-10-27T08:30:00Z",
+    "comments": [
+      {
+        "author": "Owen Price",
+        "role": "end-user",
+        "created_at": "2026-10-27T08:30:00Z",
+        "body": "We had the TC-41 document emailed to us for 8.4, but it still isn't in the 8.4.2 package. We were told it was fixed in 8.4.1.\n\nOwen Price | Test Engineer | Tamar Card Services\nt: 01632 960412\n\nThis email and any files transmitted with it are confidential and intended solely for the use of the individual or entity to whom they are addressed. If you have received this email in error please notify the sender immediately and delete it from your system."
+      },
+      {
+        "author": "Priya Nair (Corbel Support)",
+        "role": "agent",
+        "created_at": "2026-10-27T09:15:00Z",
+        "body": "Sorry Owen, it was left out of 8.4.2's package as well. It's in 8.4.3, which is due on 10 November."
+      }
+    ]
+  },
+  {
+    "id": 48561,
+    "subject": "Test run hangs at 98%",
+    "status": "open",
+    "priority": "high",
+    "tags": [
+      "runner"
+    ],
+    "organization": "Halse Devices",
+    "created_at": "2026-11-03T16:00:00Z",
+    "comments": [
+      {
+        "author": "Dan Morley",
+        "role": "end-user",
+        "created_at": "2026-11-03T16:00:00Z",
+        "body": "Long test runs (over 200 cases) hang at 98% and never finish. Short runs are fine. 8.4.2."
+      },
+      {
+        "author": "Tom Reid (Corbel Support)",
+        "role": "agent",
+        "created_at": "2026-11-03T16:40:00Z",
+        "body": "Thanks Dan, I've raised it with engineering. Could you send the run log?"
+      },
+      {
+        "author": "Dan Morley",
+        "role": "end-user",
+        "created_at": "2026-11-04T08:15:00Z",
+        "body": "Attached."
+      }
+    ]
+  },
+  {
+    "id": 48590,
+    "subject": "Can we run tests from the command line?",
+    "status": "solved",
+    "priority": "low",
+    "tags": [
+      "runner",
+      "question"
+    ],
+    "organization": "Pellow Payments",
+    "created_at": "2026-11-09T10:30:00Z",
+    "comments": [
+      {
+        "author": "Marta Kowal",
+        "role": "end-user",
+        "created_at": "2026-11-09T10:30:00Z",
+        "body": "We'd like to run the suite overnight from our build server. Is there a command-line runner?"
+      },
+      {
+        "author": "Sam Okafor (Corbel Support)",
+        "role": "agent",
+        "created_at": "2026-11-09T11:00:00Z",
+        "body": "Not yet, but it's on the roadmap."
+      }
+    ]
+  },
+  {
+    "id": 48622,
+    "subject": "Any update??",
+    "status": "open",
+    "priority": "normal",
+    "tags": [],
+    "organization": "Halse Devices",
+    "created_at": "2026-11-16T09:00:00Z",
+    "comments": [
+      {
+        "author": "Dan Morley",
+        "role": "end-user",
+        "created_at": "2026-11-16T09:00:00Z",
+        "body": "Any update on our ticket? It's been two weeks.\n\nRegards, Dan"
+      },
+      {
+        "author": "Tom Reid (Corbel Support)",
+        "role": "agent",
+        "created_at": "2026-11-16T09:30:00Z",
+        "body": "Hi Dan, engineering are still investigating the hang at 98%. I'll update you as soon as I hear."
+      }
+    ]
+  },
+  {
+    "id": 48655,
+    "subject": "Contactless tests failing after update",
+    "status": "new",
+    "priority": "urgent",
+    "tags": [],
+    "organization": "Northgate Terminals",
+    "created_at": "2026-11-23T08:12:00Z",
+    "comments": [
+      {
+        "author": "Lena Fischer",
+        "role": "end-user",
+        "created_at": "2026-11-23T08:12:00Z",
+        "body": "Since we installed 8.4 on Monday, every contactless test case on our T-200 rig fails with \"Card not detected\". Contact tests are fine. We have a certification slot booked for Thursday, so please help!\n\nKind regards,\nLena Fischer\nCertification Engineer, Northgate Terminals\nPlease consider the environment before printing this email."
+      }
+    ]
+  }
+]

@@ -1,0 +1,27 @@
+Issue key,Issue Type,Summary,Status,Resolution,Priority,Component/s,Affects Version/s,Fix Version/s,Created,Resolved,Description,Comment,Comment,Custom field (Zendesk Ticket IDs)
+CTS-1150,Bug,Report PDF: characters outside WinAnsi in merchant name rendered as '?',In Progress,Unresolved,Medium,Reports,8.3.0,,20/Jun/26 11:02 AM,,"The PDF renderer doesn't embed a font and falls back to a base-14 font with WinAnsi encoding, so any character outside WinAnsi is written as '?'.
+
+Repro: set the merchant name to 'Łódź Test', run any plan, export PDF.
+Expected: 'Łódź Test'
+Actual: '?ód? Test'
+
+The HTML report is fine.",28/Jun/26 3:40 PM;akhan;Needs an embedded Unicode font. Licence check on Noto Sans before we ship it.,14/Oct/26 9:15 AM;akhan;Still blocked on the font licence review. Another customer ticket this week.,"47912, 48381"
+CTS-1164,Bug,Licensing: activation rejected (LIC-17) when machine fingerprint changes after OS update,Done,Fixed,High,Licensing,"8.3.0, 8.3.1",8.3.3,02/Jul/26 10:20 AM,17/Jul/26 4:05 PM,"The licence service builds the machine fingerprint from several values, including the OS build number. The July cumulative update changes the build number, so the fingerprint no longer matches the activation and the service rejects it with LIC-17.
+
+Fix: drop the OS build from the fingerprint, and accept a one-off rebind for machines activated under the old fingerprint.",03/Jul/26 9:00 AM;priya.nair;Support workaround until the fix: issue a temporary licence file.,17/Jul/26 4:05 PM;jbell;Merged. Fingerprint v3 ignores the OS build. Re-activation is automatic on first start.,"47988, 48031"
+CTS-1172,Bug,Release 8.3 packaged debit applet 2.1 instead of 2.3; INSTALL fails with SW 6A80 on new card images,Done,Fixed,Highest,Packaging,8.3.0,8.3.3,10/Jul/26 9:30 AM,18/Jul/26 10:50 AM,"The 8.3 card images expect debit applet 2.3 (new install parameters). The release package still contains applets/debit-2.1.cap from 8.2, so INSTALL [for install] returns 6A80 (incorrect data).
+
+Root cause: the packaging script copies applets from a hard-coded folder, not from the build output. Nothing checks the applet versions in the package before release.",10/Jul/26 2:15 PM;tom.reid;Workaround for customers: send debit-2.3.cap by hand.,18/Jul/26 10:50 AM;jbell;Fixed the packaging path. We need a pre-release check that every file in the package is the version the release notes say.,"48025, 48066"
+CTS-1181,Story,Export test results to CSV/Excel,To Do,Unresolved,Low,Reports,,,20/Aug/26 10:00 AM,,"As a test engineer I want to export test results, including contactless timings, to CSV, so that I can track them across runs.",,,48203
+CTS-1184,Story,Test plans for the 2027 contactless limit rules,In Progress,Unresolved,Medium,Test Plans,,8.5,03/Sep/26 11:30 AM,,New scheme test plans for the 2027 contactless limit changes: 14 new cases across two plans.,,,48266
+CTS-1186,Improvement,Contact reader: 'Card not detected' should suggest cleaning the contacts,To Do,Unresolved,Low,Rig,,,09/Sep/26 3:00 PM,,Most 'Card not detected' tickets for the contact reader turn out to be dirty contacts. Add a hint to the message: 'Clean the reader with the cleaning card and try again.',,,48291
+CTS-1187,Bug,CL: poll timeout from rig profile ignored after 8.4 profile migration (falls back to 150 ms),Done,Fixed,Highest,Rig,"8.4.0, 8.4.1",8.4.2,23/Sep/26 9:40 AM,16/Oct/26 2:30 PM,"8.4 migrates rig profiles to the new schema. The migration drops cl.poll_timeout_ms, so the CL-3 driver falls back to its 150 ms default. Most cards take 300-400 ms to answer the first poll, so the reader aborts before the card responds. Contact and magstripe are unaffected.
+
+Workaround: Rig > Profile > Contactless > Poll timeout = 500 ms.
+Fix: carry the setting across in the migration, and raise the default to 500 ms.","24/Sep/26 3:20 PM;sam.okafor;Two customers so far, linked.",16/Oct/26 2:30 PM;jbell;Fixed in 8.4.2. Profiles already migrated by 8.4.0 or 8.4.1 are repaired on first start.,"48362, 48375"
+CTS-1190,Bug,8.4 package missing ICC document for TC-41,Done,Fixed,High,Packaging,"8.4.0, 8.4.2","8.4.1, 8.4.3",29/Sep/26 10:10 AM,06/Nov/26 4:45 PM,"Test plan DS-2027-B uses test card TC-41, but icc/TC-41.xml isn't in the release package.
+
+Same family as CTS-1172: nothing checks the package against the test plans before release.",27/Oct/26 9:20 AM;priya.nair;Reopened. 8.4.2's package is missing it again: the fix went into the 8.4.1 branch only.,06/Nov/26 4:45 PM;jbell;In 8.4.3. Raising again that we need an automated pre-package check.,"48379, 48402, 48526"
+CTS-1193,Bug,Dongle driver removed on PCs with a device installation policy,To Do,Unresolved,Medium,Licensing,8.4.0,,02/Oct/26 9:00 AM,,"Where IT policy blocks device driver installs, an OS update removes the dongle driver and the suite reports 'No licence found'. Document the policy exception customers' IT needs; consider a driverless dongle.",,,48405
+CTS-1205,Bug,Long runs (200+ cases) hang at 98%,Open,Unresolved,High,Runner,8.4.2,,04/Nov/26 9:30 AM,,Report generation waits on a lock held by the log writer once the run log passes 64 MB. Investigating.,05/Nov/26 11:00 AM;akhan;Reproduced with Halse's log. Lock order problem in ReportBuilder.Finish.,,48561
+CTS-1210,Story,Command-line test runner,To Do,Unresolved,Medium,Runner,,,10/Nov/26 2:00 PM,,"Run a test plan headless from a build server, with an exit code and JUnit XML results.",,,48590

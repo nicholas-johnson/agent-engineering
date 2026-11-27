@@ -46,6 +46,7 @@ RAG = find_module("rag-and-proprietary-knowledge")
 AI_DEV = find_module("ai-assisted-development")
 SECURITY = find_module("security-and-deployment")
 EVALUATION = find_module("evaluation-and-production")
+PLANNING = find_module("planning-a-project")
 
 SCRIPTS: tuple[ScriptCase, ...] = (
     # --- Intro to Language Models (all offline) ---
@@ -515,6 +516,11 @@ SCRIPTS: tuple[ScriptCase, ...] = (
     ),
     ScriptCase(
         f"{EVALUATION}/playground/synthetic-questions/play.py", outputs=("questions.json",), keys=("OPENAI_API_KEY",)
+    ),
+    # --- Planning a Project ---
+    ScriptCase(f"{PLANNING}/demo/03_try_the_search.py", outputs=("03_try_the_search.json",)),
+    ScriptCase(
+        f"{PLANNING}/playground/tool-descriptions/play.py", outputs=("choices.json",), keys=("OPENAI_API_KEY",)
     ),
     # --- Social clip companion script ---
     ScriptCase("social-scripts/02-how-ai-learns/neuron.py"),
