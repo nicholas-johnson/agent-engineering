@@ -20,9 +20,9 @@ Finds Corbel's Jira work items and Zendesk tickets about the same problem as a n
 
 ## Rules
 
-- Python 3.13, run with `uv`.
+- Python, run with `uv`.
 - Nothing writes to Jira or Zendesk, except **Post** in `agent-drafts.md`, and only as an internal note.
-- Never send real ticket text to any service before `BRIEF.md`'s open question about OpenAI is answered. Use `data/`.
+- Never send real ticket text to any service before `BRIEF.md`'s open question about OpenAI is answered. Use the sample exports, `jira.csv` and `zendesk.json`.
 - Read API keys from `.env`. Never print or commit one.
 - Don't change an acceptance criterion to make it pass. If one is wrong, stop and say why.
 

@@ -15,15 +15,15 @@
 
 A model that checks whether a request is ambiguous, and asks clarifying questions before writing code, produces more correct code than one that guesses. Look for the section on how it decides a requirement is ambiguous. It's the brief's interview, automated, and it connects to `demo/02_the_brief.md`.
 
-⭐ **Patton, J. (2014). *User Story Mapping: Discover the Whole Story, Build the Right Product.* O'Reilly.**
+⭐ **Patton, J., with Economy, P. (2014). *User Story Mapping: Discover the Whole Story, Build the Right Product.* O'Reilly.**
 
-How to get from "what do people do?" to a set of small pieces worth building, by laying out the journey first. Read chapter 1, on why shared documents aren't shared understanding. It connects to sections 2 and 4: the brief and the journeys.
+How to get from "what do people do?" to a set of small pieces worth building, by laying out the journey first. Read the opening section, "Read This First", on why shared documents aren't shared understanding. It connects to sections 2 and 4: the brief and the journeys.
 
 ### Research and build vs buy (section 3)
 
 **Nygard, M. (2011). "Documenting Architecture Decisions." Cognitect blog.** https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions
 
-The short post that started **architecture decision records**: a decision, its context, and its consequences, one per file. Read all of it; it's two pages. `TECH.md` is a lighter version, and the "cheap to change, and not" list comes from the same idea. It also belongs with section 6.
+The short post that started **architecture decision records**: a decision, its context, and its consequences, one per file. Read all of it; it's short. `TECH.md` is a lighter version, and the "cheap to change, and not" list comes from the same idea. It also belongs with section 6.
 
 ### UX, for people and for models (section 4)
 
@@ -41,19 +41,19 @@ How to name, describe and shape tools so a model uses them well, and how to eval
 
 Using real examples as the specification, so the same examples become the tests. Read chapter 7, on illustrating requirements with examples. It's the idea behind writing criteria with ticket numbers, in `demo/05_features.md`.
 
-**North, D. (2006). "Introducing BDD." *Better Software* magazine.** https://dannorth.net/introducing-bdd/
+**North, D. (2006). "Introducing BDD." *Better Software* magazine, March 2006.** https://dannorth.net/blog/introducing-bdd/
 
-Where **Given / When / Then** came from. Read the section on the template for acceptance criteria.
+Where **Given / When / Then** came from. Read the section "BDD provides a 'ubiquitous language' for analysis".
 
 ### The plan (section 7)
 
-**Jiang, X., Dong, Y., Wang, L., Fang, Z., Shang, Q., Li, G., Jin, Z., & Jiao, W. (2024). Self-Planning Code Generation with Large Language Models. *ACM Transactions on Software Engineering and Methodology*, 33(7). arXiv:2303.06689.** https://arxiv.org/abs/2303.06689
+**Jiang, X., Dong, Y., Wang, L., Fang, Z., Shang, Q., Li, G., Jin, Z., & Jiao, W. (2024). Self-planning Code Generation with Large Language Models. *ACM Transactions on Software Engineering and Methodology*, 33(7), Article 182, 1–30. arXiv:2303.06689.** https://arxiv.org/abs/2303.06689
 
 Having a model write a short plan before the code, then follow it, gives better code than asking for the code directly. Look for the comparison with and without planning. It's the reason the run sheet ends in Plan mode: "Plan step 1 of PLAN.md".
 
 **Cockburn, A. (2004). *Crystal Clear: A Human-Powered Methodology for Small Teams.* Addison-Wesley.**
 
-The source of the **walking skeleton**: the thinnest version that works end to end, built first. Read the part on the walking skeleton strategy. It's step 1 of `PLAN.md`.
+Describes the **walking skeleton**: the thinnest version that works end to end, built first. Read the walking skeleton strategy in chapter 3. It's step 1 of `PLAN.md`.
 
 **AGENTS.md (2025). *AGENTS.md: a simple, open format for guiding coding agents.*** https://agents.md
 
@@ -67,7 +67,7 @@ A toolkit for **spec-driven development**: a specification, a plan and a task li
 
 ## Books, videos and posts
 
-- **Brooks, F. P. (1995). *The Mythical Man-Month* (anniversary ed.). Addison-Wesley.** Chapter 11, "Plan to Throw One Away", for why a thin first version teaches you what to plan.
+- **Brooks, F. P. (1995). *The Mythical Man-Month* (anniversary ed.). Addison-Wesley.** Chapter 11, "Plan to Throw One Away", then chapter 19, where Brooks says that advice was too simple and argues for growing a system in increments instead: a thin first version, then one step at a time.
 - **Klein, G. (2007). "Performing a Project Premortem." *Harvard Business Review*, 85(9), 18–19.** The exercise in `playground/red-team-the-plan`, in one page.
 
 ## Extensions
