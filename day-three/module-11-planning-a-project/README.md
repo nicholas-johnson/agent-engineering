@@ -1,6 +1,6 @@
 # Module 11 — Planning a Project
 
-> Corbel Test Systems, a made-up company that makes card-testing software, has three projects on its list: an **issue finder** that searches Jira and Zendesk by meaning, a refactor of **CT**, an old card transaction tester, into C#, and an **environment checker** for the files in each release. Each has two parts: the software, and MCP tools to inspect or drive it, perhaps with an agent. With a coding agent, typing the code is the quick part; building the wrong thing is the slow part. So before anything is built, we plan, in a folder of Markdown files that an agent helps write and the business decides. First, **what kind of thing** each project is: only the issue finder needs a model in the software itself. Then a one-page **brief**, written by having the agent interview us. **Research**: the data we have, the search we already have (it puts the bug with the fix 13th of 28), the APIs, and what we could buy. **UX**: who uses it, where, and how, including the model, which reads nothing but the tools' names and descriptions; and a clickable mock-up. **Features**, one file each, with acceptance criteria written as tests waiting to be run. **Technology**: each decision, its options and why. And **the plan**: small steps, the first one end to end, each with a check, and an `AGENTS.md` for the agent that builds it. Module 12 comes back to the projects to make sure what's built is right.
+> Corbel Test Systems, a made-up company that makes card-testing software, has three projects on its list: an **issue finder** that searches Jira and Zendesk by meaning, a refactor of **CT**, an old card transaction tester, into C#, and an **environment checker** for the files in each release. Each has two parts: the software, and MCP tools to inspect or drive it, perhaps with an agent. With a coding agent, typing the code is the quick part; building the wrong thing is the slow part. So before anything is built, we plan, in a folder of Markdown files that an agent helps write and the business decides. First, **what kind of thing** each project is: only the issue finder needs a model in the software itself. Then a one-page **brief**, written by having the agent interview us. **Research**: the data we have, the search we already have (in the worked example, it puts the bug with the fix 13th of 28), the APIs, and what we could buy. **UX**: who uses it, where, and how, including the model, which reads nothing but the tools' names and descriptions; and a clickable mock-up. **Features**, one file each, with acceptance criteria written as tests waiting to be run. **Technology**: each decision, its options and why. And **the plan**: small steps, the first one end to end, each with a check, and an `AGENTS.md` for the agent that builds it. Module 12 comes back to the projects to make sure what's built is right.
 
 ## Learning goals
 
@@ -33,18 +33,14 @@ Everything here is made up. Corbel Test Systems, its customers and its products 
 
 The tickets hide four problems that keep coming back: contactless tests failing after upgrading to 8.4, licences rejected after a Windows update, files missing from a release package, and wrong characters in the PDF report. The newest ticket, #48655, is a repeat of the first.
 
-## Running the demos
+## The run sheets
 
-Most of this module happens in Cursor, from **run sheets**: the setup, what to paste, and what to point out. One step has a Python script. From this folder:
+This module has no scripts to run. It happens in Cursor, where the delegates plan with an agent, and then build what they planned. Each section has a **run sheet**: the setup, what to paste, and what to point out.
 
-```bash
-uv run python demo/03_try_the_search.py
-```
-
-| Section | Run sheet or script | Writes |
-|---------|---------------------|--------|
+| Section | Run sheet | Writes |
+|---------|-----------|--------|
 | 2. The brief | [`demo/02_the_brief.md`](demo/02_the_brief.md) | `BRIEF.md` |
-| 3. Research | [`demo/03_try_the_search.py`](demo/03_try_the_search.py), then [`demo/03_research.md`](demo/03_research.md) | `demo/output/03_try_the_search.json`, then `RESEARCH.md` |
+| 3. Research | [`demo/03_research.md`](demo/03_research.md) | `RESEARCH.md` |
 | 4. UX | [`demo/04_ux.md`](demo/04_ux.md) | `UX.md`, `mockup.html` |
 | 5. Features | [`demo/05_features.md`](demo/05_features.md) | `features/*.md` |
 | 6. Technology | [`demo/06_technology.md`](demo/06_technology.md) | `TECH.md` |
@@ -107,34 +103,20 @@ Look for: whether every fact in the brief is something you said. Anything the ag
 
 ## 3. Research
 
-**Demo:** `demo/03_try_the_search.py`, then **run sheet:** [`demo/03_research.md`](demo/03_research.md)
+**Run sheet:** [`demo/03_research.md`](demo/03_research.md)
 
 Three kinds of research: the data you have, the tools you already have, and the world outside. For CT, research is mostly reading the old code.
 
 ### Try what you have
 
-The issue finder replaces a search box, so try one. The script searches the sample tickets by their words, ignoring plurals, for the new ticket's subject and for its error message:
+The issue finder replaces a search box, so try one first. The agent writes a throwaway script that searches the sample tickets by their words, as a search box does, once with the new ticket's subject and once with its error message, and then the script is deleted: only the answer matters. In the worked example:
 
-```text
-New ticket #48655: Contactless tests failing after update
+| Search | Tickets that matched | Where CTS-1187, the bug with the fix, came |
+|--------|----------------------|---------------------------------------------|
+| "Contactless tests failing after update" | 28 of 36 | 13th |
+| "card not detected" | 2, both about dirty contact readers | Not found |
 
-Search: contactless tests failing after update  (28 results)
-  #48362    Tap transactions all failing since 8.4
-  CTS-1181  Export test results to CSV/Excel
-  CTS-1184  Test plans for the 2027 contactless limit rules
-  #48031    Activation error LIC-17 after Windows patch
-  #48203    Export contactless results to Excel?
-
-Search: "card not detected"  (2 results)
-  CTS-1186  Contact reader: 'Card not detected' should suggest cleaning the contacts
-  #48291    Card not detected in reader
-
-The fix is in CTS-1187: CL: poll timeout from rig profile ignored after 8.4 profile migration (falls back to 150 ms)
-  contactless tests failing after update: 13 of 28
-  "card not detected": not found
-```
-
-28 of the 36 other tickets share a word with the subject. The first result happens to be a repeat, but the bug with the cause and fix is 13th. The error message finds two tickets about dirty contact readers: the same words, a different problem. Jira's own search is better than this script (it handles word endings and drops common words) but it's the same kind of search: words, not meaning.
+Almost every ticket shares a word with the subject, so the ranking means little; the error message finds the same words about a different problem. Jira's own search is better than a throwaway script (it handles word endings and drops common words), but it's the same kind of search: words, not meaning. That's the reason for the project, in numbers, and the baseline to beat.
 
 ### Ask the agent to research
 

@@ -16,7 +16,7 @@ The sample in `data/issue-finder/`: 11 Jira work items and 26 Zendesk tickets, J
 
 ### The search we have
 
-`demo/03_try_the_search.py` searches the sample by words, as a search box does. For the new ticket #48655's subject, "Contactless tests failing after update", 28 of the 36 other tickets match a word, and CTS-1187, the bug with the fix, comes 13th. For its error message, "card not detected", it finds two tickets about dirty contact readers, and not CTS-1187.
+We had the agent search the sample by words, as a search box does, matching whole words and ignoring plurals and common words like "after". For the new ticket #48655's subject, "Contactless tests failing after update", 28 of the 36 other tickets match a word, and CTS-1187, the bug with the fix, comes 13th. For its error message, "card not detected", it finds two tickets about dirty contact readers, and not CTS-1187.
 
 Jira's own text search is better than that, but not different in kind: it stems words ("tests" matches "test") and drops stop words, but it matches words, not meaning, and Atlassian says its fuzzy and proximity operators no longer have any effect. [1]
 

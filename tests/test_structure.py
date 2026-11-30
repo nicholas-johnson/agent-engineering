@@ -72,7 +72,9 @@ def test_module_follows_guide_layout(module_dir: Path) -> None:
     assert (module_dir / "README.md").is_file()
     assert (module_dir / "slides" / "src" / "slides.js").is_file()
     assert (module_dir / "demo").is_dir()
-    assert list((module_dir / "demo").glob("*.py")), f"{module_dir.name} has no demo scripts"
+    # A module whose work all happens in products (Module 11) has run sheets instead of scripts.
+    demos = list((module_dir / "demo").glob("*.py")) + list((module_dir / "demo").glob("*.md"))
+    assert demos, f"{module_dir.name} has no demo scripts or run sheets"
     assert (module_dir / "playground" / "README.md").is_file()
     assert (module_dir / "further-reading" / "README.md").is_file()
 

@@ -518,7 +518,6 @@ SCRIPTS: tuple[ScriptCase, ...] = (
         f"{EVALUATION}/playground/synthetic-questions/play.py", outputs=("questions.json",), keys=("OPENAI_API_KEY",)
     ),
     # --- Planning a Project ---
-    ScriptCase(f"{PLANNING}/demo/03_try_the_search.py", outputs=("03_try_the_search.json",)),
     ScriptCase(
         f"{PLANNING}/playground/tool-descriptions/play.py", outputs=("choices.json",), keys=("OPENAI_API_KEY",)
     ),

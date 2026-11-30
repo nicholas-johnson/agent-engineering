@@ -91,6 +91,7 @@ Most modules tell a story where each step breaks and leads to the next. A **surv
 A **tool module** (Module 7) is a survey of real products, such as Lovable, Claude Code and Cursor, where the demo is the product itself. The differences from other surveys:
 
 - A section whose demo happens in a product has a **run sheet** instead of a script: `demo/NN_tool.md`, numbered like a demo, with the setup, what to type, and what to point out. Keep Python demos for what Python does best, such as a baseline or a server the products connect to.
+- A module whose work all happens in a product (Modules 11 and 12, where delegates build with Cursor) has run sheets only, and no Python demos.
 - The demo handoff slide says where to switch to, with the run sheet as its subtitle: `Switch to Cursor: demo/04_cursor.md`.
 - Don't quote a live run in the README: it is different every time. Say what to build, the kind of prompts to use, and what to look for.
 - A playground folder can be an exercise in a product: a README with the steps and the files to drop in, without a `play.py`. Give it a script only when there is something to run.

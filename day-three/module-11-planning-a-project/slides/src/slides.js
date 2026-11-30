@@ -310,43 +310,22 @@ Don't suggest any technology yet.`,
   {
     type: 'title',
     content: {
-      title: 'Demo — Try what we have',
-      subtitle: 'Switch to terminal: python demo/03_try_the_search.py',
-      icon: 'rocket',
-    },
-  },
-  {
-    type: 'code',
-    content: {
-      title: 'The search we have',
-      code: `New ticket #48655: Contactless tests failing after update
-
-Search: contactless tests failing after update  (28 results)
-  #48362    Tap transactions all failing since 8.4
-  CTS-1181  Export test results to CSV/Excel
-  CTS-1184  Test plans for the 2027 contactless limit rules
-  #48031    Activation error LIC-17 after Windows patch
-  #48203    Export contactless results to Excel?
-
-Search: "card not detected"  (2 results)
-  CTS-1186  Contact reader: 'Card not detected' should ...
-  #48291    Card not detected in reader
-
-The fix is in CTS-1187: CL: poll timeout from rig profile ...
-  contactless tests failing after update: 13 of 28
-  "card not detected": not found`,
-      highlights: [
-        '28 of 36 tickets share a word; the bug with the fix is **13th**',
-        'The error message finds **dirty contact readers**: same words, different problem',
-      ],
-    },
-  },
-  {
-    type: 'title',
-    content: {
       title: 'Demo — Research',
       subtitle: 'Switch to Cursor: demo/03_research.md',
       icon: 'rocket',
+    },
+  },
+  {
+    type: 'standard',
+    content: {
+      title: 'The search we have',
+      icon: 'search',
+      points: [
+        'The agent writes a **throwaway** word search over the sample, runs it, and we delete it',
+        'For #48655’s subject: **28 of 36** tickets share a word, and CTS-1187, the bug with the fix, comes **13th**',
+        'For its error message, “card not detected”: two tickets about **dirty contact readers**',
+        'Words, not meaning: the reason for the project, and the baseline to beat',
+      ],
     },
   },
   {

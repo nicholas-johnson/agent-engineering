@@ -1,18 +1,27 @@
 # Run sheet: research
 
-The live demo for section 3. First, try what the business already has. Then Cursor looks at the data, searches the web, and writes `RESEARCH.md`, with a source for every fact.
+The live demo for section 3. First, Cursor tries what the business already has. Then it looks at the data, searches the web, and writes `RESEARCH.md`, with a source for every fact.
 
 Carry on in the same folder, with `BRIEF.md` committed.
 
 ## 1. Try what we have
 
-For the issue finder, the business already has a search box: two of them. From the module folder:
+For the issue finder, the business already has a search box: two of them. Before planning a better one, have the agent build the one they have, on the sample data, so you have a baseline.
 
-```bash
-uv run python demo/03_try_the_search.py
-```
+In Cursor, start a new chat (Cmd+N, Ctrl+N on Windows) and choose **Agent** mode. Paste:
 
-It searches the tickets in `data/issue-finder/` by their words, the way a search box does, for the new ticket's subject and for its error message. The bug with the fix comes 13th of 28 for the first, and isn't found at all by the second.
+> Ticket #48655 in zendesk.json is new. Search jira.csv and zendesk.json for it the way a search box does, by matching words, ignoring plurals: once with its subject, and once with its error message, "card not detected". Leave out #48655 itself. Write a short throwaway script for it in a scratch folder, run it, and show me how many tickets matched and the top five for each.
+
+Then, as support would know from memory, ask:
+
+> The bug with the cause and fix is CTS-1187. Where does it come in each search?
+
+Delete the script afterwards: only the answer matters. The worked example's run put CTS-1187 13th of the 28 tickets that matched the subject, and the error message found only two tickets, both about dirty contact readers. Yours may differ a little, depending on how the agent matches words.
+
+Point out:
+
+- A baseline in a few minutes. An agent makes throwaway code cheap enough to measure the thing you're replacing.
+- This is the reason for the project, in numbers. Jira's real search is better than this (it handles word endings and drops common words), but it's the same kind of search: words, not meaning.
 
 ## 2. Research
 
