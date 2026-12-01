@@ -26,7 +26,7 @@ Start a new chat in **Plan** mode and type:
 
 > Plan step 1 of PLAN.md.
 
-Read its plan, change anything you'd do differently, then build it. That's the work between now and Module 12.
+Read its plan, change anything you'd do differently, then build it. You'll carry on with the same project in Module 12.
 
 Point out:
 

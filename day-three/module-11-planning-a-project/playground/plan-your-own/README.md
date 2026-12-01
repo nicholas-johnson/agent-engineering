@@ -27,7 +27,7 @@ Things to notice: how many open questions have an owner who isn't in the room, a
 2. Write the acceptance criteria with real examples from your own data, the way the worked example uses ticket numbers.
 3. Time each planning step. Which took longest, and was it the agent or you?
 4. Hand the folder to a colleague with no explanation. Can they say what will be built, and how it will be checked?
-5. Build step 1 of the plan, and bring it to Module 12.
+5. Build step 1 of the plan, in a new chat. Did the check it names tell you it was done?
 
 ## Questions
 

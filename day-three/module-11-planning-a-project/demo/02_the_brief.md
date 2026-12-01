@@ -6,7 +6,7 @@ You need Cursor. Any plan works for the planning steps. Checked against Cursor's
 
 ## Set up
 
-Each project starts as a folder with its request in it. Copy one somewhere outside the course repository and put it in git, so you can see what each step changes. From the module folder:
+Each project starts as a folder with its request in it. Copy the one you picked somewhere outside the course repository and put it in git, so you can see what each step changes. From the module folder:
 
 ```bash
 cp -R data/issue-finder ~/issue-finder && cd ~/issue-finder && git init -q && git add . && git commit -qm "The request"

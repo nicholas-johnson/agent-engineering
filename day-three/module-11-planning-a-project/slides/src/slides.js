@@ -182,6 +182,18 @@ Automating it would be a massive time saver.`,
   {
     type: 'standard',
     content: {
+      title: 'Pick one',
+      icon: 'target',
+      points: [
+        'One **project**, or one of its two parts',
+        'Plan it in this module, with the run sheets',
+        'Build it with Cursor, and **carry on with it in Module 12**',
+      ],
+    },
+  },
+  {
+    type: 'standard',
+    content: {
       title: 'Takeaway',
       icon: 'lightbulb',
       points: [
@@ -740,7 +752,7 @@ comes: it may not be in the top five yet.`,
         'A **new chat** for each step: the files are the memory, not the conversation',
         '**Plan** mode: “Plan step 1 of PLAN.md”',
         'Read its plan, change it, then build',
-        'Bring what you have to **Module 12**',
+        'Carry on with the same project in **Module 12**',
       ],
     },
   },

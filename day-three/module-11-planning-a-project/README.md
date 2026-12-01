@@ -79,6 +79,8 @@ The three projects land in different places:
 
 And for each, the question of **buying**: Zendesk and Atlassian both sell AI features that find similar tickets. That's researched in section 3 and decided in section 6.
 
+**Pick one** to work on: a whole project, or one of its two parts. You plan it in this module with the run sheets, build it with Cursor, and carry on with the same piece in Module 12.
+
 ## 2. The brief
 
 **Run sheet:** [`demo/02_the_brief.md`](demo/02_the_brief.md)
@@ -201,7 +203,7 @@ Step 1 is the thinnest version that works **end to end**, both parts: read the e
 
 `AGENTS.md` is for the coding agent that builds it. Cursor reads it in every chat. It's short because it points at the other files rather than repeating them: which to read before each step, the commands, the rules ("Don't change an acceptance criterion to make it pass"), and what **done** means: the step's criteria pass, the earlier ones still do, and the golden-set score is no lower.
 
-Then the building starts, one step per new chat, in Plan mode: "Plan step 1 of PLAN.md." That's the work between this module and the next.
+Then the building starts, one step per new chat, in Plan mode: "Plan step 1 of PLAN.md." The building carries on in Module 12, on the same project.
 
 ## Summary
 
