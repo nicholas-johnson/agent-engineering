@@ -24,7 +24,7 @@ MODELS = [
     "moonshotai/kimi-k3.1-pro",
     "z-ai/glm-5.3",
     "minimax/minimax-m3",
-    "baidu/ernie-5.5-flash-preview",
+    "baidu/ernie-light-dt-1.0-intl",
 ]
 
 if "OPENROUTER_API_KEY" not in os.environ:

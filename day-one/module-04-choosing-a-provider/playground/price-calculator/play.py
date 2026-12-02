@@ -1,4 +1,4 @@
-# Price calculator — estimate monthly chatbot spend across all 32 models in data/prices.json.
+# Price calculator — estimate monthly chatbot spend across all 31 models in data/prices.json.
 # Run from the module folder: uv run python playground/price-calculator/play.py
 #                         or: python3 playground/price-calculator/play.py
 #

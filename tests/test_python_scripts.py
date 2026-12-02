@@ -706,7 +706,7 @@ def test_build_prices(tmp_path: Path, pytestconfig: pytest.Config) -> None:
 @pytest.mark.offline
 def test_big_labs_graceful_skip_without_keys(tmp_path: Path) -> None:
     """01_big_labs.py should skip missing provider keys cleanly rather than crashing."""
-    # Run from an empty temp cwd with keys stripped so load_dotenv() will not find repo .env.
+    # Keys stripped and .env loading disabled (see clean_env), run from an empty temp cwd.
     script = REPO_ROOT / PROVIDERS / "demo" / "01_big_labs.py"
     result = execute_python_script(
         script,

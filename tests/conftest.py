@@ -60,12 +60,17 @@ def has_api_key(name: str) -> bool:
 
 
 def clean_env(*, strip_keys: bool = False) -> dict[str, str]:
-    """Return a copy of os.environ with placeholder API keys removed."""
+    """Return a copy of os.environ with placeholder API keys removed (or every key, if strip_keys)."""
     env = dict(os.environ)
     # Prevent scripts' own load_dotenv() calls from reloading placeholder keys if stripped.
     for key in API_KEYS:
         if strip_keys or not has_api_key(key):
             env.pop(key, None)
+    if strip_keys:
+        # load_dotenv() searches upwards from the script's folder, not the working directory,
+        # so it would find the repo's .env (or, from a worktree, the main checkout's) and
+        # put the keys back. Turn it off.
+        env["PYTHON_DOTENV_DISABLED"] = "1"
     return env
 
 

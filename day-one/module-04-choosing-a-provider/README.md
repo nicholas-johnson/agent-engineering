@@ -30,7 +30,7 @@ Every provider sells the same thing: a model that predicts the next token. What 
 
 ## The map
 
-Prices are from [OpenRouter's public model list](https://openrouter.ai/api/v1/models), **checked 10 November 2026**, in US dollars per million tokens. They are usually the same as each lab's own price. They change often: run `data/build_prices.py` to refresh them.
+Prices are from [OpenRouter's public model list](https://openrouter.ai/api/v1/models), **checked 22 November 2026**, in US dollars per million tokens. They are usually the same as each lab's own price. They change often: run `data/build_prices.py` to refresh them.
 
 "Open weights" means OpenRouter links the model to a Hugging Face repository where the weights can be downloaded.
 
@@ -62,7 +62,6 @@ Two things people open are not labs at all. **Cursor** is an editor, and the mod
 | Google | `gemini-3.8-flash` | 0.825 | 4.125 | 1M |  | text, image, video, audio |
 | Google | `gemini-3.5-flash-lite` | 0.3 | 2.5 | 1M |  | text, image, video, audio |
 | xAI | `grok-4.7` | 2 | 6 | 500K |  | text, image |
-| xAI | `grok-build-0.1` | 1 | 2 | 256K |  | text, image |
 | Meta | `muse-wonder` | 4 | 20 | 1M |  | text, image, video, audio |
 | Meta | `muse-spark-open` | 1.25 | 4.25 | 1M | yes | text, image, video, audio |
 | Amazon | `nova-2-lite-v1` | 0.3 | 2.5 | 1M |  | text, image, video |
@@ -81,18 +80,18 @@ Two things people open are not labs at all. **Cursor** is an editor, and the mod
 
 | Lab | Model | Input $/M | Output $/M | Context | Open weights | Takes |
 |-----|-------|----------:|-----------:|--------:|:------------:|-------|
-| DeepSeek | `deepseek-v4-pro-0813` | 0.111 | 4.44 | 1M | yes | text |
-| DeepSeek | `deepseek-v4.1-flash` | 0.3 | 1.2 | 1M | yes | text, image |
+| DeepSeek | `deepseek-v4-pro-0813` | 1.32 | 3.96 | 1M | yes | text |
+| DeepSeek | `deepseek-v4.1-flash` | 0.05 | 0.199 | 1M | yes | text, image |
 | Alibaba (Qwen) | `qwen3.8-max-0902` | 2 | 6 | 1M |  | text, image, video |
 | Alibaba (Qwen) | `qwen3.8-flash` | 0.15 | 0.47 | 1M | yes | text, image, video |
-| Moonshot (Kimi) | `kimi-k3.1-pro` | 2 | 10 | 1M | yes | text, image, video |
+| Moonshot (Kimi) | `kimi-k3.1-pro` | 0.24 | 8.402 | 1M | yes | text, image, video |
 | Zhipu (GLM) | `glm-5.3` | 0.07 | 1.4 | 1M | yes | text |
 | Zhipu (GLM) | `glm-5.3-flash` | 0.04 | 0.078 | 1M | yes | text, image, video |
 | MiniMax | `minimax-m3` | 0.3 | 1.2 | 1M | yes | text, image, video |
 | ByteDance | `seed-2-1-turbo` | 0.5 | 2.5 | 262K |  | text, image, video |
-| Baidu | `ernie-5.5-flash-preview` | 0.28 | 1.13 | 1M | yes | text |
+| Baidu | `ernie-light-dt-1.0-intl` | 1.13 | 3.94 | 1M |  | text |
 | Tencent | `hy4` | 0.417 | 1.25 | 1M | yes | text, image |
-| Xiaomi | `mimo-v2.6-pro` | 0.435 | 0.87 | 1.1M | yes | text, image, video, audio |
+| Xiaomi | `mimo-v2.6-pro` | 0.435 | 0.87 | 1M | yes | text, image, video, audio |
 
 ### Elsewhere
 
@@ -105,7 +104,7 @@ Two things people open are not labs at all. **Cursor** is an editor, and the mod
 |-----|-------|----------:|-----------:|--------:|:------------:|-------|
 | Mistral | `mistral-large-4-0` | 0.7 | 2.1 | 1M | yes | text, image |
 | Mistral | `mistral-small-2603` | 0.15 | 0.6 | 262K | yes | text, image |
-| Cohere | `command-a-plus` | 0.3 | 1.5 | 192K |  | text, image |
+| Cohere | `command-a-plus` | 0.3 | 1.5 | 192K | yes | text, image |
 
 ### Routers, hosts, clouds and local tools
 
@@ -141,7 +140,7 @@ Do both before the session: conference Wi-Fi won't cope with everyone downloadin
 
 | File | What | Source |
 |------|------|--------|
-| `data/prices.json` | Prices, context windows and inputs for 32 models | [OpenRouter model list](https://openrouter.ai/api/v1/models), checked 10 November 2026 |
+| `data/prices.json` | Prices, context windows and inputs for 31 models | [OpenRouter model list](https://openrouter.ai/api/v1/models), checked 22 November 2026 |
 | `data/build_prices.py` | Rebuilds `prices.json` with today's prices | — |
 
 ## Running the demos
@@ -298,6 +297,8 @@ qwen/qwen3.8-flash                     0.6s    1.6s        124          $0.0719
 mistralai/mistral-small-2603           0.5s    1.1s        146          $0.1011
 qwen3:1.7b                             0.3s    1.0s         48             free
 ```
+
+This run used the prices of 10 November 2026. Since then `deepseek-v4.1-flash` has fallen from $0.30 / $1.20 to $0.05 / $0.199 per million tokens, so its row would now cost much less. Run the demo for today's figures.
 
 Haiku gets the tins the wrong way round. The laptop model does not:
 
