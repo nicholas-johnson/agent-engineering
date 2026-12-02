@@ -18,6 +18,7 @@
     "slides:08": "pnpm --filter @agent-engineering/module-08-slides dev",
     "slides:09": "pnpm --filter @agent-engineering/module-09-slides dev",
     "slides:11": "pnpm --filter @agent-engineering/module-11-slides dev",
+    "slides:12": "pnpm --filter @agent-engineering/module-12-slides dev",
     "slides:day-one-closing": "pnpm --filter @agent-engineering/day-one-closing-slides dev",
     "slides:day-two-recap": "pnpm --filter @agent-engineering/day-two-recap-slides dev",
     "slides:day-two-closing": "pnpm --filter @agent-engineering/day-two-closing-slides dev",

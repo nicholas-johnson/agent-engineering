@@ -24,6 +24,10 @@ def _all_repo_python_files() -> list[Path]:
     return files
 
 
+# Module 12 is tips while delegates carry on building what they planned in Module 11: a README and slides.
+SLIDES_ONLY = {"module-12-building-it-right"}
+
+
 def _all_modules() -> list[Path]:
     return sorted(
         path for path in REPO_ROOT.glob("day-*/module-*") if path.is_dir()
@@ -71,6 +75,8 @@ def test_module_follows_guide_layout(module_dir: Path) -> None:
     """Check the standard folder layout described in MODULE_GUIDE.md."""
     assert (module_dir / "README.md").is_file()
     assert (module_dir / "slides" / "src" / "slides.js").is_file()
+    if module_dir.name in SLIDES_ONLY:
+        return
     assert (module_dir / "demo").is_dir()
     # A module whose work all happens in products (Module 11) has run sheets instead of scripts.
     demos = list((module_dir / "demo").glob("*.py")) + list((module_dir / "demo").glob("*.md"))
