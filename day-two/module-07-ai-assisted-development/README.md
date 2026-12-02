@@ -217,6 +217,8 @@ Look for: it reads `AGENTS.md` before anything else; it asks before editing in m
 
 **Run sheet:** [`demo/04_cursor.md`](demo/04_cursor.md)
 
+> **Now called Grok Build.** By 2 December 2026, after SpaceX's purchase, Cursor had been renamed **Grok Build**, and its documentation had moved to [docs.grok.com/build](https://docs.grok.com/build/). Its settings still live in `.cursor/`. This section describes it as it was on 23 November, under its old name.
+
 **Cursor** is a code editor, based on VS Code, built around an agent. Its agent panel (Cmd+I) has a **mode** for each kind of job. Shift+Tab cycles through them, and each one starts with a fresh context:
 
 | Mode | What it's for | Changes code? |
@@ -387,7 +389,7 @@ What they share matters more than what separates them:
 
 Things worth knowing this year:
 
-- SpaceX [bought Cursor](https://thenextweb.com/news/spacex-cursor-acquisition-completed-gpu-fleet) in August 2026. OpenAI then [said it would stop supplying its models](https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/) to Cursor, with a proposed cut-off of 12 November, since extended.
+- SpaceX [bought Cursor](https://thenextweb.com/news/spacex-cursor-acquisition-completed-gpu-fleet) in August 2026. OpenAI then [said it would stop supplying its models](https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/) to Cursor, with a proposed cut-off of 12 November, since extended. By 2 December, Cursor had been renamed **Grok Build**, with its documentation at [docs.grok.com](https://docs.grok.com/build/).
 - Google [replaced Gemini CLI with Antigravity CLI](https://developers.googleblog.com/en/an-important-update-transitioning-gemini-cli-to-antigravity-cli/) for individual users in June, and is [closing Jules](https://jules.google/docs/changelog/2026-10-29/) at the end of the year.
 - Windsurf [became Devin Desktop](https://docs.devin.ai/desktop/devin-desktop-faq) in June.
 - GitHub Copilot [moved to usage-based billing](https://github.blog/2026-05-01-github-copilot-is-moving-to-usage-based-billing/) in June, and its cloud agent became [Copilot in the cloud](https://docs.github.com/en/copilot/concepts/agents/cloud-agent/about-cloud-agent) in October.

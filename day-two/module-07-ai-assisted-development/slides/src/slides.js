@@ -326,7 +326,7 @@ You check a change against the ticket it is for.
     type: 'title',
     content: {
       title: '4. Cursor',
-      subtitle: 'An editor with a mode for each job',
+      subtitle: 'An editor with a mode for each job. Now called Grok Build',
       icon: 'code',
     },
   },
@@ -747,13 +747,14 @@ claude mcp add --transport stdio dormouse-brain -- \\
       title: 'What changed this year',
       icon: 'calendar',
       points: [
-        'SpaceX bought **Cursor** (August). OpenAI said it would stop supplying it models',
+        'SpaceX bought **Cursor** (August) and renamed it **Grok Build**. OpenAI said it would stop supplying it models',
         'Google replaced Gemini CLI with **Antigravity CLI**, and is closing **Jules**',
         'Windsurf became **Devin Desktop** (June)',
         'Copilot moved to **usage-based** billing; its cloud agent became **Copilot in the cloud**',
         'Security incidents in apps built with Lovable: more in **Module 8**',
       ],
-      credit: 'Checked on 23 November 2026. Sources in data/tools.json and the README',
+      credit:
+        'Checked on 23 November 2026, and the rename on 2 December. Sources in data/tools.json and the README',
     },
   },
   {

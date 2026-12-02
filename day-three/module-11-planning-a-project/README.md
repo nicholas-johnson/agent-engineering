@@ -37,6 +37,8 @@ The tickets hide four problems that keep coming back: contactless tests failing 
 
 This module has no scripts to run. It happens in Cursor, where the delegates plan with an agent, and then build what they planned. Each section has a **run sheet**: the setup, what to paste, and what to point out.
 
+Cursor has been renamed **Grok Build** since this module was written: by 2 December 2026 its documentation had moved to [docs.grok.com/build](https://docs.grok.com/build/), and its settings still live in `.cursor/`. The run sheets use the old name, as the client does.
+
 | Section | Run sheet | Writes |
 |---------|-----------|--------|
 | 2. The brief | [`demo/02_the_brief.md`](demo/02_the_brief.md) | `BRIEF.md` |

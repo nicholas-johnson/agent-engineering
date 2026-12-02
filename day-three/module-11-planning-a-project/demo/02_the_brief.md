@@ -2,7 +2,7 @@
 
 The live demo for section 2. Cursor interviews you about the request, one question at a time, and writes `BRIEF.md`. Every later step reads it.
 
-You need Cursor. Any plan works for the planning steps. Checked against Cursor's documentation on 27 November 2026.
+You need Cursor. Any plan works for the planning steps. Checked against Cursor's documentation on 27 November 2026. By 2 December, Cursor had been renamed **Grok Build** and its documentation had moved to docs.grok.com/build; its settings still live in `.cursor/`, and the Agent and Plan modes these run sheets use are still there. Check the shortcuts against the app you have before the session.
 
 ## Set up
 
