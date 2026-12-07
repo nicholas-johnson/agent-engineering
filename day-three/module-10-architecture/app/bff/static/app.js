@@ -4,7 +4,7 @@ const money = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP
 const limit = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 0 });
 const when = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const day = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
-const state = { user: null, rows: [], selected: null };
+const state = { user: null, rows: [], selected: null, drafts: {} };
 
 // Build elements with textContent, never innerHTML: suppliers write these messages, not us.
 function el(tag, attributes = {}, ...children) {
@@ -114,6 +114,7 @@ async function renderDetail() {
 
 function actions(row) {
   if (row.approval) return el("p", { className: "note" }, `Approved by ${row.approval.by}, ${when.format(new Date(row.approval.at))}.`);
+  if (row.action === "reply") return (state.drafts[row.id] ||= draftArea(row));
   if (row.action !== "pay") return null;
   if (!row.can_approve) return el("p", { className: "note" }, "Over your approval limit: a finance manager must approve it.");
   const result = el("p", { className: "error" });
@@ -130,6 +131,41 @@ function actions(row) {
     },
   }, "Approve for payment");
   return el("div", {}, button, result);
+}
+
+// The agent's draft arrives as server-sent events: what it looked up, then the reply, a few words at a time.
+// fetch, not EventSource: EventSource reconnects by itself, which would run the agent (and spend tokens) again.
+function draftArea(row) {
+  const steps = el("ul", { className: "steps" });
+  const reply = el("pre", { className: "draft", hidden: true });
+  const note = el("p", { className: "note" });
+  const button = el("button", {
+    onclick: async () => {
+      button.disabled = true;
+      steps.replaceChildren();
+      reply.textContent = note.textContent = "";
+      reply.hidden = false;
+      const response = await fetch(`/api/messages/${row.id}/draft`, { method: "POST" });
+      const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
+      let buffer = "";
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buffer += value;
+        const events = buffer.split("\n\n");
+        buffer = events.pop();
+        for (const raw of events) {
+          const update = JSON.parse(raw.replace(/^data: /, ""));
+          if (update.type === "tool") steps.append(el("li", {}, `${update.name}(${Object.values(update.arguments).join(", ")})`));
+          if (update.type === "text") reply.textContent += update.text;
+          if (update.type === "done") note.textContent = `A draft for you to check and send: ${update.tokens.toLocaleString()} tokens.`;
+        }
+      }
+      button.textContent = "Draft again";
+      button.disabled = false;
+    },
+  }, "Draft a reply");
+  return el("div", {}, button, steps, reply, note);
 }
 
 document.querySelector("#check").onclick = async () => {

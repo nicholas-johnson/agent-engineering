@@ -8,7 +8,7 @@ import time
 from pathlib import Path
 
 APP = Path(__file__).parent
-SERVICES = {"purchasing": 8001, "invoices": 8002, "extraction": 8003, "bff": 8000}
+SERVICES = {"purchasing": 8001, "invoices": 8002, "extraction": 8003, "disputes": 8004, "bff": 8000}
 
 
 def listening(port):

@@ -163,3 +163,50 @@ def test_the_invoices_service_enforces_approval_limits(tmp_path: Path) -> None:
         assert httpx.get("http://127.0.0.1:8000/api/inbox").status_code == 401
     finally:
         _stop(processes)
+
+
+@pytest.mark.offline
+def test_the_services_offer_read_only_tools_over_mcp(tmp_path: Path) -> None:
+    """The agent's tools: no bank details, and nothing that can change a record."""
+    import asyncio
+
+    from mcp import Client
+
+    async def check() -> None:
+        async with Client("http://127.0.0.1:8001/mcp/") as purchasing, Client("http://127.0.0.1:8002/mcp/") as invoices:
+            assert {t.name for t in (await purchasing.list_tools()).tools} == {"find_supplier", "get_contract", "get_order"}
+            assert {t.name for t in (await invoices.list_tools()).tools} == {"find_invoices"}
+            supplier = json.loads((await purchasing.call_tool("find_supplier", {"name": "Millbrook"})).content[0].text)
+            assert supplier["id"] == "millbrook" and "bank" not in supplier
+            ledger = json.loads((await invoices.call_tool("find_invoices", {"supplier_id": "millbrook"})).content[0].text)
+            assert any(entry["number"] == "MFM-4398" and entry["payment"]["amount"] == 511.20 for entry in ledger)
+
+    processes = _start(PLAIN_CODE, tmp_path)
+    try:
+        asyncio.run(check())
+    finally:
+        _stop(processes)
+
+
+@pytest.mark.api
+def test_the_agent_drafts_a_reply_from_the_records(tmp_path: Path, pytestconfig: pytest.Config) -> None:
+    """Millbrook's short-payment question: the draft should rest on the ledger and the delivery note."""
+    check_requirements(pytestconfig, keys=("OPENAI_API_KEY",))
+    processes = _start({**WITH_EXTRACTION, "disputes": 8004, "bff": 8000}, tmp_path)
+    try:
+        _read_inbox(timeout=180)
+        bff = httpx.Client(base_url="http://127.0.0.1:8000", timeout=httpx.Timeout(5, read=120))
+        bff.post("/api/sign-in", json={"user": "alex"})
+        events = [
+            json.loads(line.removeprefix("data: "))
+            for line in bff.post("/api/messages/07-millbrook-short-payment/draft").text.split("\n\n")
+            if line
+        ]
+    finally:
+        _stop(processes)
+
+    tools = {event["name"] for event in events if event["type"] == "tool"}
+    reply = "".join(event["text"] for event in events if event["type"] == "text")
+    assert {"find_invoices", "get_order"} <= tools, tools
+    assert "511.20" in reply and "36" in reply, reply
+    assert events[-1]["type"] == "done"

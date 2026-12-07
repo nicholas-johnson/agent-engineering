@@ -4,11 +4,15 @@
 
 import json
 import secrets
+import time
+from contextvars import ContextVar
 from pathlib import Path
+from uuid import uuid4
 
 import httpx
 import uvicorn
 from fastapi import Cookie, FastAPI, HTTPException, Response
+from fastapi.responses import StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -17,11 +21,32 @@ DATA = HERE.parents[1] / "data"
 PORT = 8000
 PURCHASING = "http://127.0.0.1:8001"
 INVOICES = "http://127.0.0.1:8002"
+DISPUTES = "http://127.0.0.1:8004"
 
 users = {user["id"]: user for user in json.loads((DATA / "users.json").read_text())}  # stands in for company sign-in
 sessions = {}  # session token -> user id
 
 app = FastAPI(title="Inbox BFF")
+request_id = ContextVar("request_id", default="-")
+
+
+@app.middleware("http")
+async def trace(request, call_next):
+    """Give every request from the page an ID, which goes with it to every service it calls."""
+    request_id.set(uuid4().hex[:6])
+    started = time.perf_counter()
+    response = await call_next(request)
+    took = f"{(time.perf_counter() - started) * 1000:.0f} ms"
+    if request.url.path.startswith("/api/"):
+        print(request_id.get(), "bff       ", request.method, request.url.path, response.status_code, took, flush=True)
+    return response
+
+
+def pass_request_id(request):
+    request.headers["X-Request-Id"] = request_id.get()
+
+
+services = httpx.Client(timeout=5, event_hooks={"request": [pass_request_id]})
 
 
 def signed_in(session):
@@ -67,8 +92,8 @@ def me(session: str = Cookie(None)):
 def inbox(session: str = Cookie(None)):
     """One call for the page: the messages, with supplier names, and what this user may do."""
     user = signed_in(session)
-    messages = passed_on(httpx.get(f"{INVOICES}/messages"))
-    names = {supplier["id"]: supplier["name"] for supplier in passed_on(httpx.get(f"{PURCHASING}/suppliers"))}
+    messages = passed_on(services.get(f"{INVOICES}/messages"))
+    names = {supplier["id"]: supplier["name"] for supplier in passed_on(services.get(f"{PURCHASING}/suppliers"))}
     rows = []
     for message in messages:
         decision = message.get("decision") or {}
@@ -92,13 +117,13 @@ def inbox(session: str = Cookie(None)):
 @app.post("/api/inbox/check")
 def check_inbox(session: str = Cookie(None)):
     signed_in(session)
-    return passed_on(httpx.post(f"{INVOICES}/inbox/check"))
+    return passed_on(services.post(f"{INVOICES}/inbox/check"))
 
 
 @app.get("/api/messages/{message_id}")
 def message(message_id: str, session: str = Cookie(None)):
     signed_in(session)
-    found = passed_on(httpx.get(f"{INVOICES}/messages/{message_id}"))
+    found = passed_on(services.get(f"{INVOICES}/messages/{message_id}"))
     return {"id": found["id"], "text": found["text"], "kind": found.get("kind"), "fields": found.get("fields")}
 
 
@@ -107,11 +132,27 @@ def approve(message_id: str, session: str = Cookie(None)):
     user = signed_in(session)
     # Who the user is goes to the service that enforces the limit. In production: a signed token, not headers.
     headers = {"X-User": user["name"], "X-Approval-Limit": str(user["approval_limit"])}
-    approved = passed_on(httpx.post(f"{INVOICES}/messages/{message_id}/approve", headers=headers))
+    approved = passed_on(services.post(f"{INVOICES}/messages/{message_id}/approve", headers=headers))
     return approved["approval"]
+
+
+@app.post("/api/messages/{message_id}/draft")
+def draft(message_id: str, session: str = Cookie(None)):
+    """Relay the agent's draft to the page as it's written."""
+    signed_in(session)
+    trace_id = request_id.get()
+
+    def relay():
+        # The agent can go quiet for several seconds while the model thinks: a 5-second read timeout would cut it off.
+        timeout = httpx.Timeout(5, read=60)
+        with httpx.stream("POST", f"{DISPUTES}/drafts", json={"message_id": message_id},
+                          headers={"X-Request-Id": trace_id}, timeout=timeout) as response:
+            yield from response.iter_text()
+
+    return StreamingResponse(relay(), media_type="text/event-stream")
 
 
 app.mount("/", StaticFiles(directory=HERE / "static", html=True))
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="127.0.0.1", port=PORT)
+    uvicorn.run(app, host="127.0.0.1", port=PORT, access_log=False)

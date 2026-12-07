@@ -59,6 +59,9 @@ aside h2 { margin: 0 0 0.3rem; font-size: 1.1rem; }
 aside .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
 aside ul { padding-left: 1.2rem; }
 aside pre { white-space: pre-wrap; background: var(--wash); border-radius: 6px; padding: 0.8rem; font-size: 0.82rem; max-height: 22rem; overflow: auto; }
+.steps { list-style: none; padding: 0; margin: 0.8rem 0 0; font-family: ui-monospace, monospace; font-size: 0.8rem; color: var(--muted); }
+.steps li::before { content: "↳ "; }
+aside pre.draft { background: var(--paper); border: 1px solid var(--line); font-family: inherit; font-size: 0.9rem; }
 .hint { color: var(--muted); }
 .note { color: var(--muted); font-size: 0.9rem; }
 .error { color: #9b1c1c; }

@@ -1,16 +1,21 @@
 # Invoices: reads the inbox, decides what to do with each message, and keeps the ledger. Plain code, no model.
 # Run from the module folder: uv run python app/invoices/main.py (purchasing must be running too)
 
+import contextlib
 import email
 import json
 import threading
+import time
+from contextvars import ContextVar
 from datetime import datetime
 from email.utils import parseaddr, parsedate_to_datetime
 from pathlib import Path
+from uuid import uuid4
 
 import httpx
 import uvicorn
 from fastapi import BackgroundTasks, FastAPI, Header, HTTPException
+from mcp.server.mcpserver import MCPServer
 
 import matching
 
@@ -25,9 +30,37 @@ EXTRACTION = "http://127.0.0.1:8003"
 ledger = json.loads((DATA / "ledger.json").read_text())
 messages = json.loads(STATE.read_text()) if STATE.exists() else {}
 working = threading.Lock()
-purchasing = httpx.Client(base_url=PURCHASING, timeout=5)
+tools = MCPServer("invoices", log_level="WARNING")
 
-app = FastAPI(title="Invoices")
+
+@contextlib.asynccontextmanager
+async def lifespan(app):
+    async with tools.session_manager.run():
+        yield
+
+
+app = FastAPI(title="Invoices", lifespan=lifespan)
+request_id = ContextVar("request_id", default="-")
+
+
+@app.middleware("http")
+async def trace(request, call_next):
+    """Log every request with an ID that follows it from service to service."""
+    request_id.set(request.headers.get("X-Request-Id") or uuid4().hex[:6])
+    started = time.perf_counter()
+    response = await call_next(request)
+    took = f"{(time.perf_counter() - started) * 1000:.0f} ms"
+    print(request_id.get(), "invoices  ", request.method, request.url.path, response.status_code, took, flush=True)
+    return response
+
+
+def pass_request_id(request):
+    request.headers["X-Request-Id"] = request_id.get()
+
+
+# Purchasing answers in milliseconds; a model call takes seconds, so extraction gets longer.
+purchasing = httpx.Client(base_url=PURCHASING, timeout=5, event_hooks={"request": [pass_request_id]})
+extraction = httpx.Client(base_url=EXTRACTION, timeout=60, event_hooks={"request": [pass_request_id]})
 
 
 def save():
@@ -59,8 +92,7 @@ def read(message):
     """Turn a message into a kind and its fields. E-invoices are already structured; emails need a model."""
     if message["file"].endswith(".json"):
         return "invoice", json.loads(message["text"])["invoice"]
-    # A model call takes seconds, so wait longer than for purchasing.
-    response = httpx.post(f"{EXTRACTION}/extract", json={"text": message["text"]}, timeout=60)
+    response = extraction.post("/extract", json={"text": message["text"]})
     response.raise_for_status()
     fields = response.json()
     return fields.pop("kind"), fields
@@ -185,5 +217,22 @@ def start_over():
     return {"messages": 0}
 
 
+# The agent's view: one read-only tool. It can see what we decided, but it can't approve anything.
+@tools.tool(name="find_invoices")
+def find_invoices_tool(supplier_id: str) -> str:
+    """Every invoice and credit note from a supplier: earlier ones with their payments, and those in the inbox now
+    with what we decided about them."""
+    found = [entry for entry in ledger if entry["supplier"] == supplier_id]
+    for message in messages.values():
+        if message.get("kind") in ("invoice", "credit_note") and message.get("supplier") == supplier_id:
+            found.append({
+                "kind": message["kind"], "received": message["received"], **message["fields"],
+                "decision": message.get("decision"), "approval": message.get("approval"),
+            })
+    return json.dumps(found) if found else f"No invoices from {supplier_id}."
+
+
+app.mount("/mcp", tools.streamable_http_app(streamable_http_path="/"))
+
 if __name__ == "__main__":
-    uvicorn.run(app, host="127.0.0.1", port=PORT)
+    uvicorn.run(app, host="127.0.0.1", port=PORT, access_log=False)

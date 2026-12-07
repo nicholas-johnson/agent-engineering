@@ -3,6 +3,9 @@
 # Run from the module folder: uv run python app/extraction/main.py (purchasing must be running too)
 
 import json
+import time
+from contextvars import ContextVar
+from uuid import uuid4
 
 import httpx
 import uvicorn
@@ -77,6 +80,18 @@ FIELDS = {
 
 openai = OpenAI()
 app = FastAPI(title="Extraction")
+request_id = ContextVar("request_id", default="-")
+
+
+@app.middleware("http")
+async def trace(request, call_next):
+    """Log every request with an ID that follows it from service to service."""
+    request_id.set(request.headers.get("X-Request-Id") or uuid4().hex[:6])
+    started = time.perf_counter()
+    response = await call_next(request)
+    took = f"{(time.perf_counter() - started) * 1000:.0f} ms"
+    print(request_id.get(), "extraction", request.method, request.url.path, response.status_code, took, flush=True)
+    return response
 
 
 class Email(BaseModel):
@@ -86,7 +101,7 @@ class Email(BaseModel):
 @app.post("/extract")
 def extract(email: Email):
     # Give the model the facts it needs to name each item, and nothing more: no prices, no bank details.
-    catalogue = httpx.get(f"{PURCHASING}/catalogue", timeout=5).json()
+    catalogue = httpx.get(f"{PURCHASING}/catalogue", headers={"X-Request-Id": request_id.get()}, timeout=5).json()
     response = openai.responses.create(
         model=MODEL,
         reasoning={"effort": "none"},
@@ -95,9 +110,10 @@ def extract(email: Email):
         input=email.text,
         text={"format": {"type": "json_schema", "name": "fields", "schema": FIELDS, "strict": True}},
     )
-    print(f"Extracted with {response.usage.input_tokens} tokens in, {response.usage.output_tokens} out")
+    used = f"{response.usage.input_tokens} tokens in, {response.usage.output_tokens} out"
+    print(request_id.get(), "extraction", used, flush=True)
     return json.loads(response.output_text)
 
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="127.0.0.1", port=PORT)
+    uvicorn.run(app, host="127.0.0.1", port=PORT, access_log=False)
