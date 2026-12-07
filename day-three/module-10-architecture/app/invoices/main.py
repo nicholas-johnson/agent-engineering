@@ -19,6 +19,7 @@ OUTPUT = Path(__file__).parents[1] / "output"
 STATE = OUTPUT / "invoices.json"
 PORT = 8002
 PURCHASING = "http://127.0.0.1:8001"
+EXTRACTION = "http://127.0.0.1:8003"
 
 ledger = json.loads((DATA / "ledger.json").read_text())
 messages = json.loads(STATE.read_text()) if STATE.exists() else {}
@@ -54,10 +55,14 @@ def envelope(path):
 
 
 def read(message):
-    """Turn a message into a kind and its fields. E-invoices are already structured."""
+    """Turn a message into a kind and its fields. E-invoices are already structured; emails need a model."""
     if message["file"].endswith(".json"):
         return "invoice", json.loads(message["text"])["invoice"]
-    return "unread", {}
+    # A model call takes seconds, so wait longer than for purchasing.
+    response = httpx.post(f"{EXTRACTION}/extract", json={"text": message["text"]}, timeout=60)
+    response.raise_for_status()
+    fields = response.json()
+    return fields.pop("kind"), fields
 
 
 def earlier_than(message):
@@ -77,7 +82,7 @@ def decide_invoice(message):
         if other.get("kind") == "credit_note" and other["supplier"] == message["supplier"]
         and other["fields"].get("credits") == fields["number"]
     ]
-    message["decision"] = matching.decide(fields, supplier, order, earlier, credits, message["from"])
+    message["decision"] = matching.decide(fields, supplier, order, earlier, credits, message["from"], message["text"])
 
 
 def decide_credit(message):
@@ -106,9 +111,15 @@ def process(message):
             decide_invoice(message)
         elif message["kind"] == "credit_note":
             decide_credit(message)
+        elif message["kind"] == "bank_details_change":
+            supplier = message["supplier"] and ask_purchasing(f"/suppliers/{message['supplier']}")
+            message["decision"] = matching.decide_bank_change(supplier, message["from"])
+        elif message["kind"] == "question":
+            message["decision"] = {"action": "reply", "reasons": [message["fields"]["summary"]]}
         else:
-            message["decision"] = {"action": "query", "reasons": ["Not read yet: a person needs to read it."]}
+            message["decision"] = {"action": "query", "reasons": ["Not an invoice: a person needs to read it."]}
         message["status"] = "done"
+        message.pop("error", None)
     except Exception as error:
         message["status"], message["error"] = "failed", f"{type(error).__name__}: {error}"
 

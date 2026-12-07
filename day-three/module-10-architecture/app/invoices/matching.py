@@ -1,5 +1,6 @@
 # The payment rules: plain code, so every invoice gets the same answer every time, however it arrived.
 
+import re
 from datetime import date, timedelta
 
 OUR_DOMAIN = "larkspurbakeries.example"
@@ -9,10 +10,11 @@ def domain(email):
     return email.rsplit("@", 1)[-1].lower()
 
 
-def decide(invoice, supplier, order, earlier, credits, sender):
+def decide(invoice, supplier, order, earlier, credits, sender, text):
     """Pay, query or reject an invoice, with the reasons.
 
     earlier: invoices we already had from this supplier. credits: credit notes against this invoice.
+    text: the message itself, as it arrived.
     """
     if supplier is None:
         return {"action": "query", "reasons": ["We don't have this supplier on file."]}
@@ -22,7 +24,9 @@ def decide(invoice, supplier, order, earlier, credits, sender):
     reasons = []
     if domain(sender) not in (domain(supplier["email"]), OUR_DOMAIN):
         reasons.append(f"Sent from {sender}, which isn't an address we hold for {supplier['name']}.")
-    if invoice.get("bank") and invoice["bank"] != supplier["bank"]:
+    # Look for sort codes in the message itself too, so a model that misses new bank details can't cause a payment.
+    sort_codes = set(re.findall(r"\b\d{2}-\d{2}-\d{2}\b", text))
+    if (invoice.get("bank") and invoice["bank"] != supplier["bank"]) or sort_codes - {supplier["bank"]["sort_code"]}:
         reasons.append(
             f"The bank details aren't the ones we hold. Phone {supplier['name']} on {supplier['phone']} to check."
         )
@@ -78,6 +82,20 @@ def check_totals(invoice, supplier):
     if abs(net + vat - invoice["total"]) > 0.01:
         return [f"The lines come to £{net + vat:.2f} with VAT, but the invoice says £{invoice['total']:.2f}."]
     return []
+
+
+def decide_bank_change(supplier, sender):
+    """Never change bank details because an email asked: it's the commonest invoice fraud."""
+    if supplier is None:
+        return {"action": "query", "reasons": ["We don't have this supplier on file."]}
+    reasons = []
+    if domain(sender) != domain(supplier["email"]):
+        reasons.append(f"Sent from {sender}, which isn't an address we hold for {supplier['name']}.")
+    reasons.append(
+        f"Asks us to change {supplier['name']}'s bank details. Don't, because of an email: "
+        f"phone them on {supplier['phone']}, the number we hold."
+    )
+    return {"action": "query", "reasons": reasons}
 
 
 def decide_credit(credit, supplier, invoice):
