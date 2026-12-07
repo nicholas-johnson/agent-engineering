@@ -4,12 +4,13 @@
 import email
 import json
 import threading
+from datetime import datetime
 from email.utils import parseaddr, parsedate_to_datetime
 from pathlib import Path
 
 import httpx
 import uvicorn
-from fastapi import BackgroundTasks, FastAPI, HTTPException
+from fastapi import BackgroundTasks, FastAPI, Header, HTTPException
 
 import matching
 
@@ -154,6 +155,26 @@ def get_message(message_id: str):
     if message_id not in messages:
         raise HTTPException(404, "No such message")
     return messages[message_id]
+
+
+@app.post("/messages/{message_id}/approve")
+def approve(message_id: str, x_user: str | None = Header(None), x_approval_limit: float | None = Header(None)):
+    """Approve an invoice for payment. Who is approving comes from the BFF, which signed them in."""
+    if x_user is None or x_approval_limit is None:
+        raise HTTPException(401, "Who is approving?")
+    message = get_message(message_id)
+    decision = message.get("decision") or {}
+    if decision.get("action") != "pay":
+        raise HTTPException(409, "Only an invoice marked pay can be approved.")
+    if message.get("approval"):
+        return message  # approving twice doesn't pay twice
+    if decision["amount"] > x_approval_limit:
+        raise HTTPException(
+            403, f"£{decision['amount']:,.2f} is over your £{x_approval_limit:,.0f} limit: a finance manager must approve it."
+        )
+    message["approval"] = {"by": x_user, "at": datetime.now().isoformat(timespec="minutes")}
+    save()
+    return message
 
 
 @app.delete("/messages")

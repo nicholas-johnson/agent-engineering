@@ -141,3 +141,25 @@ def test_new_bank_details_are_queried_even_if_the_model_misses_them() -> None:
     decision = matching.decide(misread, kestrel, order, [], [], "ar@kestrelpack.example", text)
     assert decision["action"] == "query"
     assert "bank details" in decision["reasons"][0]
+
+
+@pytest.mark.offline
+def test_the_invoices_service_enforces_approval_limits(tmp_path: Path) -> None:
+    """Through the BFF: a clerk can't approve over £5,000, and approving twice doesn't pay twice."""
+    processes = _start({**PLAIN_CODE, "bff": 8000}, tmp_path)
+    try:
+        _read_inbox(timeout=30)
+        alex, jo = httpx.Client(base_url="http://127.0.0.1:8000"), httpx.Client(base_url="http://127.0.0.1:8000")
+        assert alex.post("/api/sign-in", json={"user": "alex"}).is_success
+        assert jo.post("/api/sign-in", json={"user": "jo"}).is_success
+
+        assert alex.post("/api/messages/01-millbrook-mfm-4471/approve").json()["by"] == "Alex Moran"
+        over = alex.post("/api/messages/20-kestrel-kp-21110/approve")
+        assert over.status_code == 403
+        assert "over your £5,000 limit" in over.json()["detail"]
+        assert jo.post("/api/messages/20-kestrel-kp-21110/approve").json()["by"] == "Jo Lindqvist"
+        assert jo.post("/api/messages/01-millbrook-mfm-4471/approve").json()["by"] == "Alex Moran"
+        assert alex.post("/api/messages/14-ashdown-ae-0962/approve").status_code == 409  # a query, not a pay
+        assert httpx.get("http://127.0.0.1:8000/api/inbox").status_code == 401
+    finally:
+        _stop(processes)

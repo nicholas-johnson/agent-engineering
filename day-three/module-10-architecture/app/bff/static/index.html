@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Accounts inbox · Larkspur Bakeries</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">Larkspur Bakeries <span>Accounts inbox</span></div>
+      <div id="who" hidden>
+        <span id="who-name"></span>
+        <button id="switch" class="quiet">Switch user</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="sign-in" hidden>
+        <h1>Sign in</h1>
+        <p>Pick who you are. A real system would use the company's sign-in.</p>
+        <div id="users"></div>
+      </section>
+
+      <section id="inbox" hidden>
+        <div class="toolbar">
+          <button id="check">Check for new mail</button>
+          <span id="summary"></span>
+        </div>
+        <div class="split">
+          <table>
+            <thead>
+              <tr><th>Received</th><th>From</th><th>Subject</th><th>Action</th><th class="money">Amount</th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+          <aside id="detail"><p class="hint">Pick a message to see why.</p></aside>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
