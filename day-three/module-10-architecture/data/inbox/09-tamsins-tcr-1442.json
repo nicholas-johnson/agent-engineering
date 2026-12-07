@@ -1,0 +1,34 @@
+{
+  "received": "2026-12-01T14:02",
+  "from": "hello@tamsinscoffee.example",
+  "invoice": {
+    "supplier_name": "Tamsin's Coffee Roasters",
+    "supplier_email": "hello@tamsinscoffee.example",
+    "number": "TCR-1442",
+    "date": "2026-11-30",
+    "order": "PO-2695",
+    "lines": [
+      {
+        "item": "CF-HSE1",
+        "description": "House espresso beans, 1 kg",
+        "quantity": 20,
+        "price": 19.5,
+        "vat_rate": 0
+      },
+      {
+        "item": "CF-DEC1",
+        "description": "Decaf espresso beans, 1 kg",
+        "quantity": 4,
+        "price": 22.0,
+        "vat_rate": 0
+      }
+    ],
+    "net": 478.0,
+    "vat": 0.0,
+    "total": 478.0,
+    "bank": {
+      "sort_code": "00-61-44",
+      "account": "18834720"
+    }
+  }
+}

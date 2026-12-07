@@ -1,0 +1,11 @@
+From: Kestrel Packaging <ar@kestrelpack.example>
+To: accounts@larkspurbakeries.example
+Date: Thu, 3 Dec 2026 14:18
+Subject: Payment of KP-20931?
+
+Hi,
+
+Could you confirm when our invoice KP-20931 (£864.00) will be paid? We haven't seen it yet.
+
+Thanks,
+Kestrel Packaging accounts receivable

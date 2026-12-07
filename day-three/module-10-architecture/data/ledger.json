@@ -1,0 +1,46 @@
+[
+  {
+    "number": "HD-11840", "supplier": "hale", "order": "PO-2605", "date": "2026-11-02",
+    "lines": [{"item": "DY-BUT5", "quantity": 10, "price": 31.50, "vat_rate": 0}],
+    "net": 315.00, "vat": 0.00, "total": 315.00,
+    "status": "paid", "payment": {"date": "2026-11-13", "amount": 315.00}
+  },
+  {
+    "number": "MFM-4398", "supplier": "millbrook", "order": "PO-2611", "date": "2026-11-03",
+    "lines": [{"item": "FL-STR16", "quantity": 40, "price": 14.20, "vat_rate": 0}],
+    "net": 568.00, "vat": 0.00, "total": 568.00,
+    "status": "paid", "payment": {"date": "2026-11-27", "amount": 511.20},
+    "note": "Paid for the 36 sacks delivered (GRN-5180). Asked Millbrook for a credit note for the 4 short on 10 Nov; none received yet."
+  },
+  {
+    "number": "AE-0941", "supplier": "ashdown", "order": "PO-2608", "date": "2026-11-05",
+    "lines": [{"item": "EG-L180", "quantity": 10, "price": 39.60, "vat_rate": 0}],
+    "net": 396.00, "vat": 0.00, "total": 396.00,
+    "status": "paid", "payment": {"date": "2026-11-13", "amount": 396.00}
+  },
+  {
+    "number": "BH-6588", "supplier": "brightwell", "order": "PO-2614", "date": "2026-11-06",
+    "lines": [{"item": "CL-SAN5", "quantity": 6, "price": 18.75, "vat_rate": 20}],
+    "net": 112.50, "vat": 22.50, "total": 135.00,
+    "status": "paid", "payment": {"date": "2026-12-04", "amount": 135.00}
+  },
+  {
+    "number": "TCR-1431", "supplier": "tamsins", "order": "PO-2617", "date": "2026-11-09",
+    "lines": [{"item": "CF-HSE1", "quantity": 20, "price": 19.50, "vat_rate": 0}],
+    "net": 390.00, "vat": 0.00, "total": 390.00,
+    "status": "paid", "payment": {"date": "2026-12-04", "amount": 390.00}
+  },
+  {
+    "number": "MFM-4410", "supplier": "millbrook", "order": "PO-2622", "date": "2026-11-10",
+    "lines": [{"item": "FL-PLN16", "quantity": 30, "price": 12.60, "vat_rate": 0}],
+    "net": 378.00, "vat": 0.00, "total": 378.00,
+    "status": "paid", "payment": {"date": "2026-12-04", "amount": 378.00}
+  },
+  {
+    "number": "KP-20931", "supplier": "kestrel", "order": "PO-2620", "date": "2026-11-12",
+    "lines": [{"item": "PK-CUP12", "quantity": 10, "price": 72.00, "vat_rate": 20}],
+    "net": 720.00, "vat": 144.00, "total": 864.00,
+    "status": "approved", "payment": {"date": "2026-12-11", "amount": 864.00},
+    "note": "Due 12 Dec on 30-day terms. In the payment run on Friday 11 Dec."
+  }
+]

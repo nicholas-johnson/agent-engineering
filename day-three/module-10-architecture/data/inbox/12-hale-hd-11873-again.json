@@ -1,0 +1,34 @@
+{
+  "received": "2026-12-02T08:30",
+  "from": "invoices@haledairy.example",
+  "invoice": {
+    "supplier_name": "Hale Dairy",
+    "supplier_email": "invoices@haledairy.example",
+    "number": "HD-11873",
+    "date": "2026-11-30",
+    "order": "PO-2691",
+    "lines": [
+      {
+        "item": "DY-BUT5",
+        "description": "Unsalted butter, 5 kg block",
+        "quantity": 12,
+        "price": 31.5,
+        "vat_rate": 0
+      },
+      {
+        "item": "DY-CRM5",
+        "description": "Double cream, 5 litres",
+        "quantity": 6,
+        "price": 17.8,
+        "vat_rate": 0
+      }
+    ],
+    "net": 484.8,
+    "vat": 0.0,
+    "total": 484.8,
+    "bank": {
+      "sort_code": "00-27-63",
+      "account": "51200937"
+    }
+  }
+}

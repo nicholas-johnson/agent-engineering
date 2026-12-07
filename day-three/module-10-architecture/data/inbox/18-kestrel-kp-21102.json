@@ -1,0 +1,27 @@
+{
+  "received": "2026-12-02T14:40",
+  "from": "ar@kestrelpack.example",
+  "invoice": {
+    "supplier_name": "Kestrel Packaging",
+    "supplier_email": "ar@kestrelpack.example",
+    "number": "KP-21102",
+    "date": "2026-12-01",
+    "order": null,
+    "lines": [
+      {
+        "item": "PK-CUP12",
+        "description": "Compostable cup, 12 oz, case of 1,000",
+        "quantity": 2,
+        "price": 72.0,
+        "vat_rate": 20
+      }
+    ],
+    "net": 144.0,
+    "vat": 28.8,
+    "total": 172.8,
+    "bank": {
+      "sort_code": "00-48-90",
+      "account": "62093341"
+    }
+  }
+}

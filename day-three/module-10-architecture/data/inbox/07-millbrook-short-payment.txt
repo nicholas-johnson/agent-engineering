@@ -1,0 +1,14 @@
+From: Millbrook Flour Mills <accounts@millbrookflour.example>
+To: accounts@larkspurbakeries.example
+Date: Tue, 1 Dec 2026 11:47
+Subject: MFM-4398 - balance outstanding
+
+Dear Larkspur accounts team,
+
+Our records show that invoice MFM-4398 (3 November, £568.00) was paid on 27 November, but only £511.20 was received. That leaves £56.80 outstanding.
+
+Could you let us know when the balance will be paid?
+
+Regards,
+Credit control
+Millbrook Flour Mills

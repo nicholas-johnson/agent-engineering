@@ -1,0 +1,34 @@
+{
+  "received": "2026-12-01T10:12",
+  "from": "ar@kestrelpack.example",
+  "invoice": {
+    "supplier_name": "Kestrel Packaging",
+    "supplier_email": "ar@kestrelpack.example",
+    "number": "KP-21088",
+    "date": "2026-11-30",
+    "order": "PO-2693",
+    "lines": [
+      {
+        "item": "PK-BOX12",
+        "description": "Cake box, 12 inch, pack of 100",
+        "quantity": 5,
+        "price": 38.0,
+        "vat_rate": 20
+      },
+      {
+        "item": "PK-BAG2",
+        "description": "Paper bread bag, pack of 1,000",
+        "quantity": 3,
+        "price": 44.5,
+        "vat_rate": 20
+      }
+    ],
+    "net": 323.5,
+    "vat": 64.7,
+    "total": 388.2,
+    "bank": {
+      "sort_code": "00-48-90",
+      "account": "62093341"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+From: Millbrook Flour Mills <accounts@millbrookflour.example>
+To: accounts@larkspurbakeries.example
+Date: Thu, 3 Dec 2026 11:30
+Subject: Credit note CN-0112 against MFM-4484
+
+Hello,
+
+Sorry about the damaged sacks on your delivery of 30 November. Here is our credit note.
+
+CREDIT NOTE CN-0112      Date: 3 December 2026
+Against invoice: MFM-4484 (your order PO-2698)
+  4 x Strong white bread flour 16kg @ 14.20 = 56.80
+  VAT: 0.00
+  Credit total: 56.80
+
+Millbrook Flour Mills

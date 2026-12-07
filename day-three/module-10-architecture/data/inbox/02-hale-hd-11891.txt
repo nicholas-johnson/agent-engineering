@@ -1,0 +1,24 @@
+From: Hale Dairy <invoices@haledairy.example>
+To: accounts@larkspurbakeries.example
+Date: Tue, 1 Dec 2026 08:15
+Subject: Invoice HD-11891
+
+Please find our invoice below. The PDF is attached; the text is copied here for your system.
+
+HALE DAIRY LTD          Home Farm, Hale Lane
+                        VAT reg. not applicable (zero-rated goods)
+INVOICE
+Invoice no.   HD-11891        Date   01/12/2026
+Your order    PO-2700         Account  LARK01
+Deliver to    Larkspur Bakeries - Central kitchen
+
+Qty   Description                     Unit price    Amount
+ 8    Unsalted Butter 5kg              31.50       252.00
+10    Whole Milk 10L                    9.40        94.00
+                                       ------------------
+                              Sub-total             346.00
+                              VAT @ 0%                0.00
+                              TOTAL DUE   GBP       346.00
+
+Payment within 14 days please.
+Bank: Hale Dairy Ltd, sort code 00-27-63, account 51200937

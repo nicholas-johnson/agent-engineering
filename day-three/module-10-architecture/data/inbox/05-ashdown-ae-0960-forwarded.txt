@@ -1,0 +1,25 @@
+From: Lewes bakery <lewes@larkspurbakeries.example>
+To: accounts@larkspurbakeries.example
+Date: Tue, 1 Dec 2026 09:31
+Subject: Fwd: invoice for the liquid egg
+
+Hi accounts, this came to us at Lewes instead of you. The egg arrived this morning, all 6 tubs. Ruth
+
+---------- Forwarded message ----------
+From: Ashdown Eggs <office@ashdowneggs.example>
+Date: Tue, 1 Dec 2026 07:50
+Subject: Invoice AE-0960
+To: lewes@larkspurbakeries.example
+
+Good morning,
+
+Invoice AE-0960, dated 1 December 2026, for your order PO-2701.
+
+  6 x Liquid whole egg (10 kg) at £27.90 = £167.40
+  No VAT.
+  Total: £167.40
+
+Payment on our usual 14-day terms to account 77410256, sort code 00-33-08.
+
+Kind regards,
+Ashdown Eggs

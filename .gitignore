@@ -13,3 +13,4 @@ coverage/
 **/demo/output/
 **/playground/*/output/
 social-scripts/output/
+**/app/output/

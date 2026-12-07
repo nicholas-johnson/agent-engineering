@@ -1,0 +1,16 @@
+From: Tamsin's Coffee Roasters <hello@tamsinscoffee.example>
+To: accounts@larkspurbakeries.example
+Date: Wed, 2 Dec 2026 10:20
+Subject: beans invoice
+
+Hi Larkspur!
+
+Here's invoice TCR-1447 (1 Dec) for last week's beans on PO-2703:
+
+15 kg house espresso @ £19.50
+3 kg decaf @ £22
+
+so £358.50 all in (coffee's zero-rated). Usual bank details.
+
+Cheers,
+Tamsin

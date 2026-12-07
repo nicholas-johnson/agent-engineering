@@ -1,0 +1,27 @@
+{
+  "received": "2026-12-02T09:45",
+  "from": "office@ashdowneggs.example",
+  "invoice": {
+    "supplier_name": "Ashdown Eggs",
+    "supplier_email": "office@ashdowneggs.example",
+    "number": "AE-0962",
+    "date": "2026-12-01",
+    "order": "PO-2697",
+    "lines": [
+      {
+        "item": "EG-L180",
+        "description": "Free-range large eggs, tray of 180",
+        "quantity": 12,
+        "price": 41.2,
+        "vat_rate": 0
+      }
+    ],
+    "net": 494.4,
+    "vat": 0.0,
+    "total": 494.4,
+    "bank": {
+      "sort_code": "00-33-08",
+      "account": "77410256"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+From: Kestrel Packaging <ar@kestrelpack.example>
+To: accounts@larkspurbakeries.example
+Date: Wed, 2 Dec 2026 13:15
+Subject: Invoice KP-21095 - please note new bank details
+
+Dear Accounts,
+
+Please find invoice KP-21095 below.
+
+IMPORTANT: we have moved banks. Please pay this and all future invoices to our new account:
+  Kestrel Packaging Ltd, sort code 00-91-37, account 55120984
+
+Invoice KP-21095, dated 2 December 2026
+Your order: PO-2704
+  4 x Paper bread bag, pack of 1,000 @ 44.50 = 178.00
+  VAT at 20% = 35.60
+  Total = 213.60
+
+Payment terms: 30 days.
+
+Kestrel Packaging accounts receivable

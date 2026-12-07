@@ -1,0 +1,4 @@
+[
+  {"id": "alex", "name": "Alex Moran", "role": "Accounts clerk", "approval_limit": 5000},
+  {"id": "jo", "name": "Jo Lindqvist", "role": "Finance manager", "approval_limit": 50000}
+]

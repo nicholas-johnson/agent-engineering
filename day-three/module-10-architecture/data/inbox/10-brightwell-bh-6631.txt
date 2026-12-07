@@ -1,0 +1,19 @@
+From: Brightwell Hygiene <accounts@brightwellhygiene.example>
+To: accounts@larkspurbakeries.example
+Date: Tue, 1 Dec 2026 15:36
+Subject: Brightwell Hygiene invoice BH-6631
+
+Invoice: BH-6631
+Invoice date: 1 Dec 2026
+Customer: Larkspur Bakeries
+Customer order: PO-2702
+
+Item                               Qty   Each     Line
+Nitrile gloves (box/100)            12    6.20    74.40
+Food-safe sanitiser 5L               6   18.75   112.50
+
+Net                                              186.90
+VAT 20%                                           37.38
+Total                                            224.28
+
+Terms: 30 days.

@@ -1,0 +1,34 @@
+{
+  "received": "2026-12-02T08:04",
+  "from": "accounts@millbrookflour.example",
+  "invoice": {
+    "supplier_name": "Millbrook Flour Mills",
+    "supplier_email": "accounts@millbrookflour.example",
+    "number": "MFM-4479",
+    "date": "2026-12-01",
+    "order": "PO-2696",
+    "lines": [
+      {
+        "item": "FL-PLN16",
+        "description": "Plain flour, 16 kg sack",
+        "quantity": 30,
+        "price": 12.6,
+        "vat_rate": 0
+      },
+      {
+        "item": "FL-WHM16",
+        "description": "Wholemeal flour, 16 kg sack",
+        "quantity": 10,
+        "price": 15.1,
+        "vat_rate": 0
+      }
+    ],
+    "net": 529.0,
+    "vat": 0.0,
+    "total": 529.0,
+    "bank": {
+      "sort_code": "00-14-21",
+      "account": "30418822"
+    }
+  }
+}

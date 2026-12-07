@@ -1,0 +1,114 @@
+[
+  {
+    "id": "millbrook",
+    "name": "Millbrook Flour Mills",
+    "email": "accounts@millbrookflour.example",
+    "phone": "01632 960 114",
+    "bank": {"sort_code": "00-14-21", "account": "30418822"},
+    "payment_days": 30,
+    "items": {
+      "FL-STR16": {"description": "Strong white bread flour, 16 kg sack", "price": 14.20, "vat_rate": 0},
+      "FL-PLN16": {"description": "Plain flour, 16 kg sack", "price": 12.60, "vat_rate": 0},
+      "FL-WHM16": {"description": "Wholemeal flour, 16 kg sack", "price": 15.10, "vat_rate": 0},
+      "FL-RYE16": {"description": "Dark rye flour, 16 kg sack", "price": 18.40, "vat_rate": 0}
+    },
+    "terms": [
+      "Prices are fixed until 31 March 2027.",
+      "Any price change needs 60 days' notice in writing.",
+      "We pay only for goods delivered. A short delivery is credited at the agreed price, and the supplier sends a credit note.",
+      "Every invoice must quote a Larkspur purchase order number."
+    ]
+  },
+  {
+    "id": "hale",
+    "name": "Hale Dairy",
+    "email": "invoices@haledairy.example",
+    "phone": "01632 960 227",
+    "bank": {"sort_code": "00-27-63", "account": "51200937"},
+    "payment_days": 14,
+    "items": {
+      "DY-BUT5": {"description": "Unsalted butter, 5 kg block", "price": 31.50, "vat_rate": 0},
+      "DY-CRM5": {"description": "Double cream, 5 litres", "price": 17.80, "vat_rate": 0},
+      "DY-MLK10": {"description": "Whole milk, 10 litres", "price": 9.40, "vat_rate": 0}
+    },
+    "terms": [
+      "Prices are reviewed each quarter. Any price change needs 30 days' notice in writing.",
+      "We pay only for goods delivered. A short delivery is credited at the agreed price, and the supplier sends a credit note.",
+      "Every invoice must quote a Larkspur purchase order number."
+    ]
+  },
+  {
+    "id": "ashdown",
+    "name": "Ashdown Eggs",
+    "email": "office@ashdowneggs.example",
+    "phone": "01632 960 308",
+    "bank": {"sort_code": "00-33-08", "account": "77410256"},
+    "payment_days": 14,
+    "items": {
+      "EG-L180": {"description": "Free-range large eggs, tray of 180", "price": 39.60, "vat_rate": 0},
+      "EG-LIQ10": {"description": "Liquid whole egg, 10 kg", "price": 27.90, "vat_rate": 0}
+    },
+    "terms": [
+      "Prices are fixed until 28 February 2027.",
+      "Any price change needs 30 days' notice in writing.",
+      "We pay only for goods delivered. A short delivery is credited at the agreed price, and the supplier sends a credit note.",
+      "Every invoice must quote a Larkspur purchase order number."
+    ]
+  },
+  {
+    "id": "kestrel",
+    "name": "Kestrel Packaging",
+    "email": "ar@kestrelpack.example",
+    "phone": "01632 960 490",
+    "bank": {"sort_code": "00-48-90", "account": "62093341"},
+    "payment_days": 30,
+    "items": {
+      "PK-BOX12": {"description": "Cake box, 12 inch, pack of 100", "price": 38.00, "vat_rate": 20},
+      "PK-BAG2": {"description": "Paper bread bag, pack of 1,000", "price": 44.50, "vat_rate": 20},
+      "PK-CUP12": {"description": "Compostable cup, 12 oz, case of 1,000", "price": 72.00, "vat_rate": 20}
+    },
+    "terms": [
+      "Prices are fixed until 31 March 2027.",
+      "Any price change needs 60 days' notice in writing.",
+      "We pay only for goods delivered. A short delivery is credited at the agreed price, and the supplier sends a credit note.",
+      "Every invoice must quote a Larkspur purchase order number."
+    ]
+  },
+  {
+    "id": "brightwell",
+    "name": "Brightwell Hygiene",
+    "email": "accounts@brightwellhygiene.example",
+    "phone": "01632 960 517",
+    "bank": {"sort_code": "00-52-17", "account": "40981166"},
+    "payment_days": 30,
+    "items": {
+      "CL-SAN5": {"description": "Food-safe sanitiser, 5 litres", "price": 18.75, "vat_rate": 20},
+      "CL-GLV": {"description": "Nitrile gloves, box of 100", "price": 6.20, "vat_rate": 20},
+      "CL-ROLL": {"description": "Blue roll, case of 6", "price": 21.40, "vat_rate": 20}
+    },
+    "terms": [
+      "Prices are fixed until 31 March 2027.",
+      "Any price change needs 30 days' notice in writing.",
+      "We pay only for goods delivered. A short delivery is credited at the agreed price, and the supplier sends a credit note.",
+      "Every invoice must quote a Larkspur purchase order number."
+    ]
+  },
+  {
+    "id": "tamsins",
+    "name": "Tamsin's Coffee Roasters",
+    "email": "hello@tamsinscoffee.example",
+    "phone": "01632 960 644",
+    "bank": {"sort_code": "00-61-44", "account": "18834720"},
+    "payment_days": 30,
+    "items": {
+      "CF-HSE1": {"description": "House espresso beans, 1 kg", "price": 19.50, "vat_rate": 0},
+      "CF-DEC1": {"description": "Decaf espresso beans, 1 kg", "price": 22.00, "vat_rate": 0}
+    },
+    "terms": [
+      "Prices are fixed until 31 January 2027.",
+      "Any price change needs 30 days' notice in writing.",
+      "We pay only for goods delivered. A short delivery is credited at the agreed price, and the supplier sends a credit note.",
+      "Every invoice must quote a Larkspur purchase order number."
+    ]
+  }
+]

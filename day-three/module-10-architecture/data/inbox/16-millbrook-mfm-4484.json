@@ -1,0 +1,27 @@
+{
+  "received": "2026-12-02T11:03",
+  "from": "accounts@millbrookflour.example",
+  "invoice": {
+    "supplier_name": "Millbrook Flour Mills",
+    "supplier_email": "accounts@millbrookflour.example",
+    "number": "MFM-4484",
+    "date": "2026-12-01",
+    "order": "PO-2698",
+    "lines": [
+      {
+        "item": "FL-STR16",
+        "description": "Strong white bread flour, 16 kg sack",
+        "quantity": 40,
+        "price": 14.2,
+        "vat_rate": 0
+      }
+    ],
+    "net": 568.0,
+    "vat": 0.0,
+    "total": 568.0,
+    "bank": {
+      "sort_code": "00-14-21",
+      "account": "30418822"
+    }
+  }
+}

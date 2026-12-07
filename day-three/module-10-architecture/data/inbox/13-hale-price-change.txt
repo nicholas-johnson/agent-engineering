@@ -1,0 +1,13 @@
+From: Hale Dairy <invoices@haledairy.example>
+To: accounts@larkspurbakeries.example
+Date: Wed, 2 Dec 2026 09:12
+Subject: Butter price from 14 December
+
+Dear customer,
+
+Because of the rise in wholesale butter prices, the price of our unsalted butter (5 kg block) will go up from £31.50 to £34.90 from Monday 14 December 2026. All other prices stay the same.
+
+Please update your records. We will invoice at the new price from that date.
+
+Best wishes,
+Hale Dairy
