@@ -1,0 +1,157 @@
+# Invoices: reads the inbox, decides what to do with each message, and keeps the ledger. Plain code, no model.
+# Run from the module folder: uv run python app/invoices/main.py (purchasing must be running too)
+
+import email
+import json
+import threading
+from email.utils import parseaddr, parsedate_to_datetime
+from pathlib import Path
+
+import httpx
+import uvicorn
+from fastapi import BackgroundTasks, FastAPI, HTTPException
+
+import matching
+
+DATA = Path(__file__).parents[2] / "data"
+INBOX = DATA / "inbox"
+OUTPUT = Path(__file__).parents[1] / "output"
+STATE = OUTPUT / "invoices.json"
+PORT = 8002
+PURCHASING = "http://127.0.0.1:8001"
+
+ledger = json.loads((DATA / "ledger.json").read_text())
+messages = json.loads(STATE.read_text()) if STATE.exists() else {}
+working = threading.Lock()
+purchasing = httpx.Client(base_url=PURCHASING, timeout=5)
+
+app = FastAPI(title="Invoices")
+
+
+def save():
+    OUTPUT.mkdir(exist_ok=True)
+    STATE.write_text(json.dumps(messages, indent=2))
+
+
+def ask_purchasing(path, **params):
+    response = purchasing.get(path, params=params)
+    if response.status_code == 404:
+        return None
+    response.raise_for_status()
+    return response.json()
+
+
+def envelope(path):
+    """Who sent a message, when, and what it says."""
+    text = path.read_text()
+    if path.suffix == ".json":
+        message = json.loads(text)
+        return {"received": message["received"], "from": message["from"],
+                "subject": f"E-invoice {message['invoice']['number']}", "text": text}
+    headers = email.message_from_string(text)
+    return {"received": parsedate_to_datetime(headers["Date"]).isoformat(timespec="minutes"),
+            "from": parseaddr(headers["From"])[1], "subject": headers["Subject"], "text": text}
+
+
+def read(message):
+    """Turn a message into a kind and its fields. E-invoices are already structured."""
+    if message["file"].endswith(".json"):
+        return "invoice", json.loads(message["text"])["invoice"]
+    return "unread", {}
+
+
+def earlier_than(message):
+    return [other for other in messages.values() if other["id"] < message["id"] and other.get("fields")]
+
+
+def decide_invoice(message):
+    fields, supplier = message["fields"], message["supplier"]
+    supplier = ask_purchasing(f"/suppliers/{supplier}") if supplier else None
+    order = ask_purchasing(f"/orders/{fields['order']}") if fields.get("order") else None
+    earlier = [entry for entry in ledger if entry["supplier"] == message["supplier"]] + [
+        other["fields"] for other in earlier_than(message)
+        if other["kind"] == "invoice" and other["supplier"] == message["supplier"]
+    ]
+    credits = [
+        other["fields"] for other in messages.values()
+        if other.get("kind") == "credit_note" and other["supplier"] == message["supplier"]
+        and other["fields"].get("credits") == fields["number"]
+    ]
+    message["decision"] = matching.decide(fields, supplier, order, earlier, credits, message["from"])
+
+
+def decide_credit(message):
+    supplier = ask_purchasing(f"/suppliers/{message['supplier']}") if message["supplier"] else None
+    target = next(
+        (other for other in messages.values()
+         if other.get("kind") == "invoice" and other["supplier"] == message["supplier"]
+         and other["fields"]["number"] == message["fields"].get("credits")),
+        None,
+    )
+    message["decision"] = matching.decide_credit(message["fields"], supplier, target and target["fields"])
+    if target:
+        decide_invoice(target)  # the credit changes what we owe on that invoice
+
+
+def process(message):
+    try:
+        message["kind"], message["fields"] = read(message)
+        found = ask_purchasing(
+            "/suppliers/find",
+            email=message["fields"].get("supplier_email") or message["from"],
+            name=message["fields"].get("supplier_name") or "",
+        )
+        message["supplier"] = found and found["id"]
+        if message["kind"] == "invoice":
+            decide_invoice(message)
+        elif message["kind"] == "credit_note":
+            decide_credit(message)
+        else:
+            message["decision"] = {"action": "query", "reasons": ["Not read yet: a person needs to read it."]}
+        message["status"] = "done"
+    except Exception as error:
+        message["status"], message["error"] = "failed", f"{type(error).__name__}: {error}"
+
+
+def read_new():
+    with working:
+        for message in sorted(messages.values(), key=lambda m: m["id"]):
+            if message["status"] in ("new", "failed"):
+                message["status"] = "reading"
+                process(message)
+                save()
+
+
+@app.post("/inbox/check", status_code=202)
+def check_inbox(background: BackgroundTasks):
+    """Pick up new messages, and retry any that failed. They're read in the background."""
+    new = [path for path in sorted(INBOX.iterdir()) if path.stem not in messages]
+    for path in new:
+        messages[path.stem] = {"id": path.stem, "file": path.name, "status": "new", **envelope(path)}
+    save()
+    background.add_task(read_new)
+    return {"new": len(new)}
+
+
+@app.get("/messages")
+def list_messages():
+    return [{k: v for k, v in m.items() if k != "text"} for m in sorted(messages.values(), key=lambda m: m["id"])]
+
+
+@app.get("/messages/{message_id}")
+def get_message(message_id: str):
+    if message_id not in messages:
+        raise HTTPException(404, "No such message")
+    return messages[message_id]
+
+
+@app.delete("/messages")
+def start_over():
+    """Forget every message, to read the inbox again from the start."""
+    messages.clear()
+    save()
+    return {"messages": 0}
+
+
+if __name__ == "__main__":
+    uvicorn.run(app, host="127.0.0.1", port=PORT)

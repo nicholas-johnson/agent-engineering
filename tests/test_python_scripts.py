@@ -47,6 +47,7 @@ AI_DEV = find_module("ai-assisted-development")
 SECURITY = find_module("security-and-deployment")
 EVALUATION = find_module("evaluation-and-production")
 PLANNING = find_module("planning-a-project")
+ARCHITECTURE = find_module("architecture")
 
 SCRIPTS: tuple[ScriptCase, ...] = (
     # --- Intro to Language Models (all offline) ---
@@ -554,6 +555,12 @@ DEDICATED_SCRIPTS: frozenset[str] = frozenset(
         f"{EVALUATION}/data/collect_replies.py",
         f"{EVALUATION}/data/kerrick/assistant.py",
         f"{EVALUATION}/data/kerrick/policy.py",
+        # Module 10's services run together, not one at a time: tests/test_architecture.py starts them.
+        *(
+            str(path.relative_to(REPO_ROOT))
+            for path in sorted((REPO_ROOT / ARCHITECTURE / "app").rglob("*.py"))
+            if "output" not in path.parts
+        ),
         # The small codebase the coding agents change: its own unit tests run below.
         *(
             str(path.relative_to(REPO_ROOT))
