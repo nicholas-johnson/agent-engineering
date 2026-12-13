@@ -1,0 +1,26 @@
+body {
+  font-family: Verdana, Geneva, sans-serif;
+  font-size: 13px;
+  color: #000;
+  background: #fff;
+  margin: 16px;
+}
+
+h1 {
+  font-size: 18px;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border: 1px solid #999;
+  padding: 4px 8px;
+  text-align: left;
+}
+
+th {
+  background: #ddd;
+}

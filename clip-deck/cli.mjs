@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // clip-deck: run from a folder of clips (one folder per clip, each with an index.html).
 //
-//   clip-deck serve           serve the clips at http://127.0.0.1:8765, with the engine at /clip-deck/
-//                             and the list of clips at /clips.json
+//   clip-deck serve [01-slug] serve the clips at http://127.0.0.1:8765, with the engine at /clip-deck/
+//                             and the list of clips at /clips.json. A clip name opens that page.
 //   clip-deck new 02-slug     start a new clip from the template
 //   clip-deck check [02-slug] step through a clip in Chrome: list its captions, report anything
 //                             cut off, and save a picture of every step to output/<clip>/
 
+import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -116,13 +117,26 @@ function listen(app, port) {
   });
 }
 
-async function serve() {
+function openPage(url) {
+  const command = process.platform === 'darwin' ? 'open' : process.platform === 'win32' ? 'cmd' : 'xdg-open';
+  const args = process.platform === 'win32' ? ['/c', 'start', '', url] : [url];
+  const child = spawn(command, args, { stdio: 'ignore', detached: true });
+  child.on('error', (error) => console.error(`Could not open the browser: ${error.message}\n${url}`));
+  child.unref();
+}
+
+async function serve(only) {
+  const found = await clips();
+  if (only && !found.includes(only)) {
+    fail(`No clip named ${only}/.\n${found.map((clip) => `  ${clip}`).join('\n')}`);
+  }
   const origin = await listen(server(), PORT).catch((error) =>
     fail(error.code === 'EADDRINUSE' ? `Port ${PORT} is busy: is the clip server already running?` : error.message),
   );
   console.log(`Serving clips at ${origin}/`);
-  for (const clip of await clips()) console.log(`  ${origin}/${clip}/`);
-  console.log('Open one in Chrome. Ctrl-C to stop.');
+  for (const clip of found) console.log(`  ${origin}/${clip}/`);
+  if (only) openPage(`${origin}/${only}/`);
+  console.log(only ? 'Opened that clip. Ctrl-C to stop.' : 'Open one in Chrome. Ctrl-C to stop.');
 }
 
 // Starting a clip
@@ -264,8 +278,8 @@ async function check(only) {
   if (failed) process.exit(1);
 }
 
-const [command, argument] = process.argv.slice(2);
-if (command === 'serve') await serve();
+const [command, argument] = process.argv.slice(2).filter((arg) => arg !== '--');
+if (command === 'serve') await serve(argument);
 else if (command === 'new') await newClip(argument);
 else if (command === 'check') await check(argument);
-else fail('Usage: clip-deck serve | clip-deck new 02-slug | clip-deck check [02-slug]');
+else fail('Usage: clip-deck serve [02-slug] | clip-deck new 02-slug | clip-deck check [02-slug]');

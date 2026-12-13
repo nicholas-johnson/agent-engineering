@@ -1,0 +1,13 @@
+{
+  "name": "dispatch-board",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A one-window dispatch board. Change the button colour, then a feature.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "45.7.0"
+  }
+}

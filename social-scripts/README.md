@@ -36,7 +36,9 @@ Serve the pages from the repo root:
 pnpm social
 ```
 
-Then open the clip, for example <http://127.0.0.1:8765/01-square-root/>, in Chrome. Allow the camera and microphone, and press F for full screen.
+Or open one clip directly: `pnpm social:01` serves the pages and opens <http://127.0.0.1:8765/01-square-root/>. `social:02` and `social:03` do the same for the other clips.
+
+Then open the clip in Chrome if it did not open itself. Allow the camera and microphone, and press F for full screen.
 
 1. Press **R**. Chrome asks what to share: choose **This tab**. A three-second countdown appears beside the stage.
 2. The page opens on you, full-screen, with the first caption. Say it.

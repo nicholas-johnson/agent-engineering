@@ -19,6 +19,7 @@ pnpm social:check 02-embeddings
 | Command | Does |
 |---------|------|
 | `pnpm social` | Serves the clips at <http://127.0.0.1:8765/>. The camera and recording only work from a served page. |
+| `pnpm social:01` | Serves the clips and opens that one. The number matches the clip folder, so `social:02` opens `02-how-ai-learns`. |
 | `pnpm social:new 02-slug` | Starts a clip from [`template/`](template/): an `index.html` and a `script.md`. |
 | `pnpm social:check 02-slug` | Steps through the clip in Chrome with a fake camera. It lists every caption, reports anything cut off, and saves a picture of every step to `social-scripts/output/02-slug/`. `sheet.png` there shows them all at once. Leave out the slug to check every clip. |
 

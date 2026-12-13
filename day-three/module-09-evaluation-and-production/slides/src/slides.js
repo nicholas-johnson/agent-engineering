@@ -20,29 +20,11 @@ export const slides = [
     content: {
       title: 'The Scenario',
       icon: 'question',
-      description: `**Kerrick Rock Tools** sells hydraulic breakers: hammers that fit on an excavator's arm and break rock.
+      description: `**Kerrick Rock Tools** sells machines to break rocks. They are macho..
 
-Its support desk has an assistant that answers questions about products and sales, and **settles warranty claims**. It works.
+Their support desk has an assistant that answers questions about products and sales, and **settles warranty claims**. 
 
-But it runs on **GPT-6.1 Terra**, and Finance wants it on **GPT-6 Luna**, which costs a tenth as much. **Can we switch?**`,
-    },
-  },
-  {
-    type: 'code',
-    content: {
-      title: 'The assistant',
-      code: `TOOLS: run_sql       one SQLite query on Kerrick's database
-       settle_claim  approve, reject or refer a claim
-
-THE DATABASE: 32 customers, 306 breakers, 850 services,
-              1,544 tool steels, 90 claims (46 open)
-
-THE PROMPT:   how to work, the tables, and the handbook:
-              specs, tool steels, servicing, warranty policy`,
-      highlights: [
-        'Made up, but built like a real support desk',
-        'It lives in `data/kerrick/`: the demos **test** it, they don’t contain it',
-      ],
+How good is the support bot? Can we make it cheaper?`,
     },
   },
   {
@@ -73,22 +55,32 @@ THE PROMPT:   how to work, the tables, and the handbook:
       title: 'The warranty policy',
       icon: 'clipboard',
       points: [
-        'A breaker: **24 months or 2,000 hours**. A tool steel: only if it breaks within **50 hours** of fitting',
-        'Rejected if the **carrier** (the excavator) is outside the breaker’s range, the service is **over 500 hours** late, or the tool steel isn’t **genuine**',
-        'Over **£5,000**: refer it to the warranty manager',
+        'For a breaker: **24 months or 2,000 hours**.',
+        'For a tool steel: within **50 hours** of fitting',
+        'Reject if the **carrier** (the excavator) is outside the breaker’s range, the service is **over 500 hours** late, or the tool steel isn’t **genuine**',
+        'If the claim is over **£5,000**: refer it to the warranty manager',
       ],
     },
   },
   {
     type: 'description',
     content: {
-      title: 'One claim, all the way through',
+      title: 'Example',
       icon: 'target',
       description: `*"Claim C-1042 from Dunmore Aggregates: the chisel on breaker K20-0417 snapped after 40 hours. Is it covered, and what do we owe them? Settle it."*
 
 A genuine chisel, broken after 40 hours: covered, £520?
 
 **No.** The database says it's on a **23.0 t** excavator, and a KR 2000 fits 12.0 to 19.9 t. **Reject, £0.**`,
+    },
+  },
+
+  {
+    type: 'title',
+    content: {
+      title: 'How can we test the agent?',
+
+      icon: 'eye',
     },
   },
 
@@ -125,10 +117,7 @@ run["steps"]           # every tool call, and what came back
 run["reply"]           # what it said
 run["changed_claims"]  # what it changed in the database
 run["cost_usd"], run["seconds"]`,
-      highlights: [
-        'Each run gets a **fresh copy** of the database',
-        'So we can see exactly what it **did**, not just what it said',
-      ],
+      highlights: ['Check if we can get good resultswith a cheaper agent'],
     },
   },
   {
@@ -155,7 +144,10 @@ v2 (gpt-6-luna)
   the KR 2000's 12.0-19.9 t range. I've rejected the claim;
   **no credit is due (£0)**.
   Cost $0.0006, 7 seconds`,
-      highlights: ['The same answer, at **a thirteenth** of the cost. Ship it?'],
+      highlights: [
+        'The same answer, at **a thirteenth** of the cost.',
+        'Can we ship it?',
+      ],
     },
   },
   {
@@ -183,17 +175,25 @@ In another run, while we built this module, v2 said:
     },
   },
   {
-    type: 'standard',
+    type: 'comparison',
     content: {
-      title: 'What we can read',
-      icon: 'search',
-      points: [
-        '**Static analysis**: checking something by reading it, without running it',
-        '**The instructions**: are the rules there? Does it say what the codes mean?',
-        '**The tools**: is every parameter described? Is the credit limited?',
-        '**The SQL it writes**, before it runs: does it compile? Does it only read? Does it touch contact details?',
-        'Fast, free, and the same answer every time',
-      ],
+      title: 'Static analysis: what can we check?',
+      left: {
+        label: 'Without calling the model',
+        items: [
+          'Read the **prompt and tool definitions**.',
+          'Does the prompt tell the agent to avoid customer contact details?',
+          'Does `settle_claim` specify a maximum credit amount?',
+        ],
+      },
+      right: {
+        label: 'Without running the SQL',
+        items: [
+          'Ask SQLite to compile the **query the model wrote**.',
+          'Would the query read a customer’s email address?',
+          'Would it change any data?',
+        ],
+      },
     },
   },
   {

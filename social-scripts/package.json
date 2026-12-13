@@ -6,6 +6,9 @@
   "description": "Short videos that promote the course, built with clip-deck",
   "scripts": {
     "dev": "clip-deck serve",
+    "dev:01": "clip-deck serve 01-square-root",
+    "dev:02": "clip-deck serve 02-how-ai-learns",
+    "dev:03": "clip-deck serve 03-search-by-meaning",
     "new": "clip-deck new",
     "check": "clip-deck check"
   },

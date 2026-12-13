@@ -14,6 +14,7 @@ Course materials for _Agent Engineering_, a hands-on Python course on building A
   - `pnpm slides:pdf`: export every deck to `pdf/`
   - `pnpm format:slides`: format the slides with Prettier
   - `pnpm social`: serve the social clips at http://127.0.0.1:8765/
+  - `pnpm social:NN`: serve the clips and open clip NN
   - `pnpm social:new NN-slug`, `pnpm social:check NN-slug`: start a clip from the template; step through one and report problems
   - `uv run pytest` (or `pnpm test`): run the test suite in `tests/` (`--offline` skips network/API/local-model calls; `-m "not slow"` skips pure-Python training loops)
 
