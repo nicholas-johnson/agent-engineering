@@ -10,7 +10,7 @@ You need Cursor, **Windows** (WPF does not run on macOS), the .NET 11 SDK, and a
 cp -R data/week-board ~/week-board && cd ~/week-board && git init -q && git add . && git commit -qm "The request"
 ```
 
-Open `~/week-board`. Plan mode, as in section 2.
+Open `~/week-board`. Use Plan mode, as in section 2. Give the agent the URL, date format and response fields agreed in `PLAN.md`. For the final test, have the API running and the original Friday CSV from section 1 to hand.
 
 If the session is short: do the spec, one feature file, and its Jira live. Talk the other two branches from the slide. Build the shell only if the room has Windows in front of them.
 
@@ -18,7 +18,7 @@ If the session is short: do the spec, one feature file, and its Jira live. Talk 
 
 Plan mode. Paste:
 
-> Read REQUEST.md. Write SPEC.md for a WPF app on net11.0, one window. Who it is for, what the window shows, and what it refuses. Name a shell and three controls: the week, the rows, the total and CSV. No login, no database, no second window. Plan only.
+> Read REQUEST.md. Draft SPEC.md for a WPF app on .NET 11. Describe who uses it and what it shows. One window, no login or database. The shell hosts three controls. The picker sends a Monday to the shell. The shell calls the API and passes the same rows to the grid and the total-and-export control. That control sums pay and exports only those rows in the Friday CSV format. Specify what each control receives and sends. Plan only.
 
 Read it. Cut anything Ruth did not ask for. Commit `SPEC.md`.
 
@@ -28,7 +28,7 @@ Agent mode. New chat. Paste:
 
 > From SPEC.md, write three files in features/: pick-a-week.md, show-the-rows.md, total-and-csv.md. Each has Why, Done when, and Not this feature. Done when is something a test can fail. Do not write the app.
 
-`show-the-rows.md` should look like the slide. If a file describes all three controls, split it.
+`show-the-rows.md` should look like the slide. The grid gets rows, not a date to look up. It can be tested with a list of rows or an empty list before the other controls exist.
 
 ## 3. The tickets
 
@@ -46,9 +46,9 @@ An agent can create the issues if Jira is connected. You still open both and rea
 
 Agent mode, on `main`. Paste:
 
-> Build only the shell from SPEC.md: an empty window that hosts the three controls, and the controls are empty. No week logic, no grid, no total. Target net11.0, WPF.
+> Build the WPF shell from SPEC.md on net11.0-windows. Host three empty controls. Wire the picker's Monday event to the API call and pass the resulting rows to both other controls. Leave the picker UI, grid, total and CSV export for the feature branches.
 
-Merge that. Then one **new chat per story**, each in its own checkout of `main`:
+Merge the shell and feature files into `main`. Create one branch per story from that commit, each checked out in its own folder. Start a **new chat per story** in its folder:
 
 > Build the feature in features/show-the-rows.md. The issue is WB-14. Leave the week picker and the total alone. Add tests for Done when, and run them.
 
@@ -56,8 +56,8 @@ Same prompt for the other two, with their own files and keys. You merge. If two 
 
 ## 5. The test through the window
 
-On `main`, after the three are in:
+On `main`, after the three are in, supply the path to the original Friday CSV:
 
-> Add one test that opens the window on Monday 7 December 2026, reads the total, saves the CSV, and compares it to the Friday overtime.csv for the same shifts. Do not change the features to make it pass.
+> Add one test that filters the original Friday overtime.csv to week = 07/12/2026. Open the window and select Monday 7 December 2026. Check the grid against those rows and the displayed total against their sum of pay. Save the CSV. Check the header and all exported rows against the filtered Friday file, including date and pay formatting. Do not change the features to make it pass.
 
-That CSV is the whole product. A green feature test never looked at it.
+The Friday file also includes a different week. This test checks that the picker, grid and export agree on which week Ruth selected.

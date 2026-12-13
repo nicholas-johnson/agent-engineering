@@ -1,3 +1,16 @@
+const rowsFeature = `# Show the rows
+
+Why: Ruth checks each person's pay.
+
+Done when:
+- The grid shows name, week, hours,
+  rate and pay for each row.
+- An empty list shows "No overtime".
+- Ruth cannot edit the figures.
+
+Not this feature:
+Week picker, total or CSV export.`;
+
 export const slides = [
   {
     type: 'title',
@@ -11,20 +24,20 @@ export const slides = [
     type: 'title',
     content: {
       title: 'Module 10 — Three Kinds of Change',
-      subtitle: 'Upgrade, extend, or start. The tests say when it is done.',
+      subtitle: 'How do you tell an AI agent what “done” means?',
       icon: 'git-branch',
     },
   },
   {
     type: 'standard',
     content: {
-      title: 'It will write the code',
+      title: 'Who decides when the code is right?',
       icon: 'zap',
       points: [
-        'An agent can port a project, add a route, or open a new window',
-        'It cannot tell a **requirement** from an accident in the old code',
-        'Your job is to write down what must stay true, where a **test** can reach it',
-        'Three jobs today. The notes you write first are different each time',
+        'An agent spots two names in a payroll file: `A. Shah` and `a. shah`',
+        'Should it tidy up the spelling or keep two separate pay records?',
+        'The code tells you what happens today. Payroll decides what **must** happen',
+        'Write down that decision so a **test** can catch a change',
       ],
     },
   },
@@ -34,9 +47,9 @@ export const slides = [
       title: 'Fenwick Provisions',
       icon: 'clipboard-list',
       description: `
-        **Fenwick Provisions** is a wholesaler. Every Friday, payroll runs **Overtime** by double-clicking a **VBScript**: a CSV of shifts in, a CSV of overtime out. Windows Script Host has run that language since the late 1990s.
+        Ruth runs payroll at **Fenwick Provisions**, a wholesaler. Every Friday she double-clicks **Overtime**, an old Windows script written in **VBScript**. It reads **shifts.csv** and writes **overtime.csv**.
 
-        Beside it sits a small **ASP.NET Core** staff API. Ruth, who runs payroll, also wants those numbers in a window on her PC.
+        The company also has a staff API. Ruth wants to pick a week on her PC and see exactly the same overtime figures.
 
         Same numbers. Three kinds of change.
       `,
@@ -48,7 +61,7 @@ export const slides = [
     type: 'title',
     content: {
       title: '1. Upgrade the tool',
-      subtitle: 'A VBScript. You name what replaces it',
+      subtitle: 'Change the language. Keep the payroll figures.',
       icon: 'refresh-cw',
     },
   },
@@ -59,9 +72,9 @@ export const slides = [
       icon: 'compass',
       points: [
         'One folder: **overtime.vbs** and the CSV. Leave the API out of this chat',
-        'Pick the replacement out loud, before the chat, and name that one in the prompt',
-        'A **Python** script, a **.NET** console, or a **TypeScript** program',
-        'Done means the same two files and the same numbers. "Modern" is not a target',
+        'Choose a **Python** script, a **.NET** console app or a **TypeScript** program',
+        'Name your choice in the prompt. “Modernise it” leaves that decision to the agent',
+        'Done means the same shifts produce the same columns, rows and pay',
       ],
       credit:
         'If you pick .NET: 11.0.1 is the current release, 8 December 2026, and .NET 10 is the LTS to November 2028. Checked 12 December 2026. https://dotnet.microsoft.com/en-us/download/dotnet',
@@ -70,56 +83,79 @@ export const slides = [
   {
     type: 'code',
     content: {
-      title: 'The prompt that sets it',
+      title: 'Set the scope before writing code',
       code: `This folder is Overtime. Payroll double-clicks
 overtime.vbs every Friday: shifts.csv in,
 overtime.csv out. It is VBScript, run with cscript.
 
 Read only this project.
 The replacement is a Python script.
-Same columns, same numbers.
+Keep the CSV formats and optional file paths.
 Leave the rules alone, including the quirks.
-Write nothing yet.`,
+Write nothing yet. Tell me what you plan to do.`,
       highlights: [
-        '**Write nothing yet.** Otherwise it rewrites whichever file is open',
-        'That one sentence is the choice. Python, a .NET console, or TypeScript',
-        'One project. If it can see the API, it will join the two',
+        'Change the Python sentence if you chose a different language',
+        '**Write nothing yet** gives you a chance to catch a misunderstanding',
+        'Check that the agent describes a replacement, not a redesign',
       ],
     },
   },
   {
     type: 'standard',
     content: {
-      title: 'A document of what it does',
+      title: 'Document the existing behaviour',
       icon: 'file-text',
       points: [
-        'Ask it to read the code and write **BEHAVIOUR.md**',
-        'Every rule names the place in the code it came from',
-        'A rule with no place is a guess. Send that rule back',
-        'You edit the document, then commit it. That is the spec of today',
+        'Ask the agent to read the script and write **BEHAVIOUR.md**',
+        'For each rule, ask for the function that implements it and an example',
+        'Check the other direction too. Did the agent miss a rule in the code?',
+        'Agree which quirks to keep, then commit the document before the rewrite',
       ],
     },
   },
   {
     type: 'code',
     content: {
-      title: 'BEHAVIOUR.md',
+      title: 'BEHAVIOUR.md: are these the same person?',
       code: `# What Overtime does
 
 ## Files
-shifts.csv in. overtime.csv out. The columns.
-
-## Rules
-- The rule, in one sentence.
-- Where: overtime.vbs, the function.
-- An example, with numbers.
+shifts.csv: name,date,hours
+overtime.csv: name,week,hours,rate,pay
 
 ## Quirks we are keeping
-## Out of scope`,
+Names are case-sensitive.
+Where: overtime.vbs, Calculate uses the name
+as the dictionary key without changing its case.
+Example: a. shah's 8 hours stay separate from A. Shah's.
+
+## Out of scope
+Merging records with similar names.`,
       highlights: [
-        'Quirks stay. The rounding, and the case-sensitive names, are behaviour',
-        '**Out of scope** is where a nicer file format goes',
-        'You should be able to tick every rule against the code',
+        'The script treats these as two records. Only payroll can say whether that is right',
+        'If payroll wants a change, give it a separate test and a separate change to review',
+      ],
+    },
+  },
+  {
+    type: 'code',
+    content: {
+      title: 'From a payroll rule to a test',
+      code: `# overtime.vbs, in IsDoubleTime
+If Weekday(dt) = vbSunday Then
+    IsDoubleTime = True
+
+# BEHAVIOUR.md
+Sunday hours are paid at double time, even if
+the employee has not worked 37.5 hours that week.
+
+# Test case: one shift from shifts.csv
+Given A. Shah works only 4 hours on Sunday 13/12/2026
+When I run Overtime
+Then I expect 4 hours at rate 2 for the week of 07/12/2026`,
+      highlights: [
+        '**IsDoubleTime** identifies Sundays. **Calculate** keeps those hours outside the 37.5',
+        'Why just one shift? A test that requires a full working week could miss this rule',
       ],
     },
   },
@@ -129,10 +165,10 @@ shifts.csv in. overtime.csv out. The columns.
       title: 'Tests on the old script',
       icon: 'flask',
       points: [
-        'The tests are written from **BEHAVIOUR.md**',
-        'They run **cscript** on the VBScript, and they go green before any new program exists',
-        'A test that fails on the old tool is a wrong test. Fix the test',
-        'Commit the green run. It is the last known payroll',
+        'Write tests from **BEHAVIOUR.md**. Run the old script with **cscript** on Windows',
+        'If a test fails, compare the input, the test, the document and the actual output',
+        'If you find a bug, decide with payroll whether to preserve it or fix it separately',
+        'Commit the passing tests before replacing the script. Run them again on the replacement',
       ],
     },
   },
@@ -147,26 +183,26 @@ shifts.csv in. overtime.csv out. The columns.
   {
     type: 'description',
     content: {
-      title: 'Why this breaks',
+      title: 'Missing requirements',
       icon: 'warning',
       description: `
-        The new program runs, the new tests pass, and Friday's file is wrong.
+        Suppose the tests cover Sundays but miss the special dates in **IsDoubleTime**.
 
-        The behaviour doc never mentioned the bank holidays, so no test asked. Or the agent tidied the rounding while it moved the code, and the tests were written from the tidied version.
+        The replacement passes every test. But what happens to B. Okonkwo’s six hours on **Friday 25 December**?
 
-        The tests protect the rules that were written down **first**.
+        Check the holiday rule against the old script. Add a test that would catch the missing double pay.
       `,
     },
   },
   {
     type: 'standard',
     content: {
-      title: 'Takeaway',
+      title: 'What must stay the same?',
       icon: 'lightbulb',
       points: [
-        'Context, then a behaviour doc you have read, then tests on the old script, then the move',
-        'The tests are a photograph of today, quirks included',
-        'A red test after the move is a change in behaviour. That is what they are for',
+        'Start with the behaviour payroll relies on, including the quirks',
+        'Use the old script to check your expectations before you replace it',
+        'If the replacement fails a test, inspect the difference before changing either one',
       ],
     },
   },
@@ -176,21 +212,21 @@ shifts.csv in. overtime.csv out. The columns.
     type: 'title',
     content: {
       title: '2. Add an endpoint',
-      subtitle: 'Plan mode, then the route',
+      subtitle: 'A new way to ask for the same figures',
       icon: 'plug',
     },
   },
   {
     type: 'description',
     content: {
-      title: 'Say it loosely',
+      title: 'Start with the business request',
       icon: 'message-square',
       description: `
         The staff API is already on .NET 11. It has **GET /shifts**.
 
         The business says: *"Add a way to get a week's overtime."*
 
-        No route, no date format, no word about whose rules. That gap is the point of the plan.
+        How do we specify a week? What if nobody worked? Where will the figures come from?
       `,
     },
   },
@@ -200,7 +236,7 @@ shifts.csv in. overtime.csv out. The columns.
       title: 'Plan mode',
       icon: 'map',
       points: [
-        'Switch to **Plan**. It may write a plan. It may not edit the project',
+        'Switch to **Plan**. Ask for a proposal before changing any application code',
         'Have it put the plan in **PLAN.md**, so you can mark it up',
         'The plan names the files, the route, the status codes, and what it will leave alone',
         'A wrong plan is a sentence to correct. A wrong implementation is a diff',
@@ -212,33 +248,54 @@ shifts.csv in. overtime.csv out. The columns.
   {
     type: 'code',
     content: {
-      title: 'The prompt',
+      title: 'Ask for a plan you can review',
       code: `Add a way to get one week's overtime
 from the staff API.
 
 Plan only. Write PLAN.md in this folder.
-Do not change the project.
+Do not change the application code.
 
-Look at GET /shifts, and at Overtime's
-BEHAVIOUR.md. Use those rules.
-Do not write a second copy of them.`,
+Look at GET /shifts and BEHAVIOUR.md.
+Explain how the API will run the Overtime program
+without copying the payroll rules.`,
       highlights: [
-        'Loose on purpose. The plan is where the gaps have to show up',
-        'Say **plan only** in the prompt, as well as switching the mode',
-        'Point at the behaviour doc, or it invents a second set of rules',
+        'Leave the route open so you can discuss what the agent proposes',
+        '**BEHAVIOUR.md** explains the calculation. It cannot perform it',
       ],
+    },
+  },
+  {
+    type: 'comparison',
+    content: {
+      title: 'One calculation, two ways to run it',
+      left: {
+        label: 'Ruth’s Friday job',
+        items: [
+          'Ruth runs the replacement **Overtime** program',
+          'It reads `shifts.csv` and applies the payroll rules',
+          'Ruth gets `overtime.csv` for all the weeks in the file',
+        ],
+      },
+      right: {
+        label: 'The staff API',
+        items: [
+          'The API runs the **same program** with two file paths',
+          'It passes its shifts file and a temporary output file unique to this request',
+          'It reads the result and returns just the requested week as JSON',
+        ],
+      },
     },
   },
   {
     type: 'standard',
     content: {
-      title: 'What you check',
+      title: 'What would you approve in PLAN.md?',
       icon: 'search',
       points: [
-        'The route, and the week: a **Monday**, written down',
-        'The date. The tool says `07/12/2026`. The API says `2026-12-07`. The plan picks one',
-        'It calls the overtime rules. It does not paste them into the endpoint',
-        '400 when the date is not a Monday. 200 and an empty list when nobody worked',
+        'Example: `GET /overtime?week=2026-12-07`. The week starts on **Monday**',
+        'Keep the API’s date format. Convert `07/12/2026` from the CSV to `2026-12-07`',
+        'Return **400** for an invalid date or a non-Monday. No shifts? Return **200** and `[]`',
+        'Name the command that runs Overtime. Leave `GET /shifts` unchanged',
       ],
     },
   },
@@ -253,37 +310,39 @@ Do not write a second copy of them.`,
   {
     type: 'standard',
     content: {
-      title: 'Tests after the code',
+      title: 'Test the plan you approved',
       icon: 'flask',
       points: [
-        'The behaviour is new, so there is no old run to photograph',
-        'Tests come from the plan you accepted: a known week, an empty week, a bad date',
-        'The known week must match **overtime.csv** for the same shifts',
-        'Two different answers means the endpoint has its own rules',
+        'The route is new. **PLAN.md** defines what its responses should be',
+        'For `2026-12-07`, compare the JSON with just the `07/12/2026` rows in **overtime.csv**',
+        'Try an empty week and a Tuesday. Do you get the agreed status codes and responses?',
+        'Write the tests before or after the code. Take the expected answers from the plan',
       ],
     },
   },
   {
     type: 'description',
     content: {
-      title: 'Why this breaks',
+      title: 'Duplicated business rules',
       icon: 'warning',
       description: `
-        The plan said it would share the rules. The diff copies them into the endpoint and adjusts Sunday. The tests were written against the copy, so they pass.
+        Imagine the agent writes a second **Calculate** function in the API. Both versions agree today. All the tests pass.
 
-        Read the diff against **PLAN.md**. The agent's summary of what it did is not the check.
+        Next year payroll adds a holiday to Overtime. Who remembers to change the API too?
+
+        Read the **diff** against **PLAN.md**. Look for a call to Overtime, not another calculation.
       `,
     },
   },
   {
     type: 'standard',
     content: {
-      title: 'Takeaway',
+      title: 'What does the new route promise?',
       icon: 'lightbulb',
       points: [
-        'A loose request is a fine way to start. An unread plan is the expensive part',
-        'Accept the plan, then let it build **that** plan',
-        'The tests check the plan you accepted',
+        'Agree how callers request a week and what they get back',
+        'Check the responses with tests',
+        'Check the implementation too. Does the API still use the Friday calculation?',
       ],
     },
   },
@@ -293,7 +352,7 @@ Do not write a second copy of them.`,
     type: 'title',
     content: {
       title: '3. A desktop app',
-      subtitle: 'Spec, tickets, then side by side',
+      subtitle: 'How can three agents build one window in parallel?',
       icon: 'box',
     },
   },
@@ -303,22 +362,53 @@ Do not write a second copy of them.`,
       title: 'Week board',
       icon: 'calendar',
       description: `
-        One window for Ruth. She picks a week, reads the rows, reads the total, and saves the CSV the Friday job already writes.
+        Ruth picks a week, checks each person’s overtime and reads the total pay. She saves that week’s rows in the Friday CSV format.
 
-        **WPF**, on .NET 11. It runs on Windows. One window is the whole app. The numbers come from the endpoint you just added.
+        We’ll use **WPF**, a .NET toolkit for building Windows apps. The window gets its figures from the endpoint you just added.
       `,
     },
   },
   {
     type: 'standard',
     content: {
-      title: 'Spec it in Plan mode',
+      title: 'Turn Ruth’s request into a specification',
       icon: 'file-text',
       points: [
         'Start from the paragraph in **REQUEST.md**',
-        'Plan mode writes **SPEC.md**: who it is for, what the window shows, what it refuses',
-        'Take out login, a database, or a second window',
-        'The spec names the seam: a **shell**, and three controls, so the features can be built apart',
+        'In Plan mode, draft **SPEC.md**: who uses the window and what they need to do',
+        'Leave out login, a database and a second window. Ruth asked for none of them',
+        'Before splitting the work, agree how the parts of the window will share data',
+      ],
+    },
+  },
+  {
+    type: 'rules',
+    content: {
+      title: 'Design the window for parallel work',
+      rules: [
+        {
+          icon: 'template',
+          rule: 'Shell: the window',
+          example:
+            'Hosts three controls. It takes the selected Monday, calls the API and passes the same rows to both displays.',
+        },
+        {
+          icon: 'calendar',
+          rule: 'Control 1: pick a week',
+          example: 'Let Ruth choose a week. Tell the shell which Monday she picked.',
+        },
+        {
+          icon: 'list',
+          rule: 'Control 2: show the rows',
+          example:
+            'Display the rows the shell supplies. Show a message if the list is empty.',
+        },
+        {
+          icon: 'calculator',
+          rule: 'Control 3: total and export',
+          example:
+            'Add up the pay column and save the same rows as a CSV. Never recalculate overtime.',
+        },
       ],
     },
   },
@@ -326,50 +416,39 @@ Do not write a second copy of them.`,
     type: 'code',
     content: {
       title: 'features/show-the-rows.md',
-      code: `# Show the rows
-
-Why: Ruth checks a name before she sends the file.
-
-Done when:
-- Given a Monday, the grid shows name, date,
-  hours, rate and pay.
-- Given a week with no shifts, the grid is empty
-  and says so.
-- The grid does not edit the numbers.
-
-Not this feature:
-the week picker, the total, the CSV.`,
+      code: rowsFeature,
       highlights: [
-        'One file, one feature, and a line that sends the rest elsewhere',
-        '**Done when** is something a test can fail',
-        'The shell is in the spec. It is built first, and merged, before these three start',
+        'Write one **feature file** per control. Each describes one job',
+        '**Done when** gives you a test. **Not this feature** tells the agent where to stop',
+        'The grid takes rows as input. That boundary, or **seam**, lets you test it on its own',
       ],
     },
   },
   {
     type: 'rules',
     content: {
-      title: 'Then make a Jira for each file',
+      title: 'Create a Jira story for each feature',
       rules: [
         {
           icon: 'folder-plus',
           rule: 'One epic',
-          example: 'Week board. The three stories hang off it.',
+          example: 'Group the three stories under one epic called Week board.',
         },
         {
           icon: 'file-text',
           rule: 'One story per feature file',
-          example: 'The summary is the heading, copied.',
+          example: 'Use the file’s heading as the story summary.',
         },
         {
           icon: 'clipboard-list',
           rule: 'Paste the file',
-          example: 'The description is the feature file. The same words.',
+          example: 'Copy the file into the description. If they disagree, the file wins.',
         },
         {
           icon: 'git-branch',
           rule: 'Write the key back',
-          example: 'Into the feature file. The branch takes the key.',
+          example:
+            'Record the issue key in the file and use it in the branch name: WB-14-show-the-rows.',
         },
       ],
     },
@@ -380,39 +459,24 @@ the week picker, the total, the CSV.`,
       title: 'The ticket is a copy',
       left: {
         label: 'features/show-the-rows.md',
-        code: `# Show the rows
-
-Done when:
-- Given a Monday, the grid shows
-  name, date, hours, rate and pay.
-- An empty week says so.
-- The grid does not edit numbers.
-
-Not this feature:
-the week picker, the total, the CSV.`,
+        code: rowsFeature,
       },
       right: {
         label: 'WB-14  ·  Show the rows',
-        code: `Epic: Week board
-
-Description:
-(the feature file, pasted)
-
-Branch:
-WB-14-show-the-rows`,
+        code: rowsFeature,
       },
     },
   },
   {
     type: 'standard',
     content: {
-      title: 'Build them side by side',
+      title: 'Build features in parallel',
       icon: 'git-branch',
       points: [
-        'Merge the **shell** on its own first. The controls need a window that is already in main',
-        'One new chat per story. Each chat gets that feature file, and leaves the other controls alone',
-        'Separate checkouts. Two chats in one working tree overwrite each other',
-        'You integrate. A chat does not pull the other branches',
+        'Build the shell with three empty controls. Merge it into **main** first',
+        'Start one branch per story. Give each a **separate checkout**: its own folder of files',
+        'Start a new chat in each folder. Give it one feature file and one control to edit',
+        'Review each branch and merge it yourself. Then check the controls work together',
       ],
     },
   },
@@ -427,25 +491,25 @@ WB-14-show-the-rows`,
   {
     type: 'description',
     content: {
-      title: 'Why this breaks',
+      title: 'Conflicting changes',
       icon: 'warning',
       description: `
-        Both chats edit **MainWindow.xaml**. Each branch's tests pass. Together, the window does not compile.
+        Two agents each add their control to **MainWindow.xaml**, the file that lays out the window. Both branches pass their tests. When you merge, the layouts conflict.
 
-        Side by side needs the seam from the spec: three controls, and a shell that is already in main.
+        Separate folders keep the agents from overwriting each other’s work. **Separate responsibilities** keep them from redesigning the same window.
       `,
     },
   },
   {
     type: 'standard',
     content: {
-      title: 'Then test',
+      title: 'Test each feature, then the whole app',
       icon: 'check-circle',
       points: [
-        "On each branch, tests for that file's **Done when**, green before you merge it",
-        'With all three in main, one test through the window: a known Monday, the total, a saved CSV',
-        'Diff that CSV against the Friday file. The same shifts, the same numbers',
-        'That test is the product. The feature tests never see the whole window',
+        'Before merging each branch, test its **Done when** conditions',
+        'After merging, open the window, pick **7 December 2026** and save the CSV',
+        'Filter the Friday file to `week = 07/12/2026`. Does the saved CSV match those rows?',
+        'Does the total on screen equal the sum of **pay** in those same rows?',
       ],
     },
   },
@@ -455,7 +519,7 @@ WB-14-show-the-rows`,
     type: 'title',
     content: {
       title: 'Wrap-up',
-      subtitle: 'Same numbers, three kinds of notes',
+      subtitle: 'Where did the expected behaviour come from?',
       icon: 'check-circle',
     },
   },
@@ -467,25 +531,25 @@ WB-14-show-the-rows`,
         {
           label: 'Upgrade',
           items: [
-            'The code is the spec, until **BEHAVIOUR.md** says it',
-            'Tests on the **old** script, then the move',
-            'One chat, after the doc is committed',
+            'Record existing rules in **BEHAVIOUR.md**',
+            'Check them against the old script before replacing it',
+            'Run the same tests on the replacement',
           ],
         },
         {
           label: 'Endpoint',
           items: [
-            'The **plan** is the spec',
-            'Tests after, from the plan you accepted',
-            'One chat, and only once you have accepted it',
+            'Agree the new route in **PLAN.md**',
+            'Test the responses you approved',
+            'Read the diff to check the calculation is shared',
           ],
         },
         {
           label: 'Desktop app',
           items: [
-            'The **feature files** are the spec, and the tickets are copies',
-            'Tests on each branch, then one through the window',
-            'One chat per ticket, after the shell is merged',
+            'Split **SPEC.md** into feature files. Copy them into Jira',
+            'Merge the shell, then start one chat per feature',
+            'Test each control, then the whole window',
           ],
         },
       ],
@@ -497,9 +561,9 @@ WB-14-show-the-rows`,
       title: 'What we learned',
       icon: 'lightbulb',
       points: [
-        'Write the behaviour in the form the next step can check',
-        'Read it yourself. The agent drafts quickly, and it is a poor judge of done',
-        'Tests protect what was written down',
+        'Ask what “done” means before the agent starts coding',
+        'Review the rules yourself. Would the tests catch a change to Ruth’s pay figures?',
+        'Follow one week from the Friday file through the API to the window',
         'Module 11 plans a whole project this way, before the building starts',
       ],
     },

@@ -12,7 +12,7 @@
 
 ## The core idea
 
-The agent will change the code either way. Tests only protect what somebody wrote down first. When the code already exists, that writing is a photograph of today, taken before the move. When the behaviour is new, it is a plan you have accepted. When nothing exists, it is one file per feature, and the ticket is a copy of the file.
+How do you tell an agent what “done” means? For a replacement, check the existing behaviour before you change the code. For a new endpoint, agree what callers can expect. For a new application, describe each feature and how the parts work together. In each case, use that agreement to decide what to test.
 
 ## The data
 
@@ -33,7 +33,7 @@ The VBScript and the WPF app need **Windows**. The API builds wherever the .NET 
 | Sheet | Job |
 |-------|-----|
 | `demo/01_upgrade.md` | Context, `BEHAVIOUR.md`, tests on the VBScript, then the replacement you named |
-| `demo/02_endpoint.md` | A loose request, Plan mode, the plan checked, then the route, then tests |
+| `demo/02_endpoint.md` | A loose request, an approved plan, a route that runs Overtime and tests of the agreed responses |
 | `demo/03_desktop.md` | A spec, three feature files, three Jira stories, a shell, then one chat per story |
 
 A live run comes out different every time. The sheets say what to paste, and what to look for. They do not quote an agent's reply.
@@ -42,9 +42,9 @@ A live run comes out different every time. The sheets say what to paste, and wha
 
 **Demo:** `demo/01_upgrade.md`
 
-Overtime is one script, one chat, and a replacement you name before you start. The three on the slide are a Python script, a .NET console on the current SDK, and a TypeScript program. The first prompt ends with "write nothing yet". The next chat reads `overtime.vbs` and writes `BEHAVIOUR.md`: every rule, the function it came from, the quirks you are keeping. You correct that document. Tests are written from it and run with **cscript**, green, before any new program exists. A failing test at that point is a wrong test.
+Choose a Python script, a .NET console app or a TypeScript program before starting the first chat. Ask the agent to describe the change without editing anything. In the next chat, have it write `BEHAVIOUR.md` from `overtime.vbs`: every rule, the function it came from and the quirks you are keeping. Check the document yourself. For example, `Calculate` keeps the hours for `A. Shah` and `a. shah` separate.
 
-Then, and only then, the move. The same tests run on the replacement. A red test is a rule that moved.
+Write tests from the document and run the old script with **cscript**. Try the Sunday shift on its own: does it qualify for double time even without 37.5 ordinary hours? If a test fails, check the input, the test, the document and the script. Agree any bug fix separately with payroll. Commit the passing tests, then run them on the replacement. Keep both the default filenames and the optional input and output paths.
 
 The failure to show, if the demo is too clean: a behaviour doc that missed the bank holidays, so the new tests never asked, or an agent that tidied the rounding and wrote the tests afterwards.
 
@@ -52,19 +52,19 @@ The failure to show, if the demo is too clean: a behaviour doc that missed the b
 
 **Demo:** `demo/02_endpoint.md`
 
-The business says "add a way to get a week's overtime." Plan mode writes `PLAN.md` and does not edit the project. You check four things: the week is a Monday, the date format is chosen (the tool and the API disagree today), the rules are the overtime program's rules, and the empty and bad-date cases are in the plan.
+The business says "add a way to get a week's overtime." Review `PLAN.md` before changing the API. For example, `GET /overtime?week=2026-12-07` identifies a week by its Monday. Keep `yyyy-MM-dd` for API dates and `dd/MM/yyyy` for CSV dates. Agree the responses for an empty week, an invalid date and a non-Monday.
 
-You accept that plan, then a new chat implements it. Tests come after, from the plan: a known week that matches `overtime.csv`, an empty week, a date that is not a Monday.
+**One calculation, two callers.** Ruth runs Overtime with the default files. The API runs the same replacement program with its own shifts file and a temporary output path unique to the request. It reads the result, selects the requested week's rows, returns them as JSON and removes the temporary file. This works with any of the three replacement languages as long as its runtime is available.
 
-The failure to show: a diff that copied the rules into the endpoint. The tests pass because they were written against the copy. The check is the diff against `PLAN.md`.
+The demo writes tests after implementation. They can also come first. Either way, use the agreed responses and compare a known week with just that week's rows in the original Friday file. Read the diff too. A second copy of the calculation might pass today's tests but miss next year's holiday change.
 
 ## 3. A desktop app
 
 **Demo:** `demo/03_desktop.md`
 
-Week board is one WPF window on .NET 11. Plan mode turns `REQUEST.md` into `SPEC.md`, including the seam: a shell and three controls. Three feature files follow, each with **Done when** and **Not this feature**. Each file becomes a Jira story under one epic, description pasted, issue key written back into the file, branch named from the key.
+Week board is one WPF window on .NET 11. Plan mode turns `REQUEST.md` into `SPEC.md`. The **shell** hosts three controls. The week picker tells the shell which Monday Ruth selected. The shell calls the API and gives the same rows to the grid and to the control that totals pay and exports the CSV. These agreed inputs and outputs let us build each control independently.
 
-The shell is built and merged first. Then one chat per story, in its own checkout. You merge. The last test opens the window on a known Monday, saves the CSV, and diffs it against the Friday file.
+Write a feature file for each control with **Done when** and **Not this feature**. Copy each file into a Jira story under one epic. Record the issue key in the file and branch name. Merge the shell first, then start one chat per story in a separate checkout. Test each branch before merging. Finally, select a Monday in the window, save the CSV and compare the rows and total pay with **only that week** in the Friday file.
 
 The failure to show: two chats both editing `MainWindow.xaml`. Each branch is green. Main does not compile.
 
@@ -73,7 +73,7 @@ The failure to show: two chats both editing `MainWindow.xaml`. Each branch is gr
 | Job | What already exists | What you write first | When the tests are written |
 |-----|---------------------|----------------------|----------------------------|
 | Upgrade | The Friday job | `BEHAVIOUR.md`, read by you | On the old script, before the move |
-| Endpoint | The API, and the behaviour doc | `PLAN.md`, accepted by you | After the code, from that plan |
+| Endpoint | The API and the replacement program | `PLAN.md`, accepted by you | From the plan, before or after implementation |
 | Desktop app | A paragraph | `SPEC.md`, feature files, Jira copies | On each branch, then one test through the window |
 
 ## Slides
