@@ -48,15 +48,6 @@ Vector   0.511  TS-1042  Log in with the new password after a password reset`,
   },
 
   {
-    type: 'description',
-    content: {
-      title: 'The tools change',
-      icon: 'compass',
-      description:
-        'This year alone, Cursor was bought, Windsurf became Devin Desktop and Gemini CLI was replaced. What lasts is the **context** you give the tools and the **checks** you put around them.',
-    },
-  },
-  {
     type: 'code',
     content: {
       title: 'What is prompt injection?',
@@ -71,6 +62,16 @@ Written as a record         7/20     0/20       9/20`,
         'The obvious attack failed. The one that looked **helpful** worked every time',
         'Defences are rates, not guarantees, and one success is enough',
       ],
+    },
+  },
+
+  {
+    type: 'description',
+    content: {
+      title: 'The tools change',
+      icon: 'compass',
+      description:
+        'This year alone, Cursor was bought, Windsurf became Devin Desktop and Gemini CLI was replaced. What lasts is the **context** you give the tools and the **checks** you put around them.',
     },
   },
 
