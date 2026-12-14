@@ -6,4 +6,4 @@ Fenwick's internal staff API, already on .NET 11. `GET /shifts` returns the Frid
 dotnet run
 ```
 
-Then open <http://127.0.0.1:5080/shifts>. Needs the .NET 11 SDK. There is no overtime route yet: adding one is Module 10's second job.
+Then open <http://127.0.0.1:5080/shifts>. Needs the .NET 11 SDK.

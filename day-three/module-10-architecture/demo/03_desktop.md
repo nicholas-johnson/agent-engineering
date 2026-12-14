@@ -1,63 +1,65 @@
-# Run sheet: the desktop app
+# Claude Code live demo: build Week board
 
-The live demo for section 3. A one-line request becomes a spec, three feature files, three Jira stories that say the same thing, a shell merged first, then one chat per story. A last test saves the CSV and diffs it against Friday's file.
+**Start with:** `REQUEST.md` and a running API. **Finish with:** Ruth's window open, a week selected and the exported CSV checked against the original. Build it in stages in one Claude Code session so the room can follow each decision.
 
-You need Cursor, **Windows** (WPF does not run on macOS), the .NET 11 SDK, and a Jira project you can create issues in. If Jira is not to hand, create the three issues as Markdown files named `WB-12.md` and so on: the check is that the words match, and the room can see that without an account.
+Use Claude Code, Git and the .NET 11 SDK on **Windows**. Leave demo 2's API running. No Jira account or prepared application is needed.
 
-## Set up
+## 1. Show the starting project
 
-```bash
-cp -R data/week-board ~/week-board && cd ~/week-board && git init -q && git add . && git commit -qm "The request"
+In PowerShell, from the module folder, show the request and call the API. Substitute the URL you agreed in demo 2 if it differs.
+
+```powershell
+if (Test-Path "$HOME\week-board") { throw "Use a fresh demo folder" }
+Copy-Item .\data\week-board "$HOME\week-board" -Recurse
+Set-Location "$HOME\week-board"
+git init -b main
+git add .
+git commit -m "Ruth's request"
+Get-Content .\REQUEST.md
+curl.exe "http://127.0.0.1:5080/overtime?week=2026-12-07"
+Get-Content "$HOME\overtime\friday.csv"
+claude --permission-mode plan
 ```
 
-Open `~/week-board`. Use Plan mode, as in section 2. Give the agent the URL, date format and response fields agreed in `PLAN.md`. For the final test, have the API running and the original Friday CSV from section 1 to hand.
+## 2. Give Claude the brief
 
-If the session is short: do the spec, one feature file, and its Jira live. Talk the other two branches from the slide. Build the shell only if the room has Windows in front of them.
+> Read REQUEST.md. That's the whole project so far. Ruth needs one WPF window on Windows, using .NET 11. The staff API is running. It owns the pay figures. What would you build first so Ruth can try it? What do you need to know about the API and the CSV? Let's agree the first step before you edit anything.
 
-## 1. The spec
+Paste the URL, the actual JSON response and the CSV header and rows you just showed. Explain how an empty week behaves. Ask the room which parts of Claude's proposal Ruth didn't request. Remove any login, database or second application window.
 
-Plan mode. Paste:
+## 3. Agree on small steps
 
-> Read REQUEST.md. Draft SPEC.md for a WPF app on .NET 11. Describe who uses it and what it shows. One window, no login or database. The shell hosts three controls. The picker sends a Monday to the shell. The shell calls the API and passes the same rows to the grid and the total-and-export control. That control sums pay and exports only those rows in the Friday CSV format. Specify what each control receives and sends. Plan only.
+> Split the work into choosing a week, showing the rows, then totalling pay and exporting CSV. The window should load the data once and share the rows. What will each control receive and send? After approval, save SPEC.md and one short file per control under features/ with Why, Done when and Not this feature. Stop there so we can check them.
 
-Read it. Cut anything Ruth did not ask for. Commit `SPEC.md`.
+Review the plan, then allow edits in the same conversation. Read the grid's feature file out loud. Can you test it by giving it an empty list of rows? If the grid is calculating overtime, ask Claude to move that responsibility back to the API before going further.
 
-## 2. One file per feature
+## 4. Get a real week on screen
 
-Agent mode. New chat. Paste:
+> Build the WPF shell targeting net11.0-windows. Implement the week picker and read-only grid first. Use the running API, not sample rows. Leave space for total and export. Add and run tests for the first two features, build the app and give me the exact dotnet run command. Stop so I can try it.
 
-> From SPEC.md, write three files in features/: pick-a-week.md, show-the-rows.md, total-and-csv.md. Each has Why, Done when, and Not this feature. Done when is something a test can fail. Do not write the app.
+Run the command yourself in a second PowerShell window in `"$HOME\week-board"`. Select 7 December 2026. Compare the grid with the live response. Switch to 14 December, an empty week. If the previous rows remain, show Claude exactly which two selections reproduced it. Close the app before the next build.
 
-`show-the-rows.md` should look like the slide. The grid gets rows, not a date to look up. It can be tested with a list of rows or an empty list before the other controls exist.
+## 5. Finish the job
 
-## 3. The tickets
+> Implement the last feature. Sum pay from the displayed rows and export just those rows in the original Friday CSV format. When the week changes, don't leave stale rows or pay on screen. Add tests for the total, empty week and CSV formatting. Run all the tests and build the app again.
 
-Create an epic, **Week board**. For each feature file, create a story:
+Use the same run command. Pick 7 December, read the total aloud and save the file as `week.csv` in the project folder. Open it so the room can see exactly what Ruth gets.
 
-- Summary: the heading.
-- Description: the file, pasted.
-- Put the issue key back at the top of the feature file.
+## 6. Show the solution
 
-Show one story beside its file. If a word differs, the file wins and the ticket gets pasted again. Branch names: `WB-14-show-the-rows`.
+The original contains more than one week. In PowerShell, compare the header and the selected week's lines only. Calculate the expected total separately from that same reference.
 
-An agent can create the issues if Jira is connected. You still open both and read them. The agent creating them is not the check.
+```powershell
+Set-Location "$HOME\week-board"
+$friday = Get-Content "$HOME\overtime\friday.csv"
+$expected = @($friday[0]) + @($friday | Where-Object { $_.Split(',')[1] -eq '07/12/2026' })
+$expected | ConvertFrom-Csv | Measure-Object -Property pay -Sum
+Get-Content .\week.csv
+($expected -join "`n") -ceq ((Get-Content .\week.csv) -join "`n")
+```
 
-## 4. The shell, then the three chats
+Compare the sum with the displayed total. The final comparison should be `True`. If not, give Claude the expected and actual lines: “Find where these first differ. Add a regression test, fix the export and rerun the tests.” Relaunch, save again and repeat the comparison. End by switching to an empty week to check the old total disappears.
 
-Agent mode, on `main`. Paste:
+## Debrief: how could a team split this?
 
-> Build the WPF shell from SPEC.md on net11.0-windows. Host three empty controls. Wire the picker's Monday event to the API call and pass the resulting rows to both other controls. Leave the picker UI, grid, total and CSV export for the feature branches.
-
-Merge the shell and feature files into `main`. Create one branch per story from that commit, each checked out in its own folder. Start a **new chat per story** in its folder:
-
-> Build the feature in features/show-the-rows.md. The issue is WB-14. Leave the week picker and the total alone. Add tests for Done when, and run them.
-
-Same prompt for the other two, with their own files and keys. You merge. If two branches both touched `MainWindow.xaml`, that is the break on the slide: the shell was not a seam.
-
-## 5. The test through the window
-
-On `main`, after the three are in, supply the path to the original Friday CSV:
-
-> Add one test that filters the original Friday overtime.csv to week = 07/12/2026. Open the window and select Monday 7 December 2026. Check the grid against those rows and the displayed total against their sum of pay. Save the CSV. Check the header and all exported rows against the filtered Friday file, including date and pay formatting. Do not change the features to make it pass.
-
-The Friday file also includes a different week. This test checks that the picker, grid and export agree on which week Ruth selected.
+Show the feature files Claude actually wrote. Each could become a Jira story without rewriting it. For a parallel build, commit a shell with the three control interfaces first. From that commit, run `claude --worktree picker`, `claude --worktree rows` and `claude --worktree export` in separate terminals. Give each session its feature file and `SPEC.md`. Review and merge the branches, then repeat the whole-window check. This is an alternative to the sequential build, not a prerequisite for showing the solution.

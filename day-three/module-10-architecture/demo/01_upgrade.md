@@ -1,75 +1,88 @@
-# Run sheet: upgrade the tool
+# Claude Code live demo: upgrade the tool
 
-The live demo for section 1. Set the context, have the agent write `BEHAVIOUR.md` from the old script, pin that document with tests that run the script, then replace it and run the same tests.
+**Start with:** `data/overtime/`, the script and its shifts. **Finish with:** the replacement running beside the original, with both CSVs on screen. Stay in the same Claude Code session as you work through each decision.
 
-You need Cursor, on a **Windows** machine, because the old tool is VBScript and `cscript` ships with Windows. It does not run on macOS. By 2 December, Cursor had been renamed **Grok Build**; Agent mode is still the mode that writes files. Check the shortcuts against the app you have.
+Before the session, check Claude Code is signed in, Git is configured and **Windows** can run VBScript with `cscript.exe`. Check the machine accepts `7.5` as a decimal. You also need the runtime for the language you choose.
 
-Pick the replacement out loud before you open the chat. One of these, and no other:
+Pick the replacement out loud:
 
 - a Python script
 - a .NET console on the current SDK (**.NET 11.0.1** is the current release, 8 December 2026; **.NET 10** is the long-term release, to November 2028, checked 12 December 2026 at <https://dotnet.microsoft.com/en-us/download/dotnet>)
 - a TypeScript program, run with Node
 
-The prompts below say Python. Swap that one sentence for the choice you made. The machine then also needs that runtime.
+The prompts and commands use Python. If you choose another language, substitute its name and the command Claude gives you.
 
-## Set up
+## 1. Show the starting project
 
-Copy the tool out of the course repository and put it in git, so the room can see what each step changes.
+From the module folder in PowerShell, use a fresh destination outside the course repository. Show `shifts.csv` and run the old program **before** Claude changes anything.
 
-```bash
-cp -R data/overtime ~/overtime && cd ~/overtime && git init -q && git add . && git commit -qm "The Friday job"
+```powershell
+if (Test-Path "$HOME\overtime") { throw "Use a fresh demo folder" }
+Copy-Item .\data\overtime "$HOME\overtime" -Recurse
+Set-Location "$HOME\overtime"
+git init -b main
+git add .
+git commit -m "The Friday job"
+Get-Content .\shifts.csv
+cscript.exe //nologo overtime.vbs shifts.csv friday.csv
+Get-Content .\friday.csv
+claude
 ```
 
-Open `~/overtime` in Cursor. Open the agent panel (Cmd+I, or Ctrl+I on Windows). Choose **Agent** mode. Start a new chat.
+Keep `friday.csv` as an independent reference for all three demos. Use a second PowerShell window in `"$HOME\overtime"` to check files and run commands while Claude Code stays open.
 
-`shifts.csv` is the Friday file. Worth knowing before the doc comes back, so you can mark it:
+## 2. Give Claude the context
 
-- A week is Monday to Sunday. Each day is rounded to the nearest quarter hour first, halves away from zero. Pay is a different rounding: `Round` goes to even.
+> This folder is Overtime. Payroll double-clicks overtime.vbs every Friday: shifts.csv in, overtime.csv out. The replacement is a Python script. Keep the CSV formats and optional file paths. Leave the rules alone, including the quirks. Read the script and the shifts. What must stay the same? Show me the evidence. No edits yet. Leave friday.csv untouched throughout.
+
+Ask the room whether the two spellings of Shah should be combined. Ask Claude to show how it knows what the script does. **You** decide whether to preserve it.
+
+## 3. Agree what to preserve
+
+> Write BEHAVIOUR.md. For each rule give the function in overtime.vbs and an example with numbers. Include "Quirks we are keeping" and "Out of scope". Do not change the program.
+
+Read the actual document with the room. Presenter checks:
+
+- A week is Monday to Sunday. Each shift is rounded to the nearest quarter hour first, halves away from zero. Pay is a different rounding: `Round` goes to even.
 - Sunday, and 25 Dec 2026, 26 Dec 2026 and 1 Jan 2027, are double time, and those hours sit outside the 37.5.
 - Other hours above 37.5 are time and a half. Pay is hours × rate × 15, rounded to two decimal places.
 - Names are case-sensitive: `A. Shah` and `a. shah` are two people. `a. shah` has eight hours and no row in the output.
 - Dates are day/month/year as written. Hours go through `CDbl`, so the decimal mark is the Windows one.
 
-## 1. Context, and then stop
+- The two optional arguments override the input and output paths. The API will use both.
 
-Paste, naming your chosen replacement:
+If Claude missed something, point at the relevant function. For example: “Read `IsDoubleTime` again. Which dates besides Sundays matter? Correct the document only.” Once satisfied:
 
-> This folder is Overtime. Payroll double-clicks overtime.vbs every Friday: shifts.csv in, overtime.csv out. It is VBScript, run with cscript. Read only this project. The replacement is a Python script. Keep the CSV formats and optional file paths. Leave the rules alone, including the quirks. Write nothing yet. Tell me what you plan to do.
-
-Point out:
-
-- It should describe the move and stop. If it has already edited `overtime.vbs`, or added a new program, revert and say the last line again.
-- Check it describes a replacement, not a redesign.
-- If it picked a different replacement from the one you named, say the sentence again.
-
-## 2. The behaviour doc
-
-New chat. Paste:
-
-> Read the code and write BEHAVIOUR.md. Every rule in one sentence, the place in overtime.vbs it came from, and an example with numbers. Include "Quirks we are keeping" and "Out of scope". Do not change the program.
-
-Read it against the list above. Correct anything it invented, and add anything it missed. Look for the special dates, the two different roundings and the case-sensitive names. Check the optional arguments too: the first overrides the input path, the second the output path. We will use both in the API. Commit:
-
-```bash
-git add BEHAVIOUR.md && git commit -qm "What the Friday job does"
+```powershell
+git add BEHAVIOUR.md
+git commit -m "What the Friday job does"
 ```
 
-## 3. Tests on the old script
-
-New chat. Paste:
+## 4. Watch Claude test the old script
 
 > Write tests from BEHAVIOUR.md. Run overtime.vbs with cscript on shifts.csv. Also test a separate CSV containing just the header and A. Shah's Sunday shift. Pass explicit input and output paths for that case. If a test fails, show me the input, expected result and actual result. Do not change the script or add the replacement yet.
 
 Run the tests yourself. If one fails, compare the input, test, document and script. Ask payroll about any suspected bug. Record the current behaviour for the port and agree any fix separately. Commit the passing tests before any new program exists.
 
-Point out: a test that never runs `overtime.vbs` on the CSV is not a photograph of Friday.
+Point out the command that actually ran `overtime.vbs`. If the tests only exercise a helper Claude wrote, ask it to run the real program.
 
-## 4. The move
+## 5. Build the replacement
 
-New chat. Paste, again with the replacement you named:
+> Now build overtime.py alongside the original. Preserve the default filenames and optional input and output paths. Run the same tests against both programs. Show the first difference if any, without changing the expected values. Give me the command to run the replacement myself.
 
-> Replace overtime.vbs with a Python script. Keep the original for comparison. Preserve the default filenames and optional input and output paths. Keep BEHAVIOUR.md true. Do not change a rule to make a test pass. If a test fails, stop and show me the diff.
+If a row differs, paste that row and its input back into the session: “Trace this difference through both programs. Which rule explains it? Fix the replacement and rerun both.” If everything matches, ask Claude to demonstrate the holiday case separately.
 
-Run the same tests against the new program. A red test is a behaviour change. Show the diff and ask the room which rule moved.
+## 6. Show the solution
 
-Keep the original Friday output for the next two demos. Run `cscript //nologo overtime.vbs shifts.csv overtime.csv` in the Overtime folder. Note the replacement command with **absolute paths** to the program, input and output. Check that it works from another folder, writing to a separate output file.
+Run the replacement yourself in the second terminal. Show both the payroll run and the two-path command the API will need.
+
+```powershell
+python .\overtime.py
+Get-Content .\overtime.csv
+fc.exe /L .\friday.csv .\overtime.csv
+Set-Location $HOME
+python "$HOME\overtime\overtime.py" "$HOME\overtime\shifts.csv" "$HOME\overtime\check.csv"
+fc.exe /L .\overtime\friday.csv .\overtime\check.csv
+```
+
+Only move on when both comparisons match. Keep `BEHAVIOUR.md`, `friday.csv` and the exact working command for the API demo.

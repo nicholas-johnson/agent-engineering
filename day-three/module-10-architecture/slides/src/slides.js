@@ -24,17 +24,17 @@ export const slides = [
     type: 'title',
     content: {
       title: 'Module 10 — Three Kinds of Change',
-      subtitle: 'How do you tell an AI agent what “done” means?',
+      subtitle: 'From a starter project to working software with Claude Code',
       icon: 'git-branch',
     },
   },
   {
     type: 'standard',
     content: {
-      title: 'Who decides when the code is right?',
+      title: 'How do you tell Claude what “done” means?',
       icon: 'zap',
       points: [
-        'An agent spots two names in a payroll file: `A. Shah` and `a. shah`',
+        'Claude spots two names in a payroll file: `A. Shah` and `a. shah`',
         'Should it tidy up the spelling or keep two separate pay records?',
         'The code tells you what happens today. Payroll decides what **must** happen',
         'Write down that decision so a **test** can catch a change',
@@ -51,8 +51,27 @@ export const slides = [
 
         The company also has a staff API. Ruth wants to pick a week on her PC and see exactly the same overtime figures.
 
-        Same numbers. Three kinds of change.
+        We’ll build it live. Each demo starts with a project folder and ends with something Ruth can run.
       `,
+    },
+  },
+  {
+    type: 'code',
+    content: {
+      title: 'Give Claude Code the project',
+      code: `# In a working copy of the starter project
+claude
+
+# First message to Claude
+Read this project. What does it do today?
+Show me where you found that in the files.
+What do you need to know before we change it?
+Don't edit anything yet.`,
+      highlights: [
+        'Show the room the starting files. Run what already works',
+        'Give Claude the context the files cannot supply: who needs the change and why',
+        'Review the first attempt together. Run it, show Claude any mismatch and try again',
+      ],
     },
   },
 
@@ -68,22 +87,20 @@ export const slides = [
   {
     type: 'standard',
     content: {
-      title: 'Set the context',
+      title: 'The starting project: Overtime',
       icon: 'compass',
       points: [
-        'One folder: **overtime.vbs** and the CSV. Leave the API out of this chat',
-        'Choose a **Python** script, a **.NET** console app or a **TypeScript** program',
-        'Name your choice in the prompt. “Modernise it” leaves that decision to the agent',
-        'Done means the same shifts produce the same columns, rows and pay',
+        'Start in a copy of **data/overtime**. Show the script and `shifts.csv`',
+        'Run it on Windows. Keep the original output as `friday.csv` for comparison',
+        'Choose the replacement: **Python**, a **.NET** console app or **TypeScript**',
+        'Can we change the language without changing anyone’s pay?',
       ],
-      credit:
-        'If you pick .NET: 11.0.1 is the current release, 8 December 2026, and .NET 10 is the LTS to November 2028. Checked 12 December 2026. https://dotnet.microsoft.com/en-us/download/dotnet',
     },
   },
   {
     type: 'code',
     content: {
-      title: 'Set the scope before writing code',
+      title: 'Give Claude the payroll context',
       code: `This folder is Overtime. Payroll double-clicks
 overtime.vbs every Friday: shifts.csv in,
 overtime.csv out. It is VBScript, run with cscript.
@@ -92,24 +109,32 @@ Read only this project.
 The replacement is a Python script.
 Keep the CSV formats and optional file paths.
 Leave the rules alone, including the quirks.
-Write nothing yet. Tell me what you plan to do.`,
+Read the script and the shifts. What must stay
+the same? Show me the evidence. No edits yet.`,
       highlights: [
         'Change the Python sentence if you chose a different language',
-        '**Write nothing yet** gives you a chance to catch a misunderstanding',
-        'Check that the agent describes a replacement, not a redesign',
+        '**No edits yet** gives you a chance to catch a misunderstanding',
+        'We’ll finish by running both programs on the same shifts and comparing their files',
       ],
+    },
+  },
+  {
+    type: 'title',
+    content: {
+      title: 'Demo — Replace the script and compare the files',
+      subtitle: 'Switch to Claude Code: demo/01_upgrade.md',
+      icon: 'rocket',
     },
   },
   {
     type: 'standard',
     content: {
-      title: 'Document the existing behaviour',
+      title: 'What did Claude need to know?',
       icon: 'file-text',
       points: [
-        'Ask the agent to read the script and write **BEHAVIOUR.md**',
-        'For each rule, ask for the function that implements it and an example',
-        'Check the other direction too. Did the agent miss a rule in the code?',
-        'Agree which quirks to keep, then commit the document before the rewrite',
+        'Which rules could Claude find in the script? Which decisions needed Ruth?',
+        'Pick one rule in **BEHAVIOUR.md**. Find its function and its test',
+        'Check the other direction too. Did Claude miss a rule in the code?',
       ],
     },
   },
@@ -162,22 +187,14 @@ Then I expect 4 hours at rate 2 for the week of 07/12/2026`,
   {
     type: 'standard',
     content: {
-      title: 'Tests on the old script',
+      title: 'Why run the tests twice?',
       icon: 'flask',
       points: [
-        'Write tests from **BEHAVIOUR.md**. Run the old script with **cscript** on Windows',
-        'If a test fails, compare the input, the test, the document and the actual output',
-        'If you find a bug, decide with payroll whether to preserve it or fix it separately',
-        'Commit the passing tests before replacing the script. Run them again on the replacement',
+        'On the **old script**, a failure asks whether we understood the behaviour',
+        'On the **replacement**, the same test can catch a change to that behaviour',
+        'If a figure differs, give Claude the input and both rows. Ask it to trace the difference',
+        'If the old script has a bug, agree a separate fix with payroll',
       ],
-    },
-  },
-  {
-    type: 'title',
-    content: {
-      title: 'Demo — Upgrade the tool',
-      subtitle: 'Switch to Cursor: demo/01_upgrade.md',
-      icon: 'rocket',
     },
   },
   {
@@ -197,12 +214,12 @@ Then I expect 4 hours at rate 2 for the week of 07/12/2026`,
   {
     type: 'standard',
     content: {
-      title: 'What must stay the same?',
+      title: 'What can we use in the next project?',
       icon: 'lightbulb',
       points: [
-        'Start with the behaviour payroll relies on, including the quirks',
-        'Use the old script to check your expectations before you replace it',
-        'If the replacement fails a test, inspect the difference before changing either one',
+        'The replacement command takes two paths: a shifts file in and an overtime file out',
+        '**BEHAVIOUR.md** explains the rules to the next Claude Code session',
+        'The original Friday file gives us something independent to check the API against',
       ],
     },
   },
@@ -233,35 +250,39 @@ Then I expect 4 hours at rate 2 for the week of 07/12/2026`,
   {
     type: 'standard',
     content: {
-      title: 'Plan mode',
+      title: 'Give Claude the existing API',
       icon: 'map',
       points: [
-        'Switch to **Plan**. Ask for a proposal before changing any application code',
-        'Have it put the plan in **PLAN.md**, so you can mark it up',
-        'The plan names the files, the route, the status codes, and what it will leave alone',
-        'A wrong plan is a sentence to correct. A wrong implementation is a diff',
+        'Start in a copy of **data/staff-api**. Run `GET /shifts` and look at one date',
+        'Start Claude Code in **Plan mode** with `claude --permission-mode plan`',
+        'Give Claude the Overtime command we just ran and the behaviour document',
+        'Ask for a proposal. What needs a decision before Claude can build the route?',
       ],
-      credit:
-        'Plan mode writes the plan for approval before it edits the project. Checked 12 December 2026. https://docs.grok.com/build/agents-window/agent/plan-mode',
     },
   },
   {
     type: 'code',
     content: {
-      title: 'Ask for a plan you can review',
-      code: `Add a way to get one week's overtime
-from the staff API.
+      title: 'Start with Ruth’s request',
+      code: `Read Program.cs, shifts.csv and BEHAVIOUR.md.
+Ruth wants one week's overtime from the staff API.
+The Friday program already calculates pay.
 
-Plan only. Write PLAN.md in this folder.
-Do not change the application code.
-
-Look at GET /shifts and BEHAVIOUR.md.
-Explain how the API will run the Overtime program
-without copying the payroll rules.`,
+How would you add that without changing GET /shifts?
+Tell me what you need me to decide.
+Propose a plan before writing any code.`,
       highlights: [
-        'Leave the route open so you can discuss what the agent proposes',
-        '**BEHAVIOUR.md** explains the calculation. It cannot perform it',
+        'Discuss the proposal with Claude. Then approve the plan and ask it to build the route',
+        'We’ll finish by calling the running API and checking the response against Friday’s file',
       ],
+    },
+  },
+  {
+    type: 'title',
+    content: {
+      title: 'Demo — Build and call the endpoint',
+      subtitle: 'Switch to Claude Code: demo/02_endpoint.md',
+      icon: 'rocket',
     },
   },
   {
@@ -289,7 +310,7 @@ without copying the payroll rules.`,
   {
     type: 'standard',
     content: {
-      title: 'What would you approve in PLAN.md?',
+      title: 'Which decisions went into PLAN.md?',
       icon: 'search',
       points: [
         'Example: `GET /overtime?week=2026-12-07`. The week starts on **Monday**',
@@ -300,21 +321,13 @@ without copying the payroll rules.`,
     },
   },
   {
-    type: 'title',
-    content: {
-      title: 'Demo — Add an endpoint',
-      subtitle: 'Switch to Cursor: demo/02_endpoint.md',
-      icon: 'rocket',
-    },
-  },
-  {
     type: 'standard',
     content: {
       title: 'Test the plan you approved',
       icon: 'flask',
       points: [
         'The route is new. **PLAN.md** defines what its responses should be',
-        'For `2026-12-07`, compare the JSON with just the `07/12/2026` rows in **overtime.csv**',
+        'For `2026-12-07`, compare the JSON with just the `07/12/2026` rows in **friday.csv**',
         'Try an empty week and a Tuesday. Do you get the agreed status codes and responses?',
         'Write the tests before or after the code. Take the expected answers from the plan',
       ],
@@ -326,7 +339,7 @@ without copying the payroll rules.`,
       title: 'Duplicated business rules',
       icon: 'warning',
       description: `
-        Imagine the agent writes a second **Calculate** function in the API. Both versions agree today. All the tests pass.
+        Imagine Claude writes a second **Calculate** function in the API. Both versions agree today. All the tests pass.
 
         Next year payroll adds a holiday to Overtime. Who remembers to change the API too?
 
@@ -337,12 +350,12 @@ without copying the payroll rules.`,
   {
     type: 'standard',
     content: {
-      title: 'What does the new route promise?',
+      title: 'What does the window need to know?',
       icon: 'lightbulb',
       points: [
-        'Agree how callers request a week and what they get back',
-        'Check the responses with tests',
-        'Check the implementation too. Does the API still use the Friday calculation?',
+        'Keep the API running. Give the next Claude Code session the URL we just called',
+        'Show it a real response, including how the API writes dates and pay',
+        'Tell it what an empty week looks like. The window will need to explain that to Ruth',
       ],
     },
   },
@@ -352,7 +365,7 @@ without copying the payroll rules.`,
     type: 'title',
     content: {
       title: '3. A desktop app',
-      subtitle: 'How can three agents build one window in parallel?',
+      subtitle: 'Can we get from a paragraph to a working window?',
       icon: 'box',
     },
   },
@@ -369,22 +382,47 @@ without copying the payroll rules.`,
     },
   },
   {
+    type: 'code',
+    content: {
+      title: 'Give Claude the brief and the live API',
+      code: `Read REQUEST.md. That's the whole project so far.
+Ruth needs one WPF window on Windows, using .NET 11.
+The staff API is running. It owns the pay figures.
+
+What would you build first so Ruth can try it?
+What do you need to know about the API and the CSV?
+Let's agree the first step before you edit anything.`,
+      highlights: [
+        'Start Claude Code in a copy of **data/week-board**. Supply the URL and a real response',
+        'We’ll finish by picking a week, checking the total and opening the CSV Ruth saves',
+      ],
+    },
+  },
+  {
+    type: 'title',
+    content: {
+      title: 'Demo — Build and use Week board',
+      subtitle: 'Switch to Claude Code: demo/03_desktop.md',
+      icon: 'rocket',
+    },
+  },
+  {
     type: 'standard',
     content: {
-      title: 'Turn Ruth’s request into a specification',
-      icon: 'file-text',
+      title: 'Did we build what Ruth asked for?',
+      icon: 'check-circle',
       points: [
-        'Start from the paragraph in **REQUEST.md**',
-        'In Plan mode, draft **SPEC.md**: who uses the window and what they need to do',
-        'Leave out login, a database and a second window. Ruth asked for none of them',
-        'Before splitting the work, agree how the parts of the window will share data',
+        'Select **7 December 2026**. Compare the grid with that week in the Friday file',
+        'Check the displayed total against the sum of **pay** in those rows',
+        'Open the saved CSV. Are the dates, columns and amounts in the Friday format?',
+        'Switch to an empty week. Did the previous rows and total disappear?',
       ],
     },
   },
   {
     type: 'rules',
     content: {
-      title: 'Design the window for parallel work',
+      title: 'Where did we split the work?',
       rules: [
         {
           icon: 'template',
@@ -427,7 +465,7 @@ without copying the payroll rules.`,
   {
     type: 'rules',
     content: {
-      title: 'Create a Jira story for each feature',
+      title: 'If your team uses Jira',
       rules: [
         {
           icon: 'folder-plus',
@@ -470,22 +508,14 @@ without copying the payroll rules.`,
   {
     type: 'standard',
     content: {
-      title: 'Build features in parallel',
+      title: 'Could we build the controls in parallel?',
       icon: 'git-branch',
       points: [
         'Build the shell with three empty controls. Merge it into **main** first',
         'Start one branch per story. Give each a **separate checkout**: its own folder of files',
-        'Start a new chat in each folder. Give it one feature file and one control to edit',
+        'Run `claude` in each folder. Give each session one feature file and one control to edit',
         'Review each branch and merge it yourself. Then check the controls work together',
       ],
-    },
-  },
-  {
-    type: 'title',
-    content: {
-      title: 'Demo — Week board',
-      subtitle: 'Switch to Cursor: demo/03_desktop.md',
-      icon: 'rocket',
     },
   },
   {
@@ -503,13 +533,12 @@ without copying the payroll rules.`,
   {
     type: 'standard',
     content: {
-      title: 'Test each feature, then the whole app',
-      icon: 'check-circle',
+      title: 'When the first attempt is wrong',
+      icon: 'message-square',
       points: [
-        'Before merging each branch, test its **Done when** conditions',
-        'After merging, open the window, pick **7 December 2026** and save the CSV',
-        'Filter the Friday file to `week = 07/12/2026`. Does the saved CSV match those rows?',
-        'Does the total on screen equal the sum of **pay** in those same rows?',
+        'Tell Claude the exact steps you took, what you expected and what you saw',
+        'Ask it to reproduce the problem and find the first point where the figures differ',
+        'Review the change. Repeat the same steps yourself, then run the other tests',
       ],
     },
   },
@@ -547,9 +576,9 @@ without copying the payroll rules.`,
         {
           label: 'Desktop app',
           items: [
-            'Split **SPEC.md** into feature files. Copy them into Jira',
-            'Merge the shell, then start one chat per feature',
-            'Test each control, then the whole window',
+            'Turn Ruth’s brief into **SPEC.md** and one file per feature',
+            'Get a week on screen, then add the total and export',
+            'Use the window and check the saved file',
           ],
         },
       ],
@@ -561,8 +590,8 @@ without copying the payroll rules.`,
       title: 'What we learned',
       icon: 'lightbulb',
       points: [
-        'Ask what “done” means before the agent starts coding',
-        'Review the rules yourself. Would the tests catch a change to Ruth’s pay figures?',
+        'Give Claude Code the project. Supply the business context the files cannot give it',
+        'Run each change yourself. Use what you see to decide what to ask Claude next',
         'Follow one week from the Friday file through the API to the window',
         'Module 11 plans a whole project this way, before the building starts',
       ],

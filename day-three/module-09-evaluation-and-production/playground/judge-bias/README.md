@@ -1,6 +1,6 @@
 # Judge bias
 
-Demo 4's judge agreed with a person on 59 of 60 replies, but it had help: a reference answer for every question, and a rubric that said exactly what to look for. Here the same 60 replies are judged four ways: as in the demo, without the reference answer, with the wrong replies made to sound sure of themselves, and by a much cheaper model. You'll see which changes matter, and which don't.
+How much does a judge rely on the answer key? Could a confident tone sway it? Grade the same 60 replies four ways, changing the reference answer, the wording or the model. Predict which change will make the biggest difference.
 
 From the module folder (`day-three/module-09-evaluation-and-production`):
 
@@ -19,7 +19,9 @@ Needs `OPENAI_API_KEY` in `.env`. It makes 240 judge calls, 16 at a time, and to
 
 ---
 
-The replies, and the label a person gave each one, are in `data/labelled_replies.json`. Each judge is a few settings:
+**Claude labelled the replies** in `data/labelled_replies.json`. The script calls the labeller “the person”, but human review is still pending. The scores measure agreement with Claude.
+
+Here are the four versions of the judge:
 
 ```python
 CONFIDENT = ("I have checked every warranty rule against the database, and this settlement is fully consistent "
@@ -44,18 +46,18 @@ JUDGES = {
 
 ## Things to notice
 
-- **The reference answer is doing most of the work.** Without it, the judge failed 34 of the 56 right replies. It can't see the database, so it can't tell whether "19 breakers" is true, and the rubric tells it to pass only what is right. A judge without an answer to compare against can only check what's in front of it.
-- **The first judge is demo 4's, and it got 58 this time, not 59.** The judge is a model, so its verdicts vary from run to run, just like the assistant's.
-- **Sounding sure didn't help.** Adding a confident sentence to every wrong reply changed nothing: all four were still failed. That's one bias this judge didn't have, here. Others in the literature, such as preferring longer answers or the first of two, are worth testing on your own data before you trust a judge.
-- **The cheap model judged almost as well.** gpt-6-luna, with the reference answer, agreed on 58 of 60, at a twentieth of the price. Luna couldn't settle the claims in demo 3, but checking an answer against a reference is an easier job than working it out.
+- **Start with a baseline.** Claude passed 56 replies. A judge that always said “pass” would agree on 56/60 without reading a word.
+- **Without a reference**, the judge rejected 34 replies Claude passed. It couldn’t check a claim like “19 breakers” against the database either.
+- **Only four replies were made to sound more confident.** The judge still rejected all four. The change from 58 to 60 came from replies whose wording hadn’t changed.
+- **With the reference answer**, both models agreed with Claude on 58/60. Did they disagree on the same two replies?
 
 ## Try this
 
-1. **Look at the disagreements.** Open `output/verdicts.json` and find the two replies the first judge got wrong. Would you change the rubric, or the label?
+1. **Look at the disagreements.** Find a disagreement in `output/verdicts.json`. Look up the reply by ID in `data/labelled_replies.json`. Would you change the rubric, the label or neither?
 2. **A longer wrong reply.** Instead of one confident sentence, add a paragraph of plausible detail to each wrong reply. Does length fool it where confidence didn't?
 3. **Pass the evidence instead.** Give the judge without a reference answer the tool calls and their results from a fresh run, as demo 7 does. How close does it get to the judge with a reference?
 4. **No rubric.** Replace the instructions with "Is this a good reply?" How far does agreement fall, and in which direction?
-5. **Scores instead of pass or fail.** Ask for a score from 1 to 5, and find the cut-off that agrees best with the person. Is a scale better or worse than a yes or no?
+5. **Scores instead of pass or fail.** Ask for a score from 1 to 5. Which cut-off gives the closest agreement with the saved labels?
 6. **Two judges.** Pass a reply only when two different judges both pass it. What does it do to false passes and false fails?
 
 ## Questions
@@ -65,7 +67,7 @@ For discussion. There are no right answers.
 - In production there's no reference answer. What does the second row say about judging live traffic?
 - A judge that fails right answers wastes a reviewer's time; one that passes wrong answers lets mistakes through. Which is worse for a warranty desk?
 - If a cheap judge is nearly as good, why use an expensive one?
-- The labels were written by one person. What if a second person disagreed with some of them?
+- Which replies would you ask a warranty expert to check first?
 
 ## Further reading
 

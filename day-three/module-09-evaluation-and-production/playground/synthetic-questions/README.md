@@ -1,6 +1,8 @@
 # Synthetic questions
 
-Writing golden questions by hand is slow, and [how-many-questions](../how-many-questions/) shows you need a lot of them. So it's tempting to have a model write them. Here a model writes 20 new selection questions, each with its own answer, from the handbook. Code then checks every answer against the handbook's rules, and the assistant answers the questions that pass. You'll see how often a model's answer key is wrong, and what kind of question it writes.
+Writing a large test set by hand takes time. Could a model do it for you?
+
+Ask a model to write 20 questions about choosing a breaker and tool steel, each with an answer. Python checks the answer key against the handbook’s rules. The assistant then tries the questions that pass.
 
 From the module folder (`day-three/module-09-evaluation-and-production`):
 
@@ -47,10 +49,10 @@ v2 answered the 16 questions whose answers were right: 15 right
 
 ## Things to notice
 
-- **The writer found a hole in the handbook.** A 5.95 t excavator fits no breaker: the KR 700 stops at 5.9 t and the KR 1200 starts at 6.0. The writer said KR 700 anyway. Was that right? The handbook doesn't say. A hard case written by a model found something no hand-written question had.
+- **One question fell between two ranges.** The KR 700 stops at 5.9 t and the KR 1200 starts at 6.0 t. The writer recommended a KR 700 for a 5.95 t excavator, even though neither range covers it.
 - **Two "beyond the handbook" results are the checker's fault.** "Layered limestone" and "hard granite" are in the handbook, in other words. The code that checks the answers is as brittle as demo 3's checks, so the checker needs testing too.
 - **It wrote edge cases on purpose.** 2.4 t and 2.5 t sit either side of the KR 300 and KR 700 boundary, because the prompt asked for hard cases. But most questions follow one pattern, as in [messy-questions](../messy-questions/).
-- **v2 got 15 of 16,** and the one it missed was right: "a 160 mm moil point tool steel" for asphalt, without the part number T160-M. That's demo 3's brittle check again.
+- **The grader passed 15 of 16 replies.** The remaining reply described the correct tool for asphalt, a 160 mm moil point, without giving the part number `T160-M`. Would you have passed it?
 
 ## Try this
 
@@ -66,7 +68,7 @@ v2 answered the 16 questions whose answers were right: 15 right
 For discussion. There are no right answers.
 
 - If a model writes the questions and the answers, and another model is tested on them, what is being measured?
-- The writer's answer for 5.95 t wasn't wrong, because the handbook doesn't say. Who should decide, and how would the assistant find out?
+- If no listed breaker fits a 5.95 t excavator, what should the assistant tell the customer?
 - How many generated questions would you check by hand before trusting the rest?
 - When should a test set come from real customers, and when is a made-up one better?
 

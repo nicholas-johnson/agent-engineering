@@ -1,6 +1,6 @@
 # Trace explorer
 
-Demo 7 wrote a trace for every request on a pretend day at Kerrick's support desk: what was asked, which tools were called, how many tokens went each way, what it cost and how long it took. Here you read 120 of those traces, from one real run, for time and money. You'll see which questions are slow and expensive, where the tokens go, and what an alert would catch.
+Which requests keep the support desk waiting? Which cost the most? Explore 120 traces from a simulated day at Kerrick’s support desk, then decide when you’d want an alert.
 
 From the module folder (`day-three/module-09-evaluation-and-production`):
 
@@ -59,10 +59,10 @@ Alerts: 2 traces slower than 10 s or dearer than $0.01
 
 1. **Cost by tool.** Work out what share of the cost comes from requests that call `settle_claim`. If claims were a third of the traffic, what would the monthly bill be?
 2. **Prompt caching.** OpenAI charges less for input tokens it has seen recently. Look up the discount for cached input tokens, assume the repeated 1,500 tokens are cached, and recalculate the bill.
-3. **Better alerts.** Instead of fixed thresholds, alert on anything slower than the slowest 5% of yesterday. Split the traces in half to play "yesterday" and "today".
-4. **The judge's verdicts.** Each trace says whether the sampled judge passed it. Do failed traces cost more, or take longer, than passed ones?
+3. **Better alerts.** For each version, treat requests 1–30 as yesterday and 31–60 as today. Flag anything slower than yesterday’s 95th percentile. How many alerts do you get?
+4. **The judge’s verdicts.** Look only at traces the judge reviewed. Did the requests it failed cost more or take longer than those it passed?
 5. **A chart.** Plot seconds against cost for every trace, coloured by kind of question (`matplotlib` is a `uv add` away). What do the clusters say?
-6. **v4's bill.** v4 sends claims to Terra and everything else to Luna. Using the costs by kind, estimate v4's cost per request and monthly bill from these traces, then check your answer against demo 8.
+6. **Mix the models.** What if Terra handled claims and Luna handled everything else? Use the costs by question type to estimate the monthly bill. How much would you save compared with using Terra throughout?
 
 ## Questions
 

@@ -1,5 +1,4 @@
-// Night trunks. jQuery 1.7.2 (March 2012). .live() and $.browser do not exist in current jQuery.
-// Open index.html. To play: change the 15, or a row in the table.
+// Night trunks. Open index.html.
 
 function minutes(clock) {
   var parts = clock.split(':');

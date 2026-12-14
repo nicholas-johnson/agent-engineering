@@ -1,14 +1,11 @@
 <?php
 // Dry-store use-by list, written for PHP 4.4 (2005).
-// From this folder, on PHP 5.6 or older: php shelf.php
-// each(), create_function(), and the PHP 4 constructor are gone in PHP 8.
-// To play: change the date in the constructor, or a row in stock.csv.
+// From this folder: php shelf.php
 
 class StockList {
     var $today;
     var $rows;
 
-    // PHP 4 constructor: the method has the class's name. PHP 8 does not call it.
     function StockList($y, $m, $d) {
         $this->today = array($y, $m, $d);
         $this->rows = array();
@@ -98,7 +95,6 @@ class StockList {
     }
 }
 
-// Morning of 13 December 2026, written into the program. Not the day you run it.
 $list = new StockList(2026, 12, 13);
 $list->load(dirname(__FILE__) . '/stock.csv');
 

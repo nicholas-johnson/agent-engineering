@@ -1,6 +1,8 @@
 # Messy questions
 
-The golden set's claims are tidy: "Please settle claim C-1048." Real colleagues don't type like that. They have the customer on the phone, they don't have the claim number to hand, and they type fast. Here a model plays a busy colleague and rewrites each of the ten golden claims the way it might really arrive, with no claim number. Then v1 settles both versions, and you'll see whether it still finds the right claim and settles it correctly.
+“Please settle claim C-1048” is easy to look up. What if a colleague has the customer on the phone but no claim number?
+
+A model plays the busy colleague and rewrites each of the ten claims in the golden set. Give v1 both versions of each request and see whether it finds the right claim and settles it correctly.
 
 From the module folder (`day-three/module-09-evaluation-and-production`):
 
@@ -19,7 +21,7 @@ Needs `OPENAI_API_KEY` in `.env`. It took 25 seconds. The rewritten questions, t
 
 ---
 
-The colleague is told what the caller said, and asked to write the message without the claim number. The facts come from the database, so every rewrite is answerable:
+The writer gets the customer’s name, breaker model, serial number and description of the fault. Check which details survive the rewrite. Is there still enough information to identify a single claim?
 
 ```python
 STYLE = """You are a busy member of staff at Kerrick Rock Tools, typing a quick message to the support desk assistant.
@@ -59,7 +61,7 @@ v1, settling the golden set's 10 claims, asked two ways
 3. **Make it messier.** Ask for typos, no punctuation, and a second topic in the same message ("also, what's the price of a T85-M?"). Which breaks it first?
 4. **Wrong facts.** Have the colleague get one detail wrong, such as the breaker model. Does the assistant notice, settle the wrong claim, or settle nothing?
 5. **Paraphrase every golden question.** Rewrite all 30 and run demo 3's checks on them. Does the golden score hold up?
-6. **Ask back.** A good assistant asks when a message could mean two claims. Count how often v1 asks instead of settling, and decide whether a question back should count as a pass.
+6. **Ask for clarification.** The grader marks an unsettled claim as a failure. Find a message that could refer to two claims. What should count as a pass in that case?
 
 ## Questions
 

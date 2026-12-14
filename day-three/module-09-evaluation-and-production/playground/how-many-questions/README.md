@@ -1,6 +1,6 @@
-# How many questions
+# How many questions do we need?
 
-Demo 6 found that v1 and v2 really are different, because the gap was big: 15 points. Most changes you'll test are smaller than that. Here two imaginary assistants, one right 90% of the time and one right 85%, answer test sets of different sizes, two thousand times over. You'll see how often a test set picks the better one, and how often it's sure there's a difference at all.
+In demo 6, v1 beat v2 by 15 percentage points. How easy would it be to spot a smaller gap? Here we simulate two assistants, one right 90% of the time and the other 85%. Try predicting how often a test of just 30 questions will pick the better one.
 
 From the module folder (`day-three/module-09-evaluation-and-production`):
 
@@ -19,7 +19,7 @@ Needs nothing: there are no API calls, and it runs in about two seconds. The res
 
 ---
 
-Each imaginary question is a coin flip, weighted by how good the assistant is. "Sure of a difference" uses the interval from demo 6, worked out with a shortcut (the standard error of the differences, question by question) instead of resampling, so that two thousand trials run in a moment:
+Each answer is an independent coin flip, weighted by the assistant’s success rate. The script repeats each test 2,000 times. The last column, “sure of a difference”, counts how often an approximate **95% confidence interval** for the gap excludes zero. It uses a standard error rather than demo 6’s resampling method. The approximation is less reliable for small test sets.
 
 ```python
 BETTER = 0.90  # how often the better assistant is really right
@@ -41,9 +41,9 @@ Each size of test set is tried 2,000 times.
 
 ## Things to notice
 
-- **Thirty questions pick the worse assistant one time in five.** That's the size of the golden set. With a five-point gap, a test set that size is close to a coin toss.
-- **Picking the better one isn't the same as being sure.** At 300 questions, the better assistant scored higher 97% of the time, but the interval was clear of zero less than half the time. Most of those wins would look like noise.
-- **It takes about a thousand questions** to be sure of a five-point difference. Writing a thousand golden questions by hand is a lot of work, which is why templates and generated questions are tempting (see [synthetic-questions](../synthetic-questions/)).
+- **With 30 questions**, the size of our golden set, the worse assistant won about one time in five.
+- **Winning and showing a clear difference are separate things.** With 300 questions, the better assistant won 97% of the time, but the interval excluded zero only 46% of the time.
+- **With 1,000 questions**, the interval excluded zero in 93% of these simulations. That’s a result for this particular example, not a minimum test size. For ideas on building larger sets, see [synthetic questions](../synthetic-questions/).
 - **Real questions aren't coin flips.** Some are easy for both assistants and some are hard for both. Comparing the same questions (a **paired** comparison, as demo 6 does) takes advantage of that, so real test sets often need fewer questions than this.
 
 ## Try this
@@ -51,8 +51,8 @@ Each size of test set is tried 2,000 times.
 1. **A bigger gap.** Set `WORSE = 0.70`. How many questions do you need now?
 2. **Near the top.** Try `BETTER = 0.99` and `WORSE = 0.97`. Is a two-point gap easier or harder to see near 100%?
 3. **Run each question more than once.** Answer every question three times and use the average. Does it help as much as three times the questions?
-4. **Easy and hard questions.** Give each question its own difficulty, shared by both assistants, so they tend to be right and wrong on the same questions. How does that change "sure of a difference"?
-5. **Find the size.** Change the script to search for the smallest test set that is sure of the difference 80% of the time. That 80% is called the test's **power**.
+4. **Easy and hard questions.** Give each question a difficulty shared by both assistants. How does that change the last column?
+5. **Find the size.** What’s the smallest test set that detects the five-point gap in at least 80% of trials? The chance of detecting a real difference is called the test’s **power**.
 
 ## Questions
 

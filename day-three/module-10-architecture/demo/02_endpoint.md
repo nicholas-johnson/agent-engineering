@@ -1,58 +1,79 @@
-# Run sheet: add an endpoint
+# Claude Code live demo: add an endpoint
 
-The live demo for section 2. Plan mode turns a loose request into `PLAN.md`. You check it, then the agent implements it. We write the tests afterwards in this demo, but they can come first. Either way, the approved plan defines what to test.
+**Start with:** the staff API and its one route, `GET /shifts`. **Finish with:** a live request for one week's overtime, checked against the original Friday file. Use one new Claude Code session for this project.
 
-You need Cursor and the .NET 11 SDK. This project builds on macOS and Windows. Plan mode, checked on 12 December 2026: in the Agents window, Shift+Tab from the chat input until it says Plan. It can write the plan and must not edit the project until you accept. See <https://docs.grok.com/build/agents-window/agent/plan-mode>. By 2 December, Cursor had been renamed **Grok Build**. Check the mode picker against the app you have.
+You need Claude Code, Git, the .NET 11 SDK and the working Overtime command from the first demo. These PowerShell commands continue on the same Windows machine.
 
-## Set up
+## 1. Show the starting API
 
-```bash
-cp -R data/staff-api ~/staff-api && cd ~/staff-api && git init -q && git add . && git commit -qm "GET /shifts"
+From the module folder in a new terminal, copy only the API and the two reference files from the first demo. The replacement program stays in its own folder.
+
+```powershell
+if (Test-Path "$HOME\staff-api") { throw "Use a fresh demo folder" }
+Copy-Item .\data\staff-api "$HOME\staff-api" -Recurse
+Set-Location "$HOME\staff-api"
+Copy-Item "$HOME\overtime\BEHAVIOUR.md" .
+Copy-Item "$HOME\overtime\friday.csv" .
+git init -b main
+git add .
+git commit -m "GET /shifts and payroll references"
+dotnet run --project StaffApi.csproj
 ```
 
-Copy the behaviour doc from section 1 in beside it, so this chat can see the rules:
+In a second PowerShell terminal, show a date in the file and in the JSON. Print the absolute path to the replacement so you can paste it into Claude Code. Adjust that path if you chose a different runtime.
 
-```bash
-cp ~/overtime/BEHAVIOUR.md ~/staff-api/BEHAVIOUR.md
+```powershell
+Set-Location "$HOME\staff-api"
+Get-Content .\shifts.csv
+curl.exe -i http://127.0.0.1:5080/shifts
+Resolve-Path "$HOME\overtime\overtime.py"
+claude --permission-mode plan
 ```
 
-Keep the replacement from section 1 available alongside the API. You need its runtime, the command you checked with explicit file paths, and the original Friday `overtime.csv` for comparison. If starting here, prepare those first. The behaviour document alone cannot run the calculation.
+Stop the original server with Ctrl+C in the first terminal so the build and tests can use it again.
 
-Open `~/staff-api` in Cursor. Confirm `GET /shifts` is the only route, and that its JSON dates are `yyyy-MM-dd` while `shifts.csv` uses `dd/MM/yyyy`.
+## 2. Give Claude the project and the request
 
-```bash
-dotnet run
-```
+Paste the working command from demo 1 with the resolved path, identifying the two file arguments. Explain that `friday.csv` is the original output for comparison, never the data source for the route.
 
-<http://127.0.0.1:5080/shifts>
+> Read Program.cs, shifts.csv and BEHAVIOUR.md. Ruth wants one week's overtime from the staff API. The Friday program already calculates pay. How would you add that without changing GET /shifts? Tell me what you need me to decide. Propose a plan before writing any code.
 
-## 1. The loose request, in Plan mode
+## 3. Work through the proposal
 
-Switch to **Plan**. Give the agent the replacement command from section 1, identifying the two file arguments. Paste:
+Let the room answer Claude's questions. If it makes assumptions, ask: “What happens if I give you a Tuesday? How do the two date formats meet? What if two requests arrive together?”
 
-> Add a way to get one week's overtime from the staff API. Plan only. Write PLAN.md in this folder. Do not change the application code. Look at GET /shifts and BEHAVIOUR.md. Explain how the API will run the Overtime program without copying the payroll rules.
-
-Read `PLAN.md` out loud against the slide:
+Check the proposal against these decisions before approving it:
 
 - A Monday identifies the week, for example `GET /overtime?week=2026-12-07`.
 - The API uses `yyyy-MM-dd` for dates. The CSV uses `dd/MM/yyyy`. Each JSON row has `name`, `week`, `hours`, `rate` and `pay`.
 - The API runs the same program as payroll. It passes the API's shifts file and a unique temporary output path, reads the requested week's rows and removes the temporary file. No second calculation.
 - 400 for an invalid date or a non-Monday. 200 and an empty list when nobody worked. `GET /shifts` unchanged.
 
-Edit the plan until that is what it says. If it has edited `Program.cs`, revert. The mode failed open.
+If Claude proposes copying the calculation, ask it to revise the plan around the exact command you showed it. Review the revised proposal before allowing edits.
 
-## 2. Implement the plan you accepted
+## 4. Build it in the same session
 
-Switch back to **Agent**. New chat. Paste:
+Plan mode is for discussion. Before accepting, ask Claude to make saving the agreement to `PLAN.md` its first implementation step. Approve the plan with edits enabled and keep the conversation. If Claude waits for direction:
 
-> Implement PLAN.md. If you need to change the plan, stop and say so. Do not copy the overtime rules into this project: take them from the Overtime program.
+> Save the agreed plan to PLAN.md. Implement that route and run the build. Keep the route thin: call the existing program, filter by week and return JSON. Show me the diff and the command to start the API. If the plan needs to change, stop and explain why.
 
 Read the diff, not the summary. A second `Calculate` method in `Program.cs` could agree with payroll today and miss next year's holiday change.
 
-## 3. Tests from the plan
+## 5. Check the behaviour
 
-New chat. Give the agent the path to the original Friday file from section 1. Paste:
+> Add and run tests for the cases in PLAN.md: one known week, an empty week, an invalid date and a Tuesday. For 2026-12-07, compare the JSON to just the rows where week is 07/12/2026 in friday.csv. Compare dates as dates and amounts as numbers. Check GET /shifts still works. Do not change the expected figures to make a test pass.
 
-> Add tests for the cases in PLAN.md: one known week, an empty week, an invalid date and a Tuesday. For 2026-12-07, compare the JSON to just the rows where week is 07/12/2026 in the original overtime.csv. Compare dates as dates and amounts as numbers. Do not change the endpoint to suit a test.
+## 6. Show the solution
 
-Run them. If the known week disagrees, check the input files, week filter, date conversion and call to Overtime. A mismatch alone does not tell you which went wrong. Keep the API running and note the approved URL and response fields for the desktop demo.
+Restart `dotnet run --project StaffApi.csproj` in the first terminal. In another PowerShell terminal, use the route you actually agreed:
+
+```powershell
+Set-Location "$HOME\staff-api"
+Import-Csv .\friday.csv | Where-Object week -eq '07/12/2026'
+curl.exe -i "http://127.0.0.1:5080/overtime?week=2026-12-07"
+curl.exe -i "http://127.0.0.1:5080/overtime?week=2026-12-14"
+curl.exe -i "http://127.0.0.1:5080/overtime?week=2026-12-08"
+curl.exe -i "http://127.0.0.1:5080/overtime?week=invalid"
+```
+
+Show the room the rows, the empty list and the two bad requests. If a result differs, stop the server, give Claude the exact request and response, and ask it to trace the first mismatch against `PLAN.md`. Review the fix, rerun the tests, restart and repeat the request. Keep the working API running for Week board.

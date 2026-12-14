@@ -1,67 +1,61 @@
 # Night trunks
 
-The late trunks, as an intranet page from 2012. **jQuery 1.7.2**, dated Wed Mar 21 2012 in the file itself. The page uses `.live()` and `$.browser`. Both were removed from jQuery years ago. The HTML is the HTML 4 loose doctype, with an IE conditional comment.
+> **Night shift supervisor:** “We use this board to decide which depots to ring. We need to retire the old jQuery library. Please don't change who gets a call while you're doing it.”
 
-Open `index.html`. "Late only" is ticked. The table hides every run that is not more than 15 minutes late. A run promised at 23:50 that arrives at 00:10 is not late: both clocks are minutes after midnight, and 00:10 is a small number.
+**Upgrade · 20–40 minutes · Browser and Claude Code.** The old page runs offline. The target is another page you can open locally, with plain JavaScript and no framework.
 
-**Needs:** a browser. jQuery is in the folder, so the page does not fetch it. Current jQuery will not run this page unchanged.
+## Start with the old page
 
-Pick the replacement before you open a chat, and name it. One of these, and none of them is a newer jQuery:
+From the module folder, [make a working copy](../README.md#start-with-a-clean-project) of `index.html`, `trunks.js`, `trunks.css` and `jquery-1.7.2.js`:
 
-- a page that does not use jQuery
-- a Python script that prints the two late rows
-- a .NET page
-
-The same two runs stay on the screen until you decide otherwise.
-
-Copy it out before an agent edits it:
-
-```bash
-cp -R playground/late-runs ~/late-runs && cd ~/late-runs && git init -q && git add . && git commit -qm "The night trunks"
+```sh
+node playground/start.mjs late-runs
+cd ~/fenwick-labs/late-runs
+claude
 ```
 
-Then open `index.html`.
+Open the original `index.html` in one tab and the copy in another. Before asking Claude anything, write down the visible run numbers. Untick **Late only**. Record every minutes value, even the ones you would dispute.
 
-## What it shows
+## Give Claude the job
 
-Minutes late are arrived minus promised. The cut-off is `> 15`. Fifteen is on time. Sixteen is late. Unticking "Late only" shows all five runs and their minutes, including the negative number on the midnight run. The line under the title reports `jQuery 1.7.2` and that the browser flag is not MSIE. That flag is `$.browser`, which current jQuery does not have.
+> The night supervisor wants the same board without jQuery. Read index.html and trunks.js. Which parts decide who gets a call? Which parts just display the page? Show me evidence for each. Don't edit anything yet.
 
-## Example
+Compare Claude's explanation with your observations. Ask for a `BEHAVIOUR.md` and a repeatable check that runs on the **old** page first. Agree whether the library version label still belongs on the replacement.
 
-With "Late only" ticked, the table shows:
+> Replace jQuery with browser APIs. Keep the rows, minutes and filter behaviour we recorded, including anything surprising. Run the same checks. Leave any change to the lateness rule for a separate decision.
 
-| Run | Depot | Promised | Arrived | Minutes |
-|-----|-------|----------|---------|---------|
-| 15 | North | 08:00 | 08:16 | 16 |
-| 18 | East | 07:00 | 07:30 | 30 |
+## Check it yourself
 
-Run 14 is 10 minutes, run 17 is on time, and run 16 crosses midnight. Those three are in the HTML and not on the screen.
+1. Reload both tabs. Toggle the filter off, on and off. Compare the run IDs, order and minutes each time. Check that the new page no longer loads the library.
+2. In the **copy**, change run 14's arrival to `08:15`, then `08:16`. Predict each result from the old code before refreshing.
+3. Look at run 16. Explain the difference between preserving the board and reporting the elapsed time a driver would recognise.
 
-## Things to notice
+<details>
+<summary>Hint and independent checks — open after your first comparison</summary>
 
-- The library in the folder is the behaviour. Replacing the script tag with a current jQuery breaks the tick box, because `.live` is gone, before it breaks the arithmetic.
-- `$.browser.msie` is how this page thought it knew it was in Internet Explorer.
-- "Next" is not a concept here. The page only hides rows.
+Trace `minutes()` and the condition inside `paint()`. The original should show runs 15 and 18 by default and all five when unticked. Exactly 15 minutes is hidden; 16 is shown. For run 16 the subtraction is `10 − 1430 = −1420`. The input has clocks but no dates. Is the arrival on the next day?
+
+The old event binding uses `.live()`. Simply changing the library version doesn't replace that call.
+</details>
 
 ## Try this
 
-1. Untick "Late only" and read run 16's minutes. Write that number into `BEHAVIOUR.md` before you change the script.
-2. Build the replacement you named. The two rows stay, and so does run 16's minutes.
-3. Once, load a current jQuery instead of `jquery-1.7.2.js` and keep the error. That is the upgrade that stays on jQuery.
-4. Decide whether run 16 is late. If you change the rule, say so where the 15 lives.
-5. Ask an agent to "modernise the page" without naming a replacement. Look for a framework you did not ask for.
-6. Build a second one from the list and diff who is on the screen.
+1. Add a row exactly at the cut-off to the automated checks.
+2. Add a run that arrives five minutes early.
+3. Ask the supervisor for a rule that distinguishes early arrivals from overnight journeys.
+4. Apply that decision in a separate commit. Show which calls it changes.
+5. Add a depot filter that works alongside **Late only**.
 
 ## Questions
 
 For discussion. There are no right answers.
 
-- `.live` and `$.browser` are why a new jQuery will not boot the page. Is that the legacy, or is the legacy the midnight run?
-- Run 16 has been hidden for as long as "Late only" has been ticked by default. Who has been relying on not seeing it?
-- The HTML still contains the three hidden runs. If the upgrade prints only the two visible ones into a new file, what did you throw away?
+- If both pages agree, what have you proved about the supervisor's decisions?
+- Which details of the old page are safe to remove without asking?
+- Who should approve the first change to the call list?
 
 ## Further reading
 
-**jQuery 1.7.2**, in this folder. The header is the date. `.live()` and `jQuery.browser` were removed in jQuery 1.9 (January 2013): <https://jquery.com/upgrade-guide/1.9/#live-removed>
+**[jQuery 1.9 upgrade guide](https://jquery.com/upgrade-guide/1.9/).** Look up the event binding you found in the old page.
 
-**Michael C. Feathers (2004). *Working Effectively with Legacy Code*. Prentice Hall.** Chapter 13. The two visible rows, and run 16's hidden minutes, are the characterization. [The chapter.](https://www.oreilly.com/library/view/working-effectively-with/0131177052/ch13.html)
+**Michael C. Feathers (2004). *Working Effectively with Legacy Code*. Prentice Hall.** [Chapter 13](https://www.oreilly.com/library/view/working-effectively-with/0131177052/ch13.html) explains why we record the old behaviour first.

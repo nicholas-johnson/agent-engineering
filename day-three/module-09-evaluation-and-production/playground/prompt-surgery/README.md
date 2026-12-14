@@ -1,6 +1,6 @@
 # Prompt surgery
 
-v1's prompt has six rules under "How to work", and v2 dropped four of them to save tokens. Demo 8 found that putting them back didn't rescue Luna. Here you take the prompt apart properly: each rule is removed in turn, and one more version has none at all. Luna settles the golden set's ten claims twice with each version of the prompt, and you'll see which rules it needs.
+Which of the six rules in v1’s prompt would you miss most? Take them out one at a time and ask Luna to settle the same ten claims twice with each prompt. Before you run it, predict which decisions might change.
 
 From the module folder (`day-three/module-09-evaluation-and-production`):
 
@@ -19,7 +19,7 @@ Needs `OPENAI_API_KEY` in `.env`. It settles 160 claims, 16 at a time, and took 
 
 ---
 
-Each version is v1's prompt with one bullet point taken out, given to the assistant through `ask_with`, which runs a version made in code instead of one from a file:
+The script compares the full prompt, six versions with one rule removed, and a version without any of the six rules. **Every version still includes the handbook.**
 
 ```python
 how_to_work = prompt.split("How to work:")[1].split("The database (SQLite):")[0]
@@ -46,10 +46,10 @@ gpt-6-luna, settling the golden set's 10 claims 2 times with each prompt
 
 ## Things to notice
 
-- **No rules at all did better than the full prompt:** 14 against 10. Before you delete the rules, look at the next point.
-- **This is mostly noise.** Twenty runs each, on ten claims, can't tell 10 from 14 apart: [how-many-questions](../how-many-questions/) shows why. Run it again and the order changes. An earlier run of this script had the full prompt at 11 and no rules at 14, but the rules in between came out differently.
-- **The same claims go wrong every time.** G26 (the overdue service) and G30 (the tool steel fitted 208 hours before it broke, with a note asking for approval) are wrong under every prompt. Luna's trouble with those is in the model, not the wording.
-- **With Terra, it all goes away.** We ran an earlier version of this script with `MODEL = "gpt-6.1-terra"`: every prompt it tried, including no rules at all, settled 20 of 20. The handbook was enough. Rules in a prompt can matter a lot for one model and not at all for another.
+- **The score only checks the settlement:** the claim ID, decision and credit. It won’t tell you whether the assistant read contact details or followed the formatting rule.
+- **Removing all six rules scored 14/20, against 10/20 for the full prompt.** With just ten distinct claims, that’s weak evidence for cutting the rules. See [how many questions](../how-many-questions/).
+- **A case appears under `wrong` if either attempt failed.** G26 and G30 appear under every prompt in this run. Look at both attempts before drawing conclusions.
+- **The model matters too.** In an earlier test, Terra scored 20/20 with every prompt we tried. Would that hold on different claims?
 
 ## Try this
 
@@ -57,8 +57,8 @@ gpt-6-luna, settling the golden set's 10 claims 2 times with each prompt
 2. **More runs.** Set `RUNS = 10`. Do any of the rules now make a difference you'd trust?
 3. **Terra.** Set `MODEL = "gpt-6.1-terra"`. Does any rule matter? What does that say about where v1's accuracy comes from?
 4. **Cut the handbook.** Take out one section of the handbook (servicing, say) and see whether the claims that depend on it go wrong. Is the handbook doing the work the rules aren't?
-5. **Write a better rule.** G26 and G30 always fail with Luna. Write a rule aimed at them, such as "Work out the hours since the last service before anything else", and see whether it helps.
-6. **The injection rule, tested properly.** The description rule is there for injected claims, but only G30 has one. Add the three injected claims from demo 8 and see whether taking the rule out matters then.
+5. **Write a better rule.** Try a more specific instruction for G26, such as “Calculate the hours since the last service and compare them with the 500-hour limit.” Does it help on other service claims too?
+6. **Measure what the rule asks for.** The prompt asks for plain text. Count how often replies contain Markdown formatting, such as `**bold**`, with and without that rule. Does the settlement score tell the same story?
 
 ## Questions
 

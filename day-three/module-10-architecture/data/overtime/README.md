@@ -6,6 +6,4 @@ Fenwick Provisions runs this every Friday by double-clicking it. It is **VBScrip
 cscript //nologo overtime.vbs
 ```
 
-That needs Windows. `cscript` ships with it. This machine is macOS, so the script was not run here.
-
-Payroll still depends on the numbers. Module 10's first job is to replace it. The replacement is a choice: a Python script, a .NET console on the current SDK, or a TypeScript program. Same columns, same numbers.
+Run it on Windows with VBScript enabled. To try a different shifts file or keep a separate copy of the result, supply the input path and output path in that order.

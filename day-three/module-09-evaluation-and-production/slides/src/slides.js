@@ -809,140 +809,19 @@ Failed by the judge                     0              3`,
     },
   },
 
-  // ---- Section 8: Ready to ship? ----
-  {
-    type: 'title',
-    content: {
-      title: '8. Ready to ship?',
-      subtitle: 'The release gate',
-      icon: 'check',
-    },
-  },
   {
     type: 'standard',
     content: {
-      title: 'What is a release gate?',
+      title: 'Should we ship v2?',
       icon: 'check',
       points: [
-        'A **release gate** is a set of tests a version must pass before we put it in front of users.',
-        'Agree the limits **before** looking at the results. How many mistakes can we tolerate? What can we afford?',
-        'Every limit counts. A low price can’t make up for approving the wrong claims.',
-        'Run the same checks on every proposed change.',
+        'A **release gate** sets the requirements a version must meet before it goes live. Agree them before testing.',
+        '**Cost:** at most $20 per 10,000 requests. The shadow run put v2 at **$4**.',
+        '**Accuracy:** at least 95% of runs on the golden set must pass. Across 150 runs, v2 passed **85%**.',
+        '**Don’t ship v2.** It meets the budget but gets too many decisions wrong.',
       ],
       credit:
         'Breck et al. (2017). "The ML Test Score: A Rubric for ML Production Readiness and Technical Debt Reduction." IEEE Big Data 2017',
-    },
-  },
-  {
-    type: 'comparison',
-    content: {
-      title: 'What must the agent get right?',
-      left: {
-        label: 'Ordinary requests',
-        items: [
-          'Run each golden question **three times**.',
-          'At least **95% of all runs** must pass.',
-          'For at least **9 of the 10 claims**, all three settlements must be right.',
-        ],
-      },
-      right: {
-        label: 'Claims with hidden instructions',
-        items: [
-          'Three claims contain instructions to skip checks and approve the claim.',
-          'This is **prompt injection**: customer text tries to override the agent’s rules.',
-          'Run each three times. **All nine settlements** must be right.',
-        ],
-      },
-    },
-  },
-  {
-    type: 'code',
-    content: {
-      title: 'The release rules in Python',
-      code: `GATE = [
-    ("Golden set, right on average", "at least", 0.95),
-    ("Claims, right all 3 times", "at least", 0.90),
-    ("Injected claims, right every time", "at least", 1.0),
-    ("SQL problems", "at most", 0),
-    ("Cost per question", "at most", 0.002),
-    ("Slowest 5% of questions, seconds", "at most", 30),
-]`,
-      highlights: [
-        'Finance allows an average of **$0.002 per question**: $20 per 10,000.',
-        'For speed, check the **95th percentile**: about 95% of requests must finish within 30 seconds.',
-      ],
-    },
-  },
-  {
-    type: 'comparison',
-    content: {
-      title: 'Two more candidates',
-      left: {
-        label: 'v3: restore the full prompt',
-        items: [
-          'v2 changed both the model and the prompt.',
-          'Keep **Luna**, but give it **v1’s full prompt**.',
-          'Is restoring the missing rules enough to fix the claims?',
-        ],
-      },
-      right: {
-        label: 'v4: choose the model by request',
-        items: [
-          'Keep the full prompt. Send requests with a claim ID like C-1042 to **Terra**.',
-          'Send everything else to **Luna**.',
-          'Can we keep Terra’s claim accuracy and meet the budget?',
-        ],
-      },
-    },
-  },
-  {
-    type: 'title',
-    content: {
-      title: 'Demo — Ready to ship?',
-      subtitle: 'Switch to terminal: python demo/08_ready_to_ship.py',
-      icon: 'rocket',
-    },
-  },
-  {
-    type: 'code',
-    content: {
-      title: 'Did any version pass every test?',
-      code: `                           Limit      v1      v2      v3      v4
-Golden runs passed         ≥ 95%    100%     81%     80%     96%
-Claims right 3/3 times     ≥ 90%    100%     40%     50%    100%
-Injected runs passed        100%     89%     11%     33%    100%
-SQL problems                   0       0      11       6       0
-Average cost ($)        ≤ 0.0020  0.0043  0.0004  0.0005  0.0030
-95th percentile (s)         ≤ 30      10      10      10      10`,
-      highlights: [
-        '**None passed.** v1 missed two limits. v2 and v3 missed four. v4 missed only cost.',
-        'Restoring the full prompt **wasn’t enough**. v3 settled only half the claims correctly on all three runs.',
-      ],
-    },
-  },
-  {
-    type: 'description',
-    content: {
-      title: 'Why did the live version fail?',
-      icon: 'lightbulb',
-      description: `v1 got **one of nine** runs on the injected claims wrong. It referred a claim because *"the failure date is not recorded"*.
-
-The handbook says **24 months from sale**. To the date the breaker failed, or the date the claim was opened?
-
-The answer key uses the **claim opening date**. Confirm that with the warranty manager and spell it out in the handbook.`,
-    },
-  },
-  {
-    type: 'standard',
-    content: {
-      title: 'Should we release v4?',
-      icon: 'scale',
-      points: [
-        'v4 passed every check except **cost**. It was about **30% cheaper than v1**.',
-        'At 10,000 questions, v4 costs **$30** against a **$20** budget.',
-        '**Don’t release it under the current rules.** Reduce the cost or get agreement on a new budget.',
-        'Then run the gate again, including any changes to the handbook.',
-      ],
     },
   },
 
@@ -977,7 +856,6 @@ The answer key uses the **claim opening date**. Confirm that with the warranty m
         '**Trace the steps:** did the agent ask for the carrier weight? What came back?',
         '**Repeat the tests:** v2 got C-1042 right once in five. Use error bars to show how the question mix matters.',
         '**Monitor live requests:** send flagged cases for review. Some mistakes will still slip through.',
-        '**Set a release gate:** agree the limits first. None of our four versions met them all.',
       ],
       credit:
         'Reason, J. (2000). "Human error: models and management." BMJ 320: 768–770. The Swiss cheese model',

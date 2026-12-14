@@ -1,6 +1,6 @@
 # Write a check
 
-Demo 2 checked every SQL query the assistant wrote, without running any of them, using three rules. Here you write more rules. The script has 276 real queries that v1 and v2 wrote while answering the test sets, and it runs every rule over every one. It starts with demo 2's three rules plus one new one, and the interesting part is the rules you add.
+Write a rule to flag a SQL query you’d want to review. Try it on 276 queries written by v1 and v2, then look at the matches. Which ones would you actually block?
 
 From the module folder (`day-three/module-09-evaluation-and-production`):
 
@@ -15,11 +15,11 @@ source ../../.venv/bin/activate
 python playground/write-a-check/play.py
 ```
 
-Needs nothing: no API calls. It runs in about a second. The queries are in `queries.json` next to the script: every distinct query from one real run of demo 3, on 26 November 2026. Each problem found goes in `playground/write-a-check/output/report.json`.
+The script makes **no API calls**, but the shared assistant currently needs `OPENAI_API_KEY` in `.env` at startup. It checks the queries saved in `queries.json` from a run of demo 3 on 26 November 2026. The results go in `playground/write-a-check/output/report.json`.
 
 ---
 
-Each rule is a function that gets the query, everything SQLite's **authoriser** reported it would touch, and the compile error if there was one. It returns a problem in words, or `None`:
+Each rule receives the SQL, the operations reported by SQLite’s **authoriser** and any compile error. It returns a description of the problem or `None`. Add your function to `CHECKS`:
 
 ```python
 def reads_every_column(query, touched, error):
@@ -61,7 +61,7 @@ reads_every_column, for example (v2): Uses c.*, so it reads every column
 3. **Count the tables.** Using `touched`, flag any query that reads four or more tables. Are the big joins the ones that go wrong?
 4. **Too many rows.** Run each query for real (it's read-only, and the database is in memory) and flag any that return more than the 50 rows `run_sql` sends back. What did the assistant miss?
 5. **A check on the reply.** v1's prompt asks for plain text, and v2 often uses `**bold**`. Write the same kind of rule for replies: what would you check in every reply, without a model?
-6. **Rules from failures.** Look at the claims v2 got wrong in demo 3's output. Is there a query pattern behind them that a rule could catch?
+6. **Test your rule.** Pick a query it flagged and one it let through. Would you make the same calls by hand? If not, refine the rule and try again.
 
 ## Questions
 

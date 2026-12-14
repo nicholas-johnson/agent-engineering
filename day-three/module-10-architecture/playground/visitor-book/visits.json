@@ -1,0 +1,30 @@
+[
+  {
+    "id": "V11",
+    "name": "Lin Scott",
+    "host": "Maintenance",
+    "in": "2026-12-06T23:40:00Z",
+    "out": "2026-12-07T00:10:00Z"
+  },
+  {
+    "id": "V12",
+    "name": "Sam Patel",
+    "host": "Accounts",
+    "in": "2026-12-07T08:40:00Z",
+    "out": "2026-12-07T09:30:00Z"
+  },
+  {
+    "id": "V13",
+    "name": "Sam Patel",
+    "host": "Dispatch",
+    "in": "2026-12-07T09:00:00Z",
+    "out": null
+  },
+  {
+    "id": "V14",
+    "name": "Jo Lane",
+    "host": "Packing",
+    "in": "2026-12-07T09:30:00Z",
+    "out": "2026-12-07T10:15:00Z"
+  }
+]

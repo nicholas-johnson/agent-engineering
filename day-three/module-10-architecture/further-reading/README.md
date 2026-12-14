@@ -2,7 +2,7 @@
 
 The exercise: pick one source, read the part named below, and write two or three sentences on which of the three jobs it changes. Then do the matching extension.
 
-Checked on 12 December 2026. The two documentation links resolved. The book is cited from the publication; the characterization-test chapter title is the one in the 2004 edition.
+The Microsoft documentation was checked on 12 December 2026 and the Claude Code documentation on 13 December 2026. The characterization-test chapter title is from the 2004 edition.
 
 ## The upgrade
 
@@ -16,9 +16,9 @@ What Microsoft currently recommends when the replacement you picked is the .NET 
 
 ## The endpoint
 
-**Grok Build. *Agents Window plan mode*.** <https://docs.grok.com/build/agents-window/agent/plan-mode>
+**Anthropic. *Claude Code: Common workflows*.** <https://code.claude.com/docs/en/common-workflows>
 
-How Plan mode behaves in the product the demos use: it writes a plan you can edit, and it is not supposed to change the project until you accept. Read "How it works" and "Starting over from a plan". That second part is the move when a diff has drifted from `PLAN.md`.
+Look for `claude --permission-mode plan`. In `demo/02_endpoint.md`, discuss the proposal before allowing project edits. Saving `PLAN.md` in the repository is a step you ask Claude to take after approval. For the desktop extension, read "Run parallel sessions with worktrees" too.
 
 ## The desktop app
 
