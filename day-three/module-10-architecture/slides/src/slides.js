@@ -23,38 +23,11 @@ export const slides = [
   {
     type: 'title',
     content: {
-      title: 'Module 10 — Three Kinds of Change',
-      subtitle: 'From a starter project to working software with Claude Code',
+      title: 'Module 10 - Coding and Architecting for AI',
       icon: 'git-branch',
     },
   },
-  {
-    type: 'standard',
-    content: {
-      title: 'How do you tell Claude what “done” means?',
-      icon: 'zap',
-      points: [
-        'Claude spots two names in a payroll file: `A. Shah` and `a. shah`',
-        'Should it tidy up the spelling or keep two separate pay records?',
-        'The code tells you what happens today. Payroll decides what **must** happen',
-        'Write down that decision so a **test** can catch a change',
-      ],
-    },
-  },
-  {
-    type: 'description',
-    content: {
-      title: 'Fenwick Provisions',
-      icon: 'clipboard-list',
-      description: `
-        Ruth runs payroll at **Fenwick Provisions**, a wholesaler. Every Friday she double-clicks **Overtime**, an old Windows script written in **VBScript**. It reads **shifts.csv** and writes **overtime.csv**.
 
-        The company also has a staff API. Ruth wants to pick a week on her PC and see exactly the same overtime figures.
-
-        We’ll build it live. Each demo starts with a project folder and ends with something Ruth can run.
-      `,
-    },
-  },
   {
     type: 'code',
     content: {
@@ -68,7 +41,6 @@ Show me where you found that in the files.
 What do you need to know before we change it?
 Don't edit anything yet.`,
       highlights: [
-        'Show the room the starting files. Run what already works',
         'Give Claude the context the files cannot supply: who needs the change and why',
         'Review the first attempt together. Run it, show Claude any mismatch and try again',
       ],
@@ -90,10 +62,8 @@ Don't edit anything yet.`,
       title: 'The starting project: Overtime',
       icon: 'compass',
       points: [
-        'Start in a copy of **data/overtime**. Show the script and `shifts.csv`',
-        'Run it on Windows. Keep the original output as `friday.csv` for comparison',
+        'The script is too old to run. We need to replace it.',
         'Choose the replacement: **Python**, a **.NET** console app or **TypeScript**',
-        'Can we change the language without changing anyone’s pay?',
       ],
     },
   },
@@ -543,6 +513,91 @@ Let's agree the first step before you edit anything.`,
     },
   },
 
+  // ---- 4. CLI, MCP, UI ----
+  {
+    type: 'title',
+    content: {
+      title: '4. A tool, not another app',
+      subtitle: 'One program. A command line, a window, and a tool for the agent.',
+      icon: 'terminal',
+    },
+  },
+  {
+    type: 'three-way',
+    content: {
+      title: 'Separate the CLI, the MCP server and the UI',
+      columns: [
+        {
+          label: 'CLI',
+          items: [
+            '**overtime.py** owns the pay rules',
+            'Ruth’s Friday job runs it',
+            'The tests run it too',
+          ],
+        },
+        {
+          label: 'MCP',
+          items: [
+            'A thin server the **agent** can call',
+            'The tool runs the CLI and returns the rows',
+            'Its description says when to call it, not how pay is calculated',
+          ],
+        },
+        {
+          label: 'UI',
+          items: [
+            '**Week board** is for Ruth',
+            'It shows a week and saves the CSV',
+            'It never contains the payroll rules',
+          ],
+        },
+      ],
+    },
+  },
+  {
+    type: 'code',
+    content: {
+      title: 'The tool calls the program',
+      code: `@server.tool()
+def overtime_for_week(week: str) -> str:
+    """Overtime rows for one Monday.
+
+    week is yyyy-mm-dd, such as 2026-12-07.
+    Returns the Friday program's CSV rows.
+    """
+    run overtime.py with the shifts file
+    and a temporary output file
+    return the rows for that Monday`,
+      highlights: [
+        'The description tells Claude **when** to call the tool and how to write the date',
+        'The body runs **overtime.py**. It does not contain 37.5, the rates or the holidays',
+        'A holiday change belongs in the CLI. The window and the tool pick it up on the next call',
+      ],
+    },
+  },
+  {
+    type: 'title',
+    content: {
+      title: 'Demo — Give Claude the overtime tool',
+      subtitle: 'Switch to Claude Code: demo/04_tool.md',
+      icon: 'rocket',
+    },
+  },
+  {
+    type: 'description',
+    content: {
+      title: 'The rules leaked into the tool',
+      icon: 'warning',
+      description: `
+        The tool answers today’s question. Then you open **server.py** and find 37.5, the rates and the holidays copied into the function.
+
+        Claude did not need to run Friday’s program. Next year’s holiday will be wrong, and the tests of the tool will still pass.
+
+        The check is the same as the API’s: the diff should show a call to **overtime.py**.
+      `,
+    },
+  },
+
   // ---- Wrap-up ----
   {
     type: 'title',
@@ -592,17 +647,8 @@ Let's agree the first step before you edit anything.`,
       points: [
         'Give Claude Code the project. Supply the business context the files cannot give it',
         'Run each change yourself. Use what you see to decide what to ask Claude next',
-        'Follow one week from the Friday file through the API to the window',
-        'Module 11 plans a whole project this way, before the building starts',
+        'Keep the rules in the CLI. Let the UI and the MCP tool call it',
       ],
-    },
-  },
-  {
-    type: 'title',
-    content: {
-      title: 'Final exercise: further reading',
-      subtitle: 'further-reading/README.md',
-      icon: 'book-open',
     },
   },
 ];

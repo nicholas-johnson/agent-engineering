@@ -8,6 +8,7 @@
 - Write **characterisation tests** that record what an existing program does before you replace it.
 - Use **Plan mode** to agree what an API should return before Claude implements it.
 - Split a small app into **features** and try the first working version before adding the rest.
+- Keep the rules in a **command-line program**, then give people a UI and the agent an **MCP** tool that both call it.
 - Give Claude a reproducible example when a result is wrong, then check the fix yourself.
 
 ## The core idea
@@ -179,6 +180,26 @@ Choose 7 December, then 14 December. Check that the first week's rows disappear.
 
 Open the window, select 7 December and save `week.csv`. Use the [independent PowerShell check](demo/03_desktop.md#6-show-the-solution) to sum the original Friday rows for that Monday and compare them with the saved file. Check the sum against the screen. Comparing the export with the grid alone would miss a mistake shared by both.
 
+## 4. A tool for the agent
+
+**Demo:** [Connect Claude Code to the Overtime program](demo/04_tool.md)
+
+Week board is for Ruth. Claude is a different caller. If you paste the payroll rules into the chat, Claude can answer one question and then drift the next time the rules change. Give it a **tool** that runs the program you have already tested.
+
+Keep the three pieces apart:
+
+| Piece | Who it is for | What it is allowed to know |
+|-------|---------------|----------------------------|
+| **CLI**, `overtime.py` | The Friday job, the tests, and every other caller | The pay rules |
+| **MCP server** | The agent | The tool's name, when to call it, and the date format |
+| **UI**, Week board | Ruth | How to choose a week and read the rows |
+
+**MCP** is the protocol from Module 3. The server is a small adapter. It starts the CLI, reads the output and returns the requested week. It is not a second payroll program.
+
+> Add an MCP server with one tool, overtime_for_week. It runs overtime.py and returns the rows for a Monday written as yyyy-mm-dd. The description must not include the rates, the 37.5 hours or the holidays. Do not change overtime.py.
+
+After the tests pass, connect the server and start a fresh Claude Code session. Ask what A. Shah earned in the week of 7 December 2026, and require the tool. Compare the tool's rows with that week in `friday.csv`. Then search `server.py` for the rates. A correct tool has no payroll arithmetic in it.
+
 ## When Claude goes off course
 
 If the window shows the wrong total, resist the urge to ask Claude to “fix the total”. You don't yet know where the error starts. Give it a way to reproduce the problem. For example, if the old total remains on screen:
@@ -200,6 +221,7 @@ After the fix, repeat the original steps yourself. Then rerun the wider tests to
 | Replace an existing tool | Which behaviours to preserve in `BEHAVIOUR.md` | Run the same tests on both programs and compare their files. |
 | Extend an API | What callers can rely on in `PLAN.md` | Call the route, check the responses and inspect where the figures came from. |
 | Build an app | The job in `SPEC.md` and the acceptance criteria for each feature | Try each feature, then complete the user's task with real data. |
+| Give the agent a tool | The CLI owns the rules. The tool description says only when to call it | Ask a fresh session a pay question and compare the tool result with `friday.csv`. |
 
 ### Checklist for your next change
 
@@ -210,6 +232,7 @@ After the fix, repeat the original steps yourself. Then rerun the wider tests to
 - [ ] What's the smallest change I can run and review?
 - [ ] Have I checked the diff, new files and tests for unrelated changes?
 - [ ] Have I tried the original example and a case that could prove me wrong?
+- [ ] Do the rules live in one program, with the UI and the agent calling it rather than copying it?
 
 ## Playground
 
