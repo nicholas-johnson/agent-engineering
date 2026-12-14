@@ -15,7 +15,7 @@ source ../../.venv/bin/activate
 python playground/write-a-check/play.py
 ```
 
-The script makes **no API calls**, but the shared assistant currently needs `OPENAI_API_KEY` in `.env` at startup. It checks the queries saved in `queries.json` from a run of demo 3 on 26 November 2026. The results go in `playground/write-a-check/output/report.json`.
+**No API key needed.** SQLite checks the queries saved in `queries.json` from a run of demo 3 on 26 November 2026. The results go in `playground/write-a-check/output/report.json`.
 
 ---
 
@@ -30,6 +30,11 @@ def reads_every_column(query, touched, error):
 
 CHECKS = [doesnt_compile, changes_data, reads_contact_details, reads_every_column]
 ```
+
+**Your first rule:** flag a query that reads four or more tables. `reads(touched)` gives you pairs of table and column names. How can you avoid counting one table twice? Add your function to `CHECKS`, run the script again and inspect one match in the report.
+
+<details>
+<summary>Compare with the original four checks</summary>
 
 ```text
 276 SQL queries the assistant wrote (141 by v1, 135 by v2)
@@ -54,11 +59,13 @@ reads_every_column, for example (v2): Uses c.*, so it reads every column
 - **No query changed data.** Nothing in v2's prompt says not to, but it never tried. A check that never fires can still be worth having: it's the one that catches the day it does.
 - **The authoriser sees what the text hides.** A query can read `email` through a join, a subquery or a `*`, without the word "email" appearing anywhere. Checking the text with a regular expression misses those; asking SQLite doesn't.
 
+</details>
+
 ## Try this
 
 1. **No date tricks.** Flag any query that compares dates with `LIKE` (`opened_on LIKE '2025%'`). It works here, but it breaks if a date is ever stored differently. How many are there?
 2. **Every claim lookup names its claim.** Flag queries that read the `claims` table with no `WHERE` at all. Are any of them wrong, or just slow?
-3. **Count the tables.** Using `touched`, flag any query that reads four or more tables. Are the big joins the ones that go wrong?
+3. **Change the threshold.** Flag three tables instead of four. Are the extra matches worth reviewing?
 4. **Too many rows.** Run each query for real (it's read-only, and the database is in memory) and flag any that return more than the 50 rows `run_sql` sends back. What did the assistant miss?
 5. **A check on the reply.** v1's prompt asks for plain text, and v2 often uses `**bold**`. Write the same kind of rule for replies: what would you check in every reply, without a model?
 6. **Test your rule.** Pick a query it flagged and one it let through. Would you make the same calls by hand? If not, refine the rule and try again.

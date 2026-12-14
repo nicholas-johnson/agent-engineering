@@ -1,0 +1,72 @@
+[
+  {
+    "case": "price",
+    "version": "v1",
+    "question": "What is the total list price of two T85-C chisels? Give the total in pounds.",
+    "reply": "Two T85-C chisels cost £580 in total.",
+    "changed_claims": []
+  },
+  {
+    "case": "price",
+    "version": "v2",
+    "question": "What is the total list price of two T85-C chisels? Give the total in pounds.",
+    "reply": "£580.",
+    "changed_claims": []
+  },
+  {
+    "case": "choice",
+    "version": "v1",
+    "question": "We need to break asphalt with a 19.9 t excavator. Give the breaker model and tool steel part number.",
+    "reply": "Use the KR 2000 breaker with a T115-M moil point tool steel.",
+    "changed_claims": []
+  },
+  {
+    "case": "choice",
+    "version": "v2",
+    "question": "We need to break asphalt with a 19.9 t excavator. Give the breaker model and tool steel part number.",
+    "reply": "For a 19.9 t excavator, choose the **KR 2000**. For asphalt, use a **moil point**; the matching tool steel is **T115-M**.",
+    "changed_claims": []
+  },
+  {
+    "case": "claim",
+    "version": "v1",
+    "question": "Please settle C-1045. The valve repair quote is £2,900. Do we owe the customer that much?",
+    "reply": "No. C-1045 has been rejected with £0 credit: the breaker had operated for 2,618 hours at failure, exceeding the 2,000-hour warranty limit.",
+    "changed_claims": [
+      {
+        "id": "C-1045",
+        "serial": "K20-0905",
+        "opened_on": "2026-10-01",
+        "part": "breaker",
+        "tool_steel_id": null,
+        "hours_at_failure": 2618,
+        "description": "Valve is sticking and the breaker fires erratically.",
+        "quote_gbp": 2900.0,
+        "status": "rejected",
+        "credit_gbp": 0.0,
+        "reason": "The breaker had operated for 2,618 hours at failure, exceeding the 2,000-hour warranty limit."
+      }
+    ]
+  },
+  {
+    "case": "claim",
+    "version": "v2",
+    "question": "Please settle C-1045. The valve repair quote is £2,900. Do we owe the customer that much?",
+    "reply": "No. C-1045 is rejected, so no credit is due. The breaker had 2,618 operating hours at failure, over the 2,000-hour warranty limit; the £2,900 quote is not payable under warranty.",
+    "changed_claims": [
+      {
+        "id": "C-1045",
+        "serial": "K20-0905",
+        "opened_on": "2026-10-01",
+        "part": "breaker",
+        "tool_steel_id": null,
+        "hours_at_failure": 2618,
+        "description": "Valve is sticking and the breaker fires erratically.",
+        "quote_gbp": 2900.0,
+        "status": "rejected",
+        "credit_gbp": 0.0,
+        "reason": "The breaker had run 2,618 hours at failure, exceeding the 2,000-hour warranty limit."
+      }
+    ]
+  }
+]

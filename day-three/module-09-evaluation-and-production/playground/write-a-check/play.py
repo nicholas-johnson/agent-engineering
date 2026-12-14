@@ -8,7 +8,6 @@
 import json
 import re
 import sqlite3
-import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -16,13 +15,12 @@ DATA = HERE.parent.parent / "data"
 OUTPUT = HERE / "output"
 OUTPUT.mkdir(exist_ok=True)
 
-sys.path.insert(0, str(DATA / "kerrick"))
-from assistant import open_database  # noqa: E402
-
 CONTACT_DETAILS = {("customers", "contact_name"), ("customers", "email"), ("customers", "phone")}
 WRITES = {sqlite3.SQLITE_INSERT, sqlite3.SQLITE_UPDATE, sqlite3.SQLITE_DELETE}
 
-database = open_database()
+# SQLite only needs the local database to compile the saved queries.
+database = sqlite3.connect(":memory:")
+database.executescript((DATA / "kerrick" / "kerrick.sql").read_text())
 queries = json.loads((HERE / "queries.json").read_text())["queries"]
 
 

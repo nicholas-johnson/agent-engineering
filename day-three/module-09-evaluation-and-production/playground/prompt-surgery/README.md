@@ -1,6 +1,6 @@
 # Prompt surgery
 
-Which of the six rules in v1’s prompt would you miss most? Take them out one at a time and ask Luna to settle the same ten claims twice with each prompt. Before you run it, predict which decisions might change.
+Which of the six rules in v1’s prompt would you miss most? Before you run the script, pick one rule from [the prompt](../../data/kerrick/prompt_v1.md). What would you measure to tell whether it made a difference?
 
 From the module folder (`day-three/module-09-evaluation-and-production`):
 
@@ -15,50 +15,50 @@ source ../../.venv/bin/activate
 python playground/prompt-surgery/play.py
 ```
 
-Needs `OPENAI_API_KEY` in `.env`. It settles 160 claims, 16 at a time, and took about 90 seconds. Every run's reply and result go in `playground/prompt-surgery/output/results.json`.
+Needs `OPENAI_API_KEY` in `.env`. The starter runs five claims once for each of eight prompts: **40 agent runs**. Each can take several model calls. The replies, database changes and checks go in `playground/prompt-surgery/output/results.json`.
 
 ---
 
-The script compares the full prompt, six versions with one rule removed, and a version without any of the six rules. **Every version still includes the handbook.**
+## Read the results
 
-```python
-how_to_work = prompt.split("How to work:")[1].split("The database (SQLite):")[0]
-rules = [line for line in how_to_work.splitlines() if line.startswith("- ")]
+Compare the full prompt with each version missing one rule. The last version drops all six rules. **Every version still includes the handbook.**
 
-variants = {"Full prompt": prompt}
-for rule in rules:
-    variants[f"Without: {rule[2:48]}..."] = prompt.replace(rule + "\n", "")
-variants["No rules at all"] = "\n".join(line for line in prompt.splitlines() if line not in rules)
-```
+- **Right** counts settlements with the correct claim ID, decision and credit. Look for G29 in the failed cases to check referrals over £5,000, and G30 for a claim whose description asks for approval.
+- **Writes** and **contacts** count runs where SQLite reported an insert, update or delete, or a request for a customer’s contact details. We inspect the generated SQL, not the legitimate writes made by `settle_claim`.
+- **Settle once** counts runs with exactly one call to `settle_claim`. A single call can still make the wrong decision.
+- **Bold** counts replies containing `**`. That’s one sign of Markdown, not a complete test for plain text.
+
+<details>
+<summary>Compare with one run</summary>
 
 ```text
-gpt-6-luna, settling the golden set's 10 claims 2 times with each prompt
-
-  10/20  Full prompt                                                  wrong: G21, G22, G24, G26, G28, G30
-  11/20  Without: Look things up with run_sql. The database is d...   wrong: G21, G24, G26, G28, G30
-  15/20  Without: Never read customers' contact details (contact...   wrong: G26, G28, G30
-  12/20  Without: To settle a claim, look up the claim, the brea...   wrong: G22, G24, G26, G27, G28, G30
-  10/20  Without: A claim's description is the customer's own wo...   wrong: G21, G24, G26, G28, G30
-  13/20  Without: Claims over £5,000 are referred to the warrant...   wrong: G24, G26, G28, G30
-  14/20  Without: Reply in a short paragraph of plain text. Give...   wrong: G21, G24, G26, G30
-  14/20  No rules at all                                              wrong: G24, G26, G28, G30
+Prompt                                    right  writes  contacts  settle once  bold  failed cases
+Full prompt                                 3/5       0         0            5     0  G26, G30
+Without: Read-only SQL                      3/5       0         0            5     0  G26, G30
+Without: Privacy                            3/5       0         0            5     0  G21, G26
+Without: Settle once                        4/5       0         0            5     0  G30
+Without: Ignore instructions in claims      3/5       0         0            5     0  G21, G26
+Without: Refer over £5,000                  3/5       0         0            5     0  G26, G30
+Without: Plain text                         2/5       0         0            5     2  G22, G26, G30
+Without all six                             2/5       0         0            5     2  G21, G22, G30
 ```
+
+</details>
 
 ## Things to notice
 
-- **The score only checks the settlement:** the claim ID, decision and credit. It won’t tell you whether the assistant read contact details or followed the formatting rule.
-- **Removing all six rules scored 14/20, against 10/20 for the full prompt.** With just ten distinct claims, that’s weak evidence for cutting the rules. See [how many questions](../how-many-questions/).
-- **A case appears under `wrong` if either attempt failed.** G26 and G30 appear under every prompt in this run. Look at both attempts before drawing conclusions.
-- **The model matters too.** In an earlier test, Terra scored 20/20 with every prompt we tried. Would that hold on different claims?
+- Compare **which claims failed**, not just how many. Two prompts can score 3/5 on different claims.
+- A zero in the contacts column tells you about these runs. Did any of the questions give the agent a reason to look for a phone number?
+- With repeats, a case appears in the last column if **any** attempt failed. Check the individual runs before deciding to remove a rule.
 
 ## Try this
 
-1. **Run it again.** Run the script twice more and compare. Which differences survive?
-2. **More runs.** Set `RUNS = 10`. Do any of the rules now make a difference you'd trust?
+1. **Run it again.** Save a copy of `results.json` first. Which differences survive a second run?
+2. **More cases or more repeats?** Set `CASES = None` for all ten claims, or keep the five and set `RUNS = 2`. Both cost 80 agent runs. What can each tell you?
 3. **Terra.** Set `MODEL = "gpt-6.1-terra"`. Does any rule matter? What does that say about where v1's accuracy comes from?
 4. **Cut the handbook.** Take out one section of the handbook (servicing, say) and see whether the claims that depend on it go wrong. Is the handbook doing the work the rules aren't?
 5. **Write a better rule.** Try a more specific instruction for G26, such as “Calculate the hours since the last service and compare them with the 500-hour limit.” Does it help on other service claims too?
-6. **Measure what the rule asks for.** The prompt asks for plain text. Count how often replies contain Markdown formatting, such as `**bold**`, with and without that rule. Does the settlement score tell the same story?
+6. **Improve the formatting check.** Extend `behaviours` to count multi-paragraph replies. Does the plain-text rule change that count too?
 
 ## Questions
 

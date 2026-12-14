@@ -280,9 +280,9 @@ Which reply is better, v1's or v2's? The same 30 pairs, asked both ways round:
 Judging cost $0.13 for 120 calls to gpt-6.1-sol
 ```
 
-The judge caught the wrong reason on C-1064 (G24), which the code missed. Its one disagreement is G11, where it held the reply to the reference answer's part number, as strictly as the code did. In an earlier run it agreed on all 60. But asked which of two replies is better, it changed its mind on 9 of the 30 pairs when they were swapped: that's **position bias**, a known weakness of judges that compare. The [judge-bias](playground/judge-bias/) playground shows what happens without the reference answer: agreement falls to 26 of 60.
+The judge caught the wrong reason on C-1064 (G24), which the code missed. Its one disagreement is G11, where it held the reply to the reference answer's part number, as strictly as the code did. In an earlier run it agreed on all 60. But asked which of two replies is better, it changed its mind on 9 of the 30 pairs when they were swapped. The [judge-bias](playground/judge-bias/) playground starts with eight replies. Try grading them with and without an answer key and compare the judge’s reasons.
 
-The labels are the weak point of this section. They were written by one person (Claude, reading each reply against the golden set and the database), and they're waiting for a second reader.
+Claude labelled the replies against the golden set and database. Human review is still pending, so these scores measure agreement with another model.
 
 ### Why this breaks
 
@@ -387,7 +387,7 @@ The running case, C-1042: v1 right 5/5, v2 right 1/5
 | v1 | 100% | 100% | 100% |
 | v2 | 85% | 97% | 67% |
 
-v2 was right at least once on 29 of the 30 questions, but right every time on only 20. On C-1042 it was right once in five: demo 1 happened to see that one. The interval for the difference doesn't include zero, so v1 really is better on these questions, by somewhere between 7 and 25 points. With a gap that wide, 30 questions are enough to tell. A smaller gap would need far more questions: the [how-many-questions](playground/how-many-questions/) playground shows that a five-point difference takes about a thousand.
+v2 was right at least once on 29 of the 30 questions, but right every time on only 20. On C-1042 it was right once in five. The interval for the difference runs from 7 to 25 percentage points in v1’s favour. That’s evidence for a lead on questions like these. The [how-many-questions](playground/how-many-questions/) playground lets you try smaller gaps and see how often the worse assistant wins.
 
 ### Why this breaks
 
@@ -518,7 +518,7 @@ So the gate hands the decision back to the people who set the bar. Finance can a
 
 ## Playground
 
-Seven things to try between exercises: how many questions a test needs, static analysis rules of your own, a day of traces, the prompt taken apart rule by rule, the judge's biases, messy questions, and model-written test sets. See [playground/README.md](playground/README.md).
+Start with [Build your own golden test](playground/build-a-golden-test/). Write graders for three new questions, try them on saved replies from both assistants and find an answer that fools your checks. The [playground](playground/README.md) has eight independent exercises, four of which run offline by default.
 
 ## Further reading and extensions
 

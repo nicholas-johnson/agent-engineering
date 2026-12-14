@@ -24,129 +24,95 @@ export const slides = [
         'Pick **one** thing you’d like to fix. Who would notice the difference?',
         'Use code you’re allowed to share with Claude. Leave out secrets and customer data',
         'Start on a clean branch or a spare copy. Check `git status`',
-        'No project? Join me on **Warm Wake** from Module 7',
+        'No project? Try **Warm Wake** from Module 7 or pair up',
+        'At each check-in, bring a question. You don’t need a finished fix',
       ],
     },
   },
 
   // 1. Get Claude to ask the questions.
   {
-    type: 'description',
-    content: {
-      title: 'Would you give Claude this job?',
-      icon: 'question',
-      description: `“The heating comes on too early. Change the limit from 90 minutes to 30.”
-
-What could Claude get **exactly right** about that request and still get **wrong** for the customer?`,
-    },
-  },
-  {
-    type: 'code',
-    content: {
-      title: 'Demo — Interview me',
-      code: `Customers in small flats say the heating comes on too early.
-Ask me one question at a time. Wait for my answer.
-Find out what should change and what must stay the same.
-Don't suggest a fix yet.`,
-      highlights: [
-        'In the project folder, start `claude`. Use **Shift+Tab** to select **Plan** mode',
-        'Switch to the terminal: `demo/01_warm_wake.md`, part 1',
-      ],
-    },
-  },
-  {
-    type: 'description',
-    content: {
-      title: 'Your turn — Get interviewed',
-      icon: 'rocket',
-      description: `Start Claude Code in **Plan mode**. Describe the problem in one sentence.
-
-“Interview me, one question at a time. Ask for a real example, who it affects and what we must preserve. Play it back to me before you propose anything.”
-
-**Bring back** one question that changed your mind.`,
-    },
-  },
-  {
     type: 'comparison',
     content: {
-      title: 'Check-in — Who loses out?',
+      title: '1. Let Claude interview you',
       left: {
-        label: 'Flat 3B',
+        label: 'Start with a solution',
         items: [
-          'Warm by **07:00**',
-          'Needs 24 minutes. Start at **06:36**',
-          'A 30-minute limit still allows it to start too early',
+          '“Cache the search results.”',
+          'Claude can do that without ever asking why',
+          'What if the slow bit happens before the search?',
         ],
       },
       right: {
-        label: '14 Mill Lane',
+        label: 'Start with the problem',
         items: [
-          'Scheduled for **06:30**',
-          'Already at the 90-minute limit. Keep **05:00**',
-          'A 30-minute limit takes away an hour of heating',
+          '“Customers wait too long for the first result.”',
+          'How long is too long? For which searches?',
+          'How fresh do the results need to be?',
         ],
       },
-    },
-  },
-
-  // 2. Find the relevant code.
-  {
-    type: 'comparison',
-    content: {
-      title: 'What does Claude need to know?',
-      left: {
-        label: 'You know',
-        items: [
-          'What the customer actually reported',
-          'Which result you trust',
-          'Why the limit exists',
-        ],
-      },
-      right: {
-        label: 'Claude can look up',
-        items: [
-          'Where the input comes from',
-          'Which functions decide the result',
-          'What the tests already cover',
-        ],
-      },
-    },
-  },
-  {
-    type: 'code',
-    content: {
-      title: 'Demo — Follow one input',
-      code: `Start with @homes/flat-3b.json.
-Trace the heat-ups through to the time printed on screen.
-Show me the functions in order, with file and line references.
-Which of those functions do our tests call directly?`,
-      highlights: [
-        'Type `@` to point Claude at a file. Stay in **Plan mode**',
-        'Open one of the references together. Does it say what Claude says it says?',
-      ],
     },
   },
   {
     type: 'description',
     content: {
-      title: 'Your turn — Trace one example',
+      title: 'Try it — Get interviewed',
       icon: 'rocket',
-      description: `Give Claude a starting point: a file, a test, a screen or an error message.
+      description: `Run \`claude\` in your project. Use **Shift+Tab** to select **Plan mode**. Describe the symptom in one sentence.
 
-“Follow this example from input to result. Show me where the important decisions happen. Cite the code and flag anything you had to guess. Don’t edit anything.”
+“Ask me one question at a time. Wait for each answer. Find out who’s affected, what success looks like and what must stay the same. Sum it up before suggesting a fix.”
 
-**Bring back** one reference you checked yourself.`,
+**Bring back** a question you hadn’t thought to ask.`,
     },
   },
   {
     type: 'standard',
     content: {
-      title: 'Check-in — Where did you look?',
+      title: 'Q&A — Did the job change?',
+      icon: 'users',
+      points: [
+        'What did you ask for at first? What would you ask for now?',
+        'What did Claude assume that you had to correct?',
+        'Whose answer do you still need before you can make a decision?',
+      ],
+    },
+  },
+
+  // 2. Find the relevant code.
+  {
+    type: 'standard',
+    content: {
+      title: '2. Point to a good example',
+      icon: 'search',
+      points: [
+        'Use `@` to point Claude at the file or test where the problem shows up',
+        'Give it a second example from your project that already works',
+        'Ask where the two paths diverge and which existing code you could reuse',
+        'If it used to work, ask what changed in the Git history of those files',
+      ],
+    },
+  },
+  {
+    type: 'description',
+    content: {
+      title: 'Try it — Follow the code',
+      icon: 'rocket',
+      description: `“Trace this example from input to result. Compare it with a working case in this project. Where do they first differ? Cite files and lines. Flag any guesses. Don’t edit anything.”
+
+No working case? Ask Claude to find the nearest equivalent and explain why it chose it.
+
+**Bring back** one line you checked yourself.`,
+    },
+  },
+  {
+    type: 'standard',
+    content: {
+      title: 'Q&A — Where did you look?',
       icon: 'users',
       points: [
         'What did Claude find that you didn’t know about?',
         'Did it follow the path your example actually takes?',
-        'Warm Wake’s tests supply a heating rate. Who **calculates** it?',
+        'Which example would you point a new colleague at? Why?',
         'If Claude picked the wrong path, what clue would put it back on track?',
       ],
     },
@@ -154,55 +120,40 @@ Which of those functions do our tests call directly?`,
 
   // 3. Separate a plausible explanation from evidence.
   {
-    type: 'description',
+    type: 'standard',
     content: {
-      title: 'Why exactly 90 minutes?',
-      icon: 'search',
-      description: `Perhaps the **limit** is wrong.
-
-Perhaps the time we calculate **before** applying the limit is much too large.
-
-What could we measure to tell the difference?`,
-    },
-  },
-  {
-    type: 'code',
-    content: {
-      title: 'Demo — Test an explanation',
-      code: `python -m unittest
-python -m dormouse homes/flat-3b.json
-python -m dormouse homes/house-14.json`,
-      highlights: [
-        'Run these in a second terminal. Predict both start times first',
-        'Ask Claude: “What units does each function expect? Show me the arithmetic for Flat 3B.”',
+      title: '3. Make the problem smaller',
+      icon: 'scissors',
+      points: [
+        'Can you reproduce it with one request, one file or one row of data?',
+        'Remove one thing at a time. Does the problem still happen?',
+        'Ask Claude for two possible causes and a prediction for each',
+        'For a slow search, time the query and the wait before it starts separately',
       ],
     },
   },
   {
     type: 'description',
     content: {
-      title: 'Your turn — Can you prove it?',
+      title: 'Try it — Test a prediction',
       icon: 'rocket',
-      description: `“Give me two possible causes. What would I see if each were true? Suggest the smallest local check that would tell them apart. Wait for me to run it.”
+      description: `“Help me reduce this to the smallest example that still fails. Give me two possible causes. What would I observe in each case? Suggest one local check that tells them apart.”
 
-Run a check you understand. **Bring back** the result, even if neither explanation fits.
+Refactoring working code? Ask for two small examples: a typical case and an awkward one.
 
-Can’t reproduce it? What’s missing from your example?`,
+Run the check. **Bring back** the prediction and what actually happened.`,
     },
   },
   {
-    type: 'code',
+    type: 'standard',
     content: {
-      title: 'Check-in — Which guess survived?',
-      code: `Flat 3B gained 7.5 degrees in 90 minutes.
-
-learned_rate       7.5 / 90 = 0.0833... degrees per minute
-minutes_to_heat    expects 5 degrees per hour
-
-Time for 2 degrees at 5 degrees per hour: 24 minutes`,
-      highlights: [
-        'The **90-minute limit** hid a mismatch in units',
+      title: 'Q&A — Which guess survived?',
+      icon: 'users',
+      points: [
+        'What could you remove without losing the failure?',
         'What did your check rule out? What’s still a guess?',
+        'Can’t reproduce it? What differs between your setup and the one that fails?',
+        'What would you measure next? Ask the room',
       ],
     },
   },
@@ -211,62 +162,38 @@ Time for 2 degrees at 5 degrees per hour: 24 minutes`,
   {
     type: 'standard',
     content: {
-      title: 'Would you approve the plan?',
+      title: '4. Set limits on the job',
       icon: 'clipboard-list',
       points: [
-        'Which behaviour should change? Which should stay the same?',
-        'What’s the smallest change you could review on its own?',
-        'Which files would surprise you in the diff?',
-        'What would make you reject the fix even if the example works?',
-      ],
-    },
-  },
-  {
-    type: 'code',
-    content: {
-      title: 'Demo — Challenge the plan',
-      code: `We could change the function that produces the rate,
-or the one that uses it. Compare the two.
-
-Check all callers and the path for a home with no history.
-Which change would you choose, and why?
-Give me a plan. Wait for approval.`,
-      highlights: [
-        'Find a case the first suggestion might break',
-        'Ask for a smaller plan if you can’t check each step',
+        'Ask for two approaches, including one that reuses what you have',
+        'Compare what each might break and how easily you could undo it',
+        'Name a **stopping point**: “Ask before changing the public API or adding a package”',
+        'Use `/permissions` to review what Claude can do without asking',
       ],
     },
   },
   {
     type: 'description',
     content: {
-      title: 'Your turn — Cut the scope',
+      title: 'Try it — Cut the scope',
       icon: 'rocket',
-      description: `“Plan the smallest change that meets my goal. Name the files, the first test and the check after each step. What could break elsewhere? What can we leave for another day?”
+      description: `“Compare the smallest fix with one alternative. Check who else calls this code. Recommend one approach, name the files and the first test, then wait for approval.”
 
-Cross out anything you don’t need. **Bring back** one decision you made yourself.`,
+Add your own “stop and ask” condition.
+
+**Bring back** one decision you kept for yourself.`,
     },
   },
   {
-    type: 'comparison',
+    type: 'standard',
     content: {
-      title: 'Check-in — What did you leave out?',
-      left: {
-        label: 'In our fix',
-        items: [
-          'Test a known heat-up rate',
-          'Return the units the caller expects',
-          'Check both homes and the no-history case',
-        ],
-      },
-      right: {
-        label: 'Out of scope',
-        items: [
-          'Change the 90-minute limit',
-          'Add a setting for customers',
-          'Rewrite the heating schedule',
-        ],
-      },
+      title: 'Q&A — What did you leave out?',
+      icon: 'users',
+      points: [
+        'Which option did you choose? Did Claude agree?',
+        'What did Claude want to change that you’d leave alone?',
+        'Where should it stop and ask you? Where are you happy for it to carry on?',
+      ],
     },
   },
 
@@ -274,13 +201,13 @@ Cross out anything you don’t need. **Bring back** one decision you made yourse
   {
     type: 'comparison',
     content: {
-      title: 'What should Claude remember?',
+      title: '5. Decide what Claude should remember',
       left: {
         label: 'Every task: CLAUDE.md',
         items: [
           'How to run the project and tests',
           'Team conventions Claude can’t infer',
-          'Dormouse imports its shared rules with `@AGENTS.md`',
+          'A good example to follow',
         ],
       },
       right: {
@@ -294,26 +221,13 @@ Cross out anything you don’t need. **Bring back** one decision you made yourse
     },
   },
   {
-    type: 'code',
-    content: {
-      title: 'Demo — Start a fresh session',
-      code: `Summarise this job for a colleague in five lines.
-Include the two homes, the evidence, the agreed scope
-and the first test. Flag anything we haven't checked.`,
-      highlights: [
-        'Keep a copy. Open a second `claude` session in the same folder',
-        'Paste the handover. Ask “What would you do first?” before allowing edits',
-      ],
-    },
-  },
-  {
     type: 'description',
     content: {
-      title: 'Your turn — Hand it over',
+      title: 'Try it — Hand it over',
       icon: 'rocket',
       description: `“Write a handover for a fresh session. Separate what we observed from what we suspect. Include the command to reproduce it, the expected result and the first check.”
 
-Read it. Correct it. Try it in a fresh **Plan mode** session.
+Correct it. Paste it into a fresh **Plan mode** session and ask: “What would you do first, and why?”
 
 **Bring back** one thing the new session needed to know.`,
     },
@@ -321,7 +235,7 @@ Read it. Correct it. Try it in a fresh **Plan mode** session.
   {
     type: 'standard',
     content: {
-      title: 'Check-in — Ready to change code?',
+      title: 'Q&A — Ready to change code?',
       icon: 'users',
       points: [
         'What would the new session do first? Is that what you intended?',

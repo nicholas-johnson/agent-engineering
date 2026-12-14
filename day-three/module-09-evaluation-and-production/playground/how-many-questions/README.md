@@ -15,11 +15,11 @@ source ../../.venv/bin/activate
 python playground/how-many-questions/play.py
 ```
 
-Needs nothing: there are no API calls, and it runs in about two seconds. The results go in `playground/how-many-questions/output/results.json`.
+No API key needed. The results go in `playground/how-many-questions/output/results.json`.
 
 ---
 
-Each answer is an independent coin flip, weighted by the assistant’s success rate. The script repeats each test 2,000 times. The last column, “sure of a difference”, counts how often an approximate **95% confidence interval** for the gap excludes zero. It uses a standard error rather than demo 6’s resampling method. The approximation is less reliable for small test sets.
+Each answer is an independent coin flip, weighted by the assistant’s success rate. The script repeats each test 2,000 times. Each time, we pick whichever assistant got more questions right, or record a tie.
 
 ```python
 BETTER = 0.90  # how often the better assistant is really right
@@ -31,19 +31,18 @@ SIZES = [10, 30, 100, 300, 1000]
 The better assistant is right 90% of the time, the worse one 85%.
 Each size of test set is tried 2,000 times.
 
-   questions  picks the better   a tie  picks the worse  sure of a difference
-          10               49%     26%              25%                    9%
-          30               64%     15%              21%                   11%
-         100               82%      5%              13%                   18%
-         300               97%      1%               3%                   46%
-       1,000              100%      0%               0%                   93%
+   questions  picks the better   a tie  picks the worse
+          10               49%     26%              25%
+          30               64%     15%              21%
+         100               82%      5%              13%
+         300               97%      1%               3%
+       1,000              100%      0%               0%
 ```
 
 ## Things to notice
 
 - **With 30 questions**, the size of our golden set, the worse assistant won about one time in five.
-- **Winning and showing a clear difference are separate things.** With 300 questions, the better assistant won 97% of the time, but the interval excluded zero only 46% of the time.
-- **With 1,000 questions**, the interval excluded zero in 93% of these simulations. That’s a result for this particular example, not a minimum test size. For ideas on building larger sets, see [synthetic questions](../synthetic-questions/).
+- **The percentages are rounded.** At 1,000 questions the better assistant won 99.9% of the time. Open the JSON file to see how often it still lost.
 - **Real questions aren't coin flips.** Some are easy for both assistants and some are hard for both. Comparing the same questions (a **paired** comparison, as demo 6 does) takes advantage of that, so real test sets often need fewer questions than this.
 
 ## Try this
@@ -52,7 +51,11 @@ Each size of test set is tried 2,000 times.
 2. **Near the top.** Try `BETTER = 0.99` and `WORSE = 0.97`. Is a two-point gap easier or harder to see near 100%?
 3. **Run each question more than once.** Answer every question three times and use the average. Does it help as much as three times the questions?
 4. **Easy and hard questions.** Give each question a difficulty shared by both assistants. How does that change the last column?
-5. **Find the size.** What’s the smallest test set that detects the five-point gap in at least 80% of trials? The chance of detecting a real difference is called the test’s **power**.
+5. **Choose a budget.** What’s the smallest test set you’d trust if you could afford to pick the worse assistant at most once in twenty trials? How will you handle ties?
+
+### Optional: a win or a clear lead?
+
+Open `output/results.json` and compare `picks the better` with `interval excludes zero`. At 300 questions the better assistant won 97% of the trials, but only 46% showed a clear gap in either direction. The latter measure uses an approximate 95% interval based on the standard error of the paired differences. It can be unreliable with small samples.
 
 ## Questions
 

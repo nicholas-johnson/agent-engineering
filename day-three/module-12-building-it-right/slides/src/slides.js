@@ -22,7 +22,7 @@ export const slides = [
       icon: 'users',
       points: [
         'Tell us what you’re fixing in one sentence',
-        'What should we be able to see **before** and **after**?',
+        'What should be different **after** the fix?',
         'What’s the one thing you don’t want Claude to change?',
         'Still investigating? What could someone here help you rule out?',
       ],
@@ -31,63 +31,50 @@ export const slides = [
 
   // 1. Make the failure visible.
   {
-    type: 'description',
-    content: {
-      title: '“All 16 tests pass.”',
-      icon: 'question',
-      description: `They do. Flat 3B’s heating still comes on at **05:30**.
-
-If Claude ran those same tests after a fix, what would that tell us?
-
-What test would have caught the bug yesterday?`,
-    },
-  },
-  {
-    type: 'code',
-    content: {
-      title: 'Demo — Ask for the test only',
-      code: `Add one regression test for learned_rate.
-A gain of 2.5 degrees in 30 minutes means 5 degrees an hour.
-Use the existing test style. Run the test and show me
-the failure. Stop. Don't change the application yet.`,
-      highlights: [
-        'Continue the Warm Wake demo, part 2. Leave **Plan mode** and review each edit',
-        'A **regression test** catches this bug if it comes back',
-      ],
-    },
-  },
-  {
-    type: 'description',
-    content: {
-      title: 'Your turn — Catch your bug',
-      icon: 'rocket',
-      description: `“Write the smallest test that reproduces my example. Use the project’s existing test tools. Run it, show me expected and actual results, then stop. Leave the application alone.”
-
-No test suite? Repeat a command or a short user journey and record what happens.
-
-**Bring back** the failure you want to fix.`,
-    },
-  },
-  {
     type: 'comparison',
     content: {
-      title: 'Check-in — Did it fail for the right reason?',
+      title: '1. Choose the right test',
       left: {
-        label: 'Useful failure',
+        label: 'Fixing a bug?',
         items: [
-          'The test reached `learned_rate`',
-          'Expected **5**, got **0.0833…**',
-          'We can explain the difference',
+          'Write down the result you expect before asking Claude',
+          'A **regression test** should fail on the old code and pass after the fix',
+          'Keep it to catch the bug if it returns',
         ],
       },
       right: {
-        label: 'What if it didn’t?',
+        label: 'Refactoring?',
         items: [
-          'Import failed? Fix the test setup first',
-          'Already passes? Check the input and the assertion',
-          'Did a mock replace the very code we need to run?',
+          'Run a few representative inputs through the existing code',
+          'Check that the answers are worth keeping',
+          'A **characterisation test** records behaviour that must stay the same',
         ],
       },
+    },
+  },
+  {
+    type: 'description',
+    content: {
+      title: 'Try it — Ask for the test only',
+      icon: 'rocket',
+      description: `Leave **Plan mode** when you’re ready to review edits.
+
+“Use our existing tools to write one test for this behaviour. Run it. Show me the expected and actual results. Stop before changing the application.”
+
+No test suite? Record a repeatable command or user journey. **Bring back** the result.`,
+    },
+  },
+  {
+    type: 'standard',
+    content: {
+      title: 'Q&A — What does your test prove?',
+      icon: 'users',
+      points: [
+        'Did the result match your prediction? If it failed, did it reach the code you care about?',
+        'Could the bug still be there even if this test passes?',
+        'Did Claude replace the interesting part with a mock?',
+        'Which behaviour would you deliberately choose **not** to preserve?',
+      ],
     },
   },
 
@@ -95,107 +82,58 @@ No test suite? Repeat a command or a short user journey and record what happens.
   {
     type: 'standard',
     content: {
-      title: 'What can Claude check without you?',
+      title: '2. Keep one example back',
       icon: 'refresh-cw',
       points: [
-        'A **focused test** tells it quickly whether the change worked',
-        'The **wider suite** checks for damage elsewhere',
-        'Use the project’s existing lint and type checks. Note failures that were there before',
-        'You decide whether the original problem is solved',
-      ],
-    },
-  },
-  {
-    type: 'code',
-    content: {
-      title: 'Demo — Make one change',
-      code: `Make the rate test pass. Keep the test and the limit intact.
-Run the Warm Wake tests, then the full suite.
-Run both saved homes. Show the commands and results.
-If another change seems necessary, stop and explain why.`,
-      highlights: [
-        'Watch the edit. What is Claude asking permission to do?',
-        'Predict the two start times before reading the output',
+        'Give Claude the rule and one example. Keep a second example to check yourself',
+        'For search, try a different query or change the data and repeat the same query',
+        'Record which tests, lint or type checks already fail before the edit',
+        'Give Claude a quick test to run as it works, then ask for the wider checks',
       ],
     },
   },
   {
     type: 'description',
     content: {
-      title: 'Your turn — Make the fix',
+      title: 'Try it — Make one change',
       icon: 'rocket',
-      description: `“Implement the first agreed change only. Keep the test intact. Run our focused check, then the wider checks we agreed. Show what ran, what failed and what you couldn’t check. Don’t commit.”
+      description: `“Make the first agreed change only. Keep the test intact. Run the focused check, then the wider checks. Show the commands, results and anything you couldn’t verify. Don’t commit.”
 
-Run your original example yourself. **Bring back** a before and after, or the first thing that still fails.`,
-    },
-  },
-  {
-    type: 'comparison',
-    content: {
-      title: 'Check-in — Would you accept it?',
-      left: {
-        label: 'Flat 3B',
-        items: [
-          'Before: **05:30**',
-          'Required: **06:36**',
-          'Does the original example now work?',
-        ],
-      },
-      right: {
-        label: '14 Mill Lane',
-        items: [
-          'Before: **05:00**',
-          'Required: **05:00**',
-          'What did you check that should stay the same?',
-        ],
-      },
-    },
-  },
-
-  // 3. Recover when an approach fails.
-  {
-    type: 'description',
-    content: {
-      title: 'Claude’s on its third attempt',
-      icon: 'alert-triangle',
-      description: `It’s edited the same function twice. The test still fails. It wants to try again.
-
-Press **Esc** to interrupt. Ask: “What new evidence would make a third attempt different?”
-
-If nothing’s changed, what would you do instead?`,
+Run your second example yourself. **Bring back** the result you expected and the one you got.`,
     },
   },
   {
     type: 'standard',
     content: {
-      title: 'Keep the context or start again?',
-      icon: 'brain',
+      title: 'Q&A — Would you accept it?',
+      icon: 'users',
       points: [
-        '**Long but useful?** `/compact` summarises the conversation. Say what to keep',
-        '**Wrong approach?** Save the facts, then `/clear` for a fresh conversation. File edits remain',
-        '**Wrong edit?** `/rewind` lets you review checkpoints. Shell changes may remain',
-        'Check `git status` and the diff before continuing',
+        'Did the fix work on the example you kept back?',
+        'What did Claude actually run? What did it leave for you?',
+        'Which failures are new? How can you tell?',
+        'What evidence would you want before putting this in front of a user?',
       ],
     },
   },
+
+  // 3. Recover when an approach fails.
   {
-    type: 'code',
+    type: 'standard',
     content: {
-      title: 'Demo — Get a second opinion',
-      code: `Someone suggests reducing the limit to 30 minutes.
-Don't edit anything. Find a case where that looks like
-an improvement but still gives the wrong result.
-What check would settle it?`,
-      highlights: [
-        'Open a fresh **Plan mode** session. Give it the ticket, not the earlier explanation',
-        'Keep the working fix. Test the alternative on paper',
+      title: '3. Break the loop',
+      icon: 'brain',
+      points: [
+        '**Same fix twice?** Press Esc. Ask what new evidence would justify another attempt',
+        '**Long but useful?** `/compact` summarises the conversation. Say what to keep',
+        '**Wrong approach?** Save the facts, then `/clear` for a fresh conversation. File edits remain',
+        '**Wrong edit?** `/rewind` shows checkpoints. Check the diff afterwards: shell changes may remain',
       ],
     },
   },
   {
     type: 'description',
     content: {
-      title: 'Your turn — Change the question',
+      title: 'Try it — Change the question',
       icon: 'rocket',
       description: `**Stuck?** “Here’s the failure and what we’ve tried. Which assumption haven’t we checked? Suggest one observation, not another edit.”
 
@@ -207,7 +145,7 @@ What check would settle it?`,
   {
     type: 'standard',
     content: {
-      title: 'Check-in — What broke the loop?',
+      title: 'Q&A — What broke the loop?',
       icon: 'users',
       points: [
         'What did you stop Claude doing?',
@@ -222,62 +160,45 @@ What check would settle it?`,
   {
     type: 'comparison',
     content: {
-      title: 'Could the tests pass for the wrong reason?',
+      title: '4. Give the reviewer a different job',
       left: {
-        label: 'Read the test',
+        label: 'You read the diff',
         items: [
-          'Did the expected answer change?',
+          'Check `git status` and `git diff HEAD`. Open new files too',
           'Was an assertion removed or a test skipped?',
-          'Does it call the real code?',
+          'Does the fix handle the general case or just the test input?',
         ],
       },
       right: {
-        label: 'Read the fix',
+        label: 'Claude looks for a counterexample',
         items: [
-          'Does it special-case the example?',
-          'Does it hide a failure and return a default?',
-          'What else changed, and why?',
+          'Use a separate **subagent** or a fresh session',
+          'Give it the original goal and the changes, without the builder’s explanation',
+          'Ask for one way the fix could still be wrong',
         ],
       },
-    },
-  },
-  {
-    type: 'code',
-    content: {
-      title: 'Demo — Give a reviewer a job',
-      code: `Use a separate subagent to review the uncommitted changes.
-Give it the ticket and the diff. Ask it to check the units,
-the 90-minute cap and homes with no history.
-For each concern, give a file, a line and a way to test it.
-Report only. Don't make edits.`,
-      highlights: [
-        'A **subagent** works in its own context. Give it a question the builder might have missed',
-        'Check its strongest claim against the code',
-      ],
     },
   },
   {
     type: 'description',
     content: {
-      title: 'Your turn — Review the diff',
+      title: 'Try it — Review the diff',
       icon: 'rocket',
-      description: `Read the changes yourself first. Include new files. Then ask a subagent or a fresh Claude session:
+      description: `“Review the changes against this goal. Look for a weakened test, a missed case or an unrelated edit. For each concern, give me a file, a line and a way to check it. If you find nothing, say so. Don’t edit anything.”
 
-“Review this change against my original goal. Look for a weakened test, a missed case or an unrelated edit. Show evidence. Don’t fix anything.”
-
-**Bring back** one finding you accepted or challenged, and why.`,
+Check the strongest claim yourself. No findings? Try a case the reviewer missed. **Bring back** your verdict and why.`,
     },
   },
   {
     type: 'standard',
     content: {
-      title: 'Check-in — Who was right?',
+      title: 'Q&A — Who was right?',
       icon: 'users',
       points: [
         'What did you notice that the reviewer missed?',
         'Did Claude raise a concern that didn’t stand up? How did you check?',
-        'For a home with **no history**, the default is already in degrees per hour',
-        'Where could a conversion accidentally change that default?',
+        'What did you decide to keep, change or throw away?',
+        'What would you still want a colleague to review?',
       ],
     },
   },
@@ -286,7 +207,7 @@ Report only. Don't make edits.`,
   {
     type: 'three-way',
     content: {
-      title: 'What have you told Claude three times?',
+      title: '5. What have you told Claude three times?',
       columns: [
         {
           label: 'A fact',
@@ -302,7 +223,7 @@ Report only. Don't make edits.`,
         {
           label: 'A requirement',
           items: [
-            '“Never break the time limit.”',
+            '“Never return stale results.”',
             'Write a test. A **hook** can run it locally; require it in CI',
           ],
         },
@@ -310,23 +231,9 @@ Report only. Don't make edits.`,
     },
   },
   {
-    type: 'code',
-    content: {
-      title: 'Demo — What should we keep?',
-      code: `Read CLAUDE.md and the files it imports.
-Which instruction already covers running the tests?
-Which mistake today belongs in a test instead?
-Suggest one improvement. Don't change anything.`,
-      highlights: [
-        'Dormouse already has a test command and a test for the limit',
-        'What does the new rate test do that a reminder couldn’t?',
-      ],
-    },
-  },
-  {
     type: 'description',
     content: {
-      title: 'Your turn — Save one useful thing',
+      title: 'Try it — Save one useful thing',
       icon: 'rocket',
       description: `“What did I have to correct during this task? Suggest one change that would help next time. Check what the project already has before suggesting anything new.”
 
@@ -338,13 +245,14 @@ Keep one useful test, instruction or reusable prompt. Try it on a different exam
   {
     type: 'standard',
     content: {
-      title: 'Show and tell',
+      title: 'Q&A — What will you use tomorrow?',
       icon: 'party-popper',
       points: [
-        'Show us the problem and what happens now',
+        'What did you set out to fix? What happens now?',
         'What evidence convinced you? What’s still unverified?',
         'Where did you overrule Claude?',
-        'What will you ask differently next time?',
+        'Which prompt, test or habit would you recommend to the room?',
+        'What questions are still open?',
       ],
     },
   },

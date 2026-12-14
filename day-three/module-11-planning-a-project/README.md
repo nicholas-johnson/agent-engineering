@@ -4,14 +4,14 @@
 
 ## Workshop
 
-Run `pnpm slides:11` from the course root. The [Warm Wake run sheet](demo/01_warm_wake.md) covers the live demonstrations in both modules and gives you a project to use if you can't bring your own. You don't need the Corbel projects or a folder of planning documents.
+Run `pnpm slides:11` from the course root. Each check-in has three slides: **technique**, **Try it**, **Q&A**. Talk through the idea, leave the prompt up while people work, then take questions. Pick the questions that fit the room. Nobody needs to present their code.
 
-Use a clean branch or a separate copy of a project you're allowed to use with Claude Code. Use local examples without secrets or customer data. Start `claude` in the project folder and select **Plan mode** with Shift+Tab. Watch the demonstration, try the technique on your code, then bring a question or a result back to the group.
+Use a clean branch or a separate copy of a project you're allowed to use with Claude Code. Use local examples without secrets or customer data. If you can't bring your own code, pair up or use [Warm Wake](demo/01_warm_wake.md). Start `claude` in the project folder and select **Plan mode** with Shift+Tab.
 
 1. **Get interviewed.** Describe the symptom. Ask Claude to question you one thing at a time. Find an example that should change and another that mustn't.
-2. **Trace the example.** Point Claude at a file with `@`. Ask for the path through the code, then open a reference and check it yourself.
-3. **Test an explanation.** Ask for two possible causes and a check that would distinguish them. Run it yourself. If you can't reproduce the problem, record what's missing.
-4. **Challenge the plan.** Decide which files and behaviours are in scope. Ask what could break elsewhere. Agree the first test before approving any edits.
+2. **Point to a good example.** Use `@` to compare the failing path with a working one. Check Claude's references. If the behaviour changed recently, ask which commits touched those lines.
+3. **Make the problem smaller.** Remove one input at a time until you have the smallest example that still fails. Ask for two possible causes and a check that would distinguish them. Predict the result, then run it.
+4. **Set limits.** Compare two approaches. Decide what Claude can change and where it should stop and ask. Review `/permissions` separately: a request in a prompt isn't a permission setting.
 5. **Hand it over.** Try a fresh session with just the evidence, the scope and the next step. Keep stable project instructions in `CLAUDE.md`; leave the details of this bug in the handover.
 
 **Bring to Module 12:** the original example, the expected result, something that must keep working and the first check. If you're still stuck, bring one explanation you've ruled out and the question you're trying to answer.

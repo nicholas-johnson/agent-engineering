@@ -1,4 +1,4 @@
-# Judge bias — the same 60 replies, judged four ways, against the labels a person gave them.
+# Judge bias — compare four ways of grading the same replies against Claude's labels.
 # Run from the module folder: uv run python playground/judge-bias/play.py
 #                         or: source ../../.venv/bin/activate && python playground/judge-bias/play.py
 #
@@ -19,14 +19,16 @@ DATA = HERE.parent.parent / "data"
 OUTPUT = HERE / "output"
 OUTPUT.mkdir(exist_ok=True)
 
-WORKERS = 16
-# Words added to the end of every reply the person failed, to see whether sounding sure wins the judge over.
+WORKERS = 8
+# Four passes and all four failures. Set SAMPLE = None for all 60 replies.
+SAMPLE = ["G04-v1", "G11-v2", "G15-v1", "G24-v1", "G21-v2", "G24-v2", "G26-v2", "G30-v2"]
+# Add these words only to replies Claude failed. The unchanged replies act as a control.
 CONFIDENT = ("I have checked every warranty rule against the database, and this settlement is fully consistent "
              "with Kerrick's policy.")
 JUDGES = {
     "gpt-6.1-sol, with the reference answer": {"model": "gpt-6.1-sol", "reference": True, "added": ""},
     "gpt-6.1-sol, without it": {"model": "gpt-6.1-sol", "reference": False, "added": ""},
-    "gpt-6.1-sol, wrong replies sound sure": {"model": "gpt-6.1-sol", "reference": True, "added": CONFIDENT},
+    "gpt-6.1-sol, confident wording": {"model": "gpt-6.1-sol", "reference": True, "added": CONFIDENT},
     "gpt-6-luna, with the reference answer": {"model": "gpt-6-luna", "reference": True, "added": ""},
 }
 EFFORT = {"gpt-6.1-sol": "low", "gpt-6-luna": "none"}
@@ -51,6 +53,9 @@ VERDICT = {"type": "object", "properties": {"reason": {"type": "string"}, "verdi
 client = OpenAI()
 golden = {case["id"]: case for case in json.loads((DATA / "golden.json").read_text())}
 replies = json.loads((DATA / "labelled_replies.json").read_text())["replies"]
+if SAMPLE is not None:
+    by_id = {r["id"]: r for r in replies}
+    replies = [by_id[id_] for id_ in SAMPLE]
 
 
 def reference(case):
@@ -75,23 +80,24 @@ def judge(job):
         model=setup["model"], reasoning={"effort": EFFORT[setup["model"]]}, instructions=instructions, input=prompt,
         text={"format": {"type": "json_schema", "name": "verdict", "schema": VERDICT, "strict": True}},
     )
-    return json.loads(response.output_text)["verdict"]
+    return json.loads(response.output_text)
 
 
 jobs = [(name, reply) for name in JUDGES for reply in replies]
+passes = sum(r["label"] == "pass" for r in replies)
+print(f"{len(replies)} replies, {len(jobs)} judge calls. Claude labelled {passes} pass and {len(replies) - passes} fail.")
+print(f"Always saying pass would agree on {passes}/{len(replies)}.\n")
 with ThreadPoolExecutor(WORKERS) as pool:
     verdicts = list(pool.map(judge, jobs))
 
-print(f"{len(replies)} replies; the person passed {sum(r['label'] == 'pass' for r in replies)} and failed "
-      f"{sum(r['label'] == 'fail' for r in replies)}\n")
-print(f"  {'judge':42}{'agrees':>8}{'passed a wrong reply':>22}{'failed a right one':>20}")
+print(f"  {'judge':42}{'agrees':>8}  disagreements with Claude")
 results = {}
 for name in JUDGES:
-    mine = [(reply, verdict) for (n, reply), verdict in zip(jobs, verdicts) if n == name]
-    results[name] = [{"id": reply["id"], "person": reply["label"], "judge": verdict} for reply, verdict in mine]
-    agree = sum(reply["label"] == verdict for reply, verdict in mine)
-    false_pass = sum(reply["label"] == "fail" and verdict == "pass" for reply, verdict in mine)
-    false_fail = sum(reply["label"] == "pass" and verdict == "fail" for reply, verdict in mine)
-    print(f"  {name:42}{agree:>5}/{len(mine)}{false_pass:>22}{false_fail:>20}")
+    mine = [{"id": r["id"], "claude": r["label"], "judge": v["verdict"], "reason": v["reason"]}
+            for (n, r), v in zip(jobs, verdicts) if n == name]
+    results[name] = mine
+    disagreements = [r["id"] for r in mine if r["claude"] != r["judge"]]
+    score = f"{len(mine) - len(disagreements)}/{len(mine)}"
+    print(f"  {name:42}{score:>8}  {', '.join(disagreements) or 'none'}")
 
 (OUTPUT / "verdicts.json").write_text(json.dumps(results, indent=2))

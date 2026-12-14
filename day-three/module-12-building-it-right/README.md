@@ -4,15 +4,15 @@
 
 ## Workshop
 
-Run `pnpm slides:12` from the course root. The live demonstration continues in [Warm Wake, part 2](../module-11-planning-a-project/demo/01_warm_wake.md#part-2--getting-better-results). Keep the same working copy. If you missed Module 11, the run sheet includes a short handover.
+Run `pnpm slides:12` from the course root. Keep working on the same code. Each round is a short conversation about a technique, time to try it and a Q&A. Bring a result or a question, even if you're stuck. If you need a project, [Warm Wake](../module-11-planning-a-project/demo/01_warm_wake.md) includes a short handover.
 
-1. **Catch the bug.** Leave Plan mode when you're ready to approve edits. Ask for one test and no fix. Look for the failure you predicted. Without a test suite, record a repeatable command or user journey instead.
-2. **Make one change.** Have Claude run the focused check, then the project's wider checks. Run the original example yourself and check the behaviour you wanted to preserve.
+1. **Choose the right test.** Leave Plan mode when you're ready to approve edits. For a bug, ask for a failing regression test. For a refactor, record the behaviour you want to preserve in a passing characterisation test. Without a test suite, record a repeatable command or user journey instead.
+2. **Keep one example back.** Record existing failures before changing the application. Have Claude make one change and run the focused check, then the wider checks. Try a second example yourself that Claude hasn't seen.
 3. **Get unstuck.** Interrupt a repeated attempt with Esc. Ask for a new observation. Use `/compact` to summarise useful context or save the facts and use `/clear` for a fresh conversation. Neither undoes file edits. Check `git status` and the diff before deciding what to keep.
-4. **Review the diff.** Inspect new files as well as tracked changes. Ask a separate subagent or session to challenge the fix against your original goal. Verify its concerns before asking for more edits.
+4. **Review the diff.** Inspect new files as well as tracked changes. Give a separate subagent or session the original goal and the changes without the builder's explanation. Ask for a counterexample. Verify any concerns before asking for more edits.
 5. **Keep one improvement.** A fact might belong in `CLAUDE.md`, a repeated procedure in a skill, a required behaviour in a test. Try it on another example.
 
-**Show and tell:** demonstrate the before and after. What did you overrule? What's still uncertain? If the bug isn't fixed, show the best evidence you have and ask the room what they'd try next.
+**Closing Q&A:** What changed? Where did you overrule Claude? What will you use tomorrow? If the bug isn't fixed, describe what you've ruled out and ask the room what they'd try next.
 
 Claude Code reference: [Checkpoints](https://code.claude.com/docs/en/checkpointing) · [Subagents](https://code.claude.com/docs/en/sub-agents) · [Skills](https://code.claude.com/docs/en/skills) · [Hooks](https://code.claude.com/docs/en/hooks).
 

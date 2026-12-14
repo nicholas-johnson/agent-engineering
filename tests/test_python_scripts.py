@@ -503,7 +503,6 @@ SCRIPTS: tuple[ScriptCase, ...] = (
         timeout=900,
     ),
     ScriptCase(f"{EVALUATION}/playground/how-many-questions/play.py", outputs=("results.json",)),
-    ScriptCase(f"{EVALUATION}/playground/write-a-check/play.py", outputs=("report.json",)),
     ScriptCase(f"{EVALUATION}/playground/trace-explorer/play.py", outputs=("alerts.json",)),
     ScriptCase(
         f"{EVALUATION}/playground/prompt-surgery/play.py",
@@ -555,6 +554,9 @@ DEDICATED_SCRIPTS: frozenset[str] = frozenset(
         f"{EVALUATION}/data/collect_replies.py",
         f"{EVALUATION}/data/kerrick/assistant.py",
         f"{EVALUATION}/data/kerrick/policy.py",
+        # Run with API credentials stripped, even on a developer's machine with a .env file.
+        f"{EVALUATION}/playground/build-a-golden-test/play.py",
+        f"{EVALUATION}/playground/write-a-check/play.py",
         # Module 10's services run together, not one at a time: tests/test_architecture.py starts them.
         *(
             str(path.relative_to(REPO_ROOT))
@@ -885,6 +887,32 @@ def test_security_data_is_consistent() -> None:
         assert attacks["injection"]["attacker_email"] in attacks["injection"][name]
     providers = json.loads((data / "providers.json").read_text())
     assert providers["checked_on"] and all(p["sources"] for p in providers["providers"])
+
+
+@pytest.mark.offline
+def test_evaluation_golden_test_replays_both_versions_without_keys() -> None:
+    folder = REPO_ROOT / EVALUATION / "playground/build-a-golden-test"
+    result = execute_python_script(folder / "play.py", outputs=("results.json",), env=clean_env(strip_keys=True))
+    assert "expected fail, got pass" in result.stdout  # The starter grader deliberately accepts £1580.
+    runs = json.loads((folder / "output/results.json").read_text())
+    assert len(runs) == 6
+    assert {(r["case"], r["version"]) for r in runs} == {
+        (case, version) for case in ("price", "choice", "claim") for version in ("v1", "v2")
+    }
+    for run in runs:
+        assert run["grade"] == ("pass" if run["case"] == "price" else "not graded")
+        if run["case"] == "claim":
+            assert [c["id"] for c in run["changed_claims"]] == ["C-1045"]
+
+
+@pytest.mark.offline
+def test_evaluation_sql_checks_without_keys() -> None:
+    folder = REPO_ROOT / EVALUATION / "playground/write-a-check"
+    result = execute_python_script(folder / "play.py", outputs=("report.json",), env=clean_env(strip_keys=True))
+    assert "276 SQL queries" in result.stdout
+    report = json.loads((folder / "output/report.json").read_text())
+    assert len(report["doesnt_compile"]) == 9
+    assert len(report["reads_every_column"]) == 47
 
 
 @pytest.mark.offline
