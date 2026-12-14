@@ -1,46 +1,53 @@
 # Bench list
 
-Build a new app. The only thing in this folder is the instruction.
+> **Packing bench:** “When I come back from a break, I want to see what's still waiting to go in the box. I also need to undo a tick if I make a mistake.”
 
-A packing bench works one order at a time. The window shows the lines to pack, each with a quantity. Ticking a line records that it is in the box. A count says how many lines are still open. When the last line is ticked, the order is done. There is no stock system behind it, no barcode, and no second screen for a supervisor.
+**Build · 45–60 minutes · Claude Code and a UI toolkit of your choice.** Start with a real order and a paragraph, not a finished application. A local browser page with a file picker is enough.
 
-**Build it in:** Cursor. **Time:** an afternoon.
+## Start with a paper order
 
-## Start in Plan mode
+From the module folder, [make a working copy](../README.md#start-with-a-clean-project) of `REQUEST.md` and `order.csv`:
 
-```bash
-mkdir ~/bench-list && cd ~/bench-list && git init -q
+```sh
+node playground/start.mjs bench-list
+cd ~/fenwick-labs/bench-list
+claude --permission-mode plan
 ```
 
-`REQUEST.md`:
+Read the request. Cross off the first line on paper. How many lines remain? How many items? Decide which number the packer needs.
 
-> One window for a packing bench. It shows one order: a list of lines, each with a name and a quantity. Ticking a line marks that quantity packed. The window says how many lines are still open. When none are open, it says the order is done. One order at a time. No barcodes, no stock system, no second screen.
+## Give Claude the brief
 
-Then:
+> Read REQUEST.md and order.csv. We're building one window for a packer, starting from scratch. Walk me through packing this order. What should I decide before you write code? Suggest the smallest thing I could try at the bench.
 
-> Read REQUEST.md. Write SPEC.md. One window, the features by name, and a list of what the app refuses. Plan only.
+Agree the toolkit, how the file is loaded and what happens after a mistake. Ask Claude to save `SPEC.md` once edits are allowed. Describe separate checks for loading the order, ticking and undoing a line, and showing progress.
 
-If the plan contains a barcode or a login, send it back.
+> Build just enough to load order.csv and display it. Show the line number, product and quantity in file order. Give me the run command and stop so I can check it.
 
-## Then build
+Open the window. Compare every line to the file. Once that works, ask Claude to add ticking, undo, the remaining count and completion message. Ask it to test the transitions, then run the app yourself.
 
-Feature files: show the lines, tick a line, the count of what is left. Shell first. One chat each, after the shell is merged.
+## Check it yourself
 
-The test: an order of three lines, tick two, the count is 1, tick the last, the window says the order is done.
+1. Tick line 30 before line 10. Only 30 should be ticked. Two lines remain.
+2. Tick 20, then 10. Watch the count reach zero and the completion message appear.
+3. Untick 20. One line remains and the completion message disappears.
+4. Close and reopen the app with [a different order](checks/second-order.csv). Load it with the picker or use it as `order.csv` in the copy. Check the displayed order, then tick just line 17. Three lines must remain.
 
-## Watch for
+If the result differs, give Claude the exact order and clicks. Ask for a test that fails before the fix and passes afterwards. Replay **both** orders.
 
-- **A barcode**, offered as a help. The request refused it.
-- **Quantity treated as a tick.** Packing 2 of a line that asks for 6 is not the same as ticking the line. The spec has to say which you are building. This brief is a tick per line.
-- **The next order.** "One order at a time" is not "a database of every order". Loading a different list is a later feature. Leave it out until the test above is green.
+<details>
+<summary>Hint if a tick changes more than one line</summary>
+
+What identifies a line? Product names can repeat. On the second order, even the combination of product and quantity repeats.
+</details>
 
 ## Try this
 
-1. Put the order's number at the top of the window. The tick test still passes.
-2. Untick a line. The count goes back up. The "order is done" line goes away.
-3. Start a second order only by replacing the list, from a file the bench drops in. No browser of past orders.
-4. Ask an agent to add barcodes anyway, in a fresh chat that has not read `SPEC.md`. Then open `SPEC.md` and undo whatever the spec refused.
-5. Write the three features as Jira stories with the file pasted into the description, and build the count from its ticket alone.
+1. Make every action possible with the keyboard.
+2. Add an option to show only open lines. Can the packer still undo a tick?
+3. Agree what should happen for a file containing only a header.
+4. Warn before loading another order while one is unfinished.
+5. Ask how partial quantities would change the spec. Rewrite the checks before building that change.
 
 ## Questions
 

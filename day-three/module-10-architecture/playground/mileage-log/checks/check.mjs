@@ -20,7 +20,10 @@ for (const [file, findings] of [
     const input = join(dir, 'log.csv');
     const source = readFileSync(new URL(file, import.meta.url));
     writeFileSync(input, source);
-    const run = spawnSync(command, [...args, input], { encoding: 'utf8', timeout: 15000 });
+    const run = spawnSync(command, [...args, input], {
+      encoding: 'utf8',
+      timeout: 15000,
+    });
     if (run.error) throw run.error;
     assert.equal(run.status, findings.length ? 1 : 0, run.stderr);
     assert.deepEqual(run.stdout.replace(/\r?\n$/, '').split(/\r?\n/), [

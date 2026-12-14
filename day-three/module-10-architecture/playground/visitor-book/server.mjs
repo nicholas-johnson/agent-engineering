@@ -2,7 +2,9 @@
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 
-const visits = JSON.parse(readFileSync(new URL('./visits.json', import.meta.url), 'utf8'));
+const visits = JSON.parse(
+  readFileSync(new URL('./visits.json', import.meta.url), 'utf8'),
+);
 
 function send(response, status, body) {
   response.writeHead(status, { 'Content-Type': 'application/json' });

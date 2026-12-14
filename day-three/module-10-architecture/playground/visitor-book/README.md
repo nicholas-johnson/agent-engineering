@@ -1,51 +1,66 @@
-# Visitor book
+# Visitor book: who was here?
 
-Build a new app. Nothing is in this folder on purpose: the work is to spec it, then make it.
+> **Reception:** “I can download every visit. What I need is the list of visitors who were in the building when the shift changed. Can you give me that without breaking the download?”
 
-Reception wants one window. A visitor gives their name and who they are here to see. The window shows who is still in the building, and a visitor can be signed out. There is no account for the receptionist to log in to, no second screen, and nowhere to store a photo.
+**Extend · 30–45 minutes · Claude Code and Node.js 22.12+.** This is a working HTTP API. No packages or database are required.
 
-**Build it in:** Cursor. **Time:** an afternoon.
+## Run the starting project
 
-## Start in Plan mode
+From the module folder, [make a working copy](../README.md#start-with-a-clean-project) of `server.mjs` and `visits.json`:
 
-```bash
-mkdir ~/visitor-book && cd ~/visitor-book && git init -q
+```sh
+node playground/start.mjs visitor-book
+cd ~/fenwick-labs/visitor-book
+node server.mjs
 ```
 
-Put this in `REQUEST.md`:
+Open [GET /visits](http://127.0.0.1:5081/visits). On paper, list the visit IDs you think belong on reception's report at 09:30 UTC on 7 December 2026. Which decisions did you have to make?
 
-> Reception wants a visitor book on one window. Signing in records the visitor's name, who they are here to see, and the time. The window lists who has not been signed out. Signing out records the time and takes them off the list of people still in. No accounts, no photos, no second screen.
+## Give Claude the request
 
-Then:
+Stop the server with Ctrl+C. Start `claude --permission-mode plan` in the copy.
 
-> Read REQUEST.md. Write SPEC.md: who it is for, what the one window shows, and what it refuses. Name the features as separate files you have not written yet. Plan only.
+> Read server.mjs and visits.json. Reception wants to know who was in the building at a time they supply. Keep the existing download working. What would you ask reception before adding a route? Propose a plan. Don't implement it yet.
 
-Read the spec. Take out anything the request did not ask for.
+Compare the proposal with your decisions. Then give Claude the answers below. These are the rules reception agreed with the team writing the independent checks.
 
-## Then build
+- `GET /present?at=2026-12-07T09:30:00Z` takes a real UTC timestamp in `YYYY-MM-DDTHH:MM:SSZ` format.
+- Include a visit from its exact sign-in time until, but **not including**, its sign-out time. A missing sign-out means the visit is still open.
+- Return **200** and complete matching records in file order, or `[]` if nobody was there. Keep separate visits separate.
+- Missing or invalid time: **400** and a JSON object with a non-empty `error` message. Keep `GET /visits` unchanged.
 
-One feature file per thing the window does: sign in, the list of who is here, sign out. Build the empty window first. Then one chat per feature.
+Approve the plan, enable edits and continue in the same conversation:
 
-A test through the window, at the end: sign in two people, sign one out, and the list shows the other, with the times.
+> Save the agreement to PLAN.md. Implement the new route and run your own tests, including a boundary case. Don't edit visits.json. Show me how to call the route myself.
 
-## Watch for
+## Check it yourself
 
-- **Accounts.** A login for the receptionist is a different product.
-- **A database, described as if it were obvious.** A file next to the program is enough for an afternoon.
-- **The spec and the window disagreeing.** The list on the screen is the spec you actually built.
+Restart `node server.mjs` in the copy. Check [the shift change](http://127.0.0.1:5081/present?at=2026-12-07T09:30:00Z) against your list. Change the time by one second in each direction. Then, from the **original module folder** in a separate terminal:
+
+```sh
+node --test playground/visitor-book/checks/check.mjs
+```
+
+The checks make real HTTP requests and compare the results with the untouched course records. If one fails, give Claude the request, expected result and response. Restart the server after each edit. Finish by showing both URLs working.
+
+<details>
+<summary>Hint if the shift change looks wrong</summary>
+
+Trace each visit as a separate interval. At 09:00 two visitors share a name. At 09:30 one visit ends exactly when another starts. A test for “no sign-out” alone won't reconstruct the past.
+</details>
 
 ## Try this
 
-1. Add the company the visitor is from. One field. The sign-out test still passes.
-2. Refuse a sign-in with a blank name, and show why, on the same window.
-3. Print today's page: who came, who they saw, in and out. One button.
-4. Ask for a second screen "for the person being visited". Read what the spec said, and delete it if the spec refused it.
-5. Write the three feature files as Jira stories, description pasted, and build one of them from the ticket alone.
+1. Write a test for a visit that spans midnight.
+2. Add an optional host filter. Repeat the original checks with no filter.
+3. Add a headcount route that uses the same definition of present.
+4. Agree how to handle a sign-out before a sign-in.
+5. Let reception supply a time with an explicit offset. Test two ways to describe the same instant.
 
 ## Questions
 
 For discussion. There are no right answers.
 
-- The book records who was in the building. Who, outside reception, should be allowed to read that list?
-- An afternoon app becomes the book they use on Monday. What would you want true of it before that, that a demo does not need?
-- If the agent adds accounts "so it is realistic", who is being realistic: reception, or the agent?
+- Which question did Claude ask that changed your plan?
+- What could a forgotten sign-out do to a headcount?
+- Would a historical report need all the fields the download contains?

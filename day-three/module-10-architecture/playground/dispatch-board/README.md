@@ -1,57 +1,61 @@
 # Dispatch board
 
-A loading door, as a small Electron window. Three bays. A rust-coloured button that clears the first bay still marked loading.
+> **Loading supervisor:** “A lorry sometimes has to wait for paperwork. I need to put its bay on hold without stopping everyone else. A held bay must never show as clear.”
 
-The challenge is two changes, and no more until those two are done: the colour of the button, and one feature of what the button does. Electron 45.7.0, checked with `npm view electron version` on 13 December 2026.
+**Extend · 30–45 minutes · Claude Code, Node.js 22.12+, npm and a desktop.** Make a small change you can inspect in one glance, then add a new state to a working Electron app.
 
-**Needs:** Node.js. The first `npm install` downloads Electron.
+## Run the existing board
 
-Copy it out before you change it:
+From the module folder, [copy the project](../README.md#start-with-a-clean-project). The starter includes the HTML, CSS, both JavaScript files and the two npm manifests. `npm ci` downloads Electron.
 
-```bash
-cp -R playground/dispatch-board ~/dispatch-board && cd ~/dispatch-board && git init -q && git add . && git commit -qm "The loading door"
-npm install
+```sh
+node playground/start.mjs dispatch-board
+cd ~/fenwick-labs/dispatch-board
+npm ci
 npm start
 ```
 
-From the module folder, the install and the start are the same, inside `playground/dispatch-board`.
+Click **Mark next bay clear** three times. Record the states and status after each click. Close the window and run `claude` in the same folder.
 
-## What it shows
+## Give Claude two separate changes
 
-Bay 1 and Bay 3 start as `loading`. Bay 2 starts as `clear`. The status line says `Next clear: Bay 1`. The button's background is `#b45309`, set in `styles.css`. The first click sets Bay 1 to `clear` and the status moves to Bay 3. The second click clears Bay 3, and the status says `All bays are clear`. A further click changes nothing.
+> Read the board. Explain what “next” means and show me which file controls the button colour. Don't edit yet.
 
-The window is the feature. There is no menu, no second screen, and no save.
+Ask Claude to change only the button background to dark blue. Read the diff, run `npm start` and repeat the clicks. Commit just that change. Then give Claude the supervisor's request.
 
-## Example
+> Propose a plan before editing. How should hold, release and clear interact? Which files need to change? What must the status say when no lorry can move? Ask me about any missing rule.
 
-| Click | Bays | Status |
-|-------|------|--------|
-| Before any click | Bay 1 loading, Bay 2 clear, Bay 3 loading | Next clear: Bay 1 |
-| First | Bay 1 clear, Bay 2 clear, Bay 3 loading | Next clear: Bay 3 |
-| Second | all clear | All bays are clear |
+Agree that only loading bays can go on hold. Release returns a bay to loading in its original position. Clear still takes the first eligible bay. Keep the single window and in-memory data. Ask Claude to save `PLAN.md`, implement it and run tests. Review the changes before relaunching.
 
-## Things to notice
+## Check it yourself
 
-- The colour is one property in `styles.css`. The behaviour is the loop in `renderer.js`.
-- "Next" means the first loading bay in the list, not the next bay along. Bay 2 is skipped because it is already clear.
-- `main.js` only opens the window. A change to the button does not belong there.
+1. With no holds, replay your original three clicks. The sequence must match.
+2. Restart. Hold Bay 1, then clear the next bay. Bay 3 should clear. Bay 1 must still say **held**. Bay 2 was already clear.
+3. Click clear again if possible. Nothing should change. The board must not claim all bays are clear.
+4. Release Bay 1. It should be next. Clear it and check the final status.
+5. Restart and hold both loading bays. Release Bay 3, then Bay 1. Which one is next?
+
+<details>
+<summary>Hint if the status and button disagree</summary>
+
+Find the two places in `renderer.js` that decide which bay is next. Is “no eligible bay” still the same as “all clear”? Does either change require editing the Electron window setup?
+</details>
 
 ## Try this
 
-1. Change the button from `#b45309` to a colour you would actually put on a loading door. Leave the bays alone.
-2. Change the feature: clicking a bay clears that bay, and the button goes away. The status still tells the truth.
-3. Add a one-line note on a bay, edited in the window. Clearing a bay does not wipe the note.
-4. Ask an agent, in Plan mode, to do item 2. Read the plan for files it does not need to touch.
-5. Ask it again, this time with no plan, and "make the board more useful". Diff that against item 2.
-6. Two chats at once: one for the colour, one for the note. They should not both edit `renderer.js`.
+1. Display a reason for each hold.
+2. Show the number of held bays alongside the status.
+3. Make hold and release usable with the keyboard.
+4. Add a fourth bay without changing any selection logic.
+5. Let the supervisor undo the most recent clear. Decide what happens to later holds.
 
 ## Questions
 
 For discussion. There are no right answers.
 
-- The colour is a one-line change and the click is the product. Which of the two would you let an agent ship while you were in another file?
-- "Next" skips Bay 2. If the door staff think "next" means Bay 2, whose meaning is the program allowed to keep?
-- Item 5 tends to add a login, a database, or a second screen. What did you have to delete, and why was it the confident part?
+- Should releasing a hold restore the original position or join the back of the queue?
+- What could the team misunderstand if colour were the only indication of a hold?
+- Which part of the change needed the most review, and why?
 
 ## Further reading
 

@@ -1,4 +1,28 @@
-# Module 11 — Planning a Project
+# Module 11 — Working with Claude Code
+
+> How do I get Claude to do the right thing? Bring one problem from your own code. Use Claude Code to clarify the goal, trace a real example, test an explanation and agree a small change. In [Module 12](../module-12-building-it-right/) you'll make the change and check it.
+
+## Workshop
+
+Run `pnpm slides:11` from the course root. The [Warm Wake run sheet](demo/01_warm_wake.md) covers the live demonstrations in both modules and gives you a project to use if you can't bring your own. You don't need the Corbel projects or a folder of planning documents.
+
+Use a clean branch or a separate copy of a project you're allowed to use with Claude Code. Use local examples without secrets or customer data. Start `claude` in the project folder and select **Plan mode** with Shift+Tab. Watch the demonstration, try the technique on your code, then bring a question or a result back to the group.
+
+1. **Get interviewed.** Describe the symptom. Ask Claude to question you one thing at a time. Find an example that should change and another that mustn't.
+2. **Trace the example.** Point Claude at a file with `@`. Ask for the path through the code, then open a reference and check it yourself.
+3. **Test an explanation.** Ask for two possible causes and a check that would distinguish them. Run it yourself. If you can't reproduce the problem, record what's missing.
+4. **Challenge the plan.** Decide which files and behaviours are in scope. Ask what could break elsewhere. Agree the first test before approving any edits.
+5. **Hand it over.** Try a fresh session with just the evidence, the scope and the next step. Keep stable project instructions in `CLAUDE.md`; leave the details of this bug in the handover.
+
+**Bring to Module 12:** the original example, the expected result, something that must keep working and the first check. If you're still stuck, bring one explanation you've ruled out and the question you're trying to answer.
+
+Claude Code reference: [Best practices](https://code.claude.com/docs/en/best-practices) · [Project instructions](https://code.claude.com/docs/en/memory).
+
+---
+
+# Optional project exercise — Planning a Project
+
+The rest of this page is a separate, longer exercise in planning new software. The original Cursor run sheets and worked example are here for reference. They are not prerequisites for either workshop.
 
 > Corbel Test Systems, a made-up company that makes card-testing software, has three projects on its list: an **issue finder** that searches Jira and Zendesk by meaning, a refactor of **CT**, an old card transaction tester, into C#, and an **environment checker** for the files in each release. Each has two parts: the software, and MCP tools to inspect or drive it, perhaps with an agent. With a coding agent, typing the code is the quick part; building the wrong thing is the slow part. So before anything is built, we plan, in a folder of Markdown files that an agent helps write and the business decides. First, **what kind of thing** each project is: only the issue finder needs a model in the software itself. Then a one-page **brief**, written by having the agent interview us. **Research**: the data we have, the search we already have (in the worked example, it puts the bug with the fix 13th of 28), the APIs, and what we could buy. **UX**: who uses it, where, and how, including the model, which reads nothing but the tools' names and descriptions; and a clickable mock-up. **Features**, one file each, with acceptance criteria written as tests waiting to be run. **Technology**: each decision, its options and why. And **the plan**: small steps, the first one end to end, each with a check, and an `AGENTS.md` for the agent that builds it. Module 12 comes back to the projects to make sure what's built is right.
 
@@ -226,9 +250,3 @@ The [playground](playground/) has more to try with a plan: measure how much a to
 ## Further reading and extensions
 
 [`further-reading/README.md`](further-reading/README.md): papers on asking clarifying questions and planning before code, books on story mapping, usability and specification by example, where Given / When / Then and decision records came from, and extensions from a linter for the planning folder to building the issue finder to step 4.
-
-## Slides
-
-```bash
-pnpm slides:11
-```

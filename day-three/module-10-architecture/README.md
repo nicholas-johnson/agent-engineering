@@ -84,7 +84,7 @@ pnpm slides:10
 
 ## Playground
 
-`playground/README.md`. A PHP 4.4 script, a classic ASP page and a jQuery 1.7 page to upgrade or replatform, a small Electron window whose button you change, and three briefs that contain only the instructions for a new app.
+The [seven Claude Code exercises](playground/README.md) cover three legacy upgrades, two extensions to working projects and two new builds. Try [Night trunks](playground/late-runs/) in a browser, add a route to the [Visitor book API](playground/visitor-book/) or build a [command-line mileage audit](playground/mileage-log/). Each starts from its own files and has checks you can run independently of Claude.
 
 ## Further reading
 

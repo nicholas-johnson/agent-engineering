@@ -1,4 +1,26 @@
-# Module 12 — Building It Right
+# Module 12 — Getting Better Results
+
+> How do I know Claude's done it right? Carry on with your own code from [Module 11](../module-11-planning-a-project/). Make one small change, check what happened and keep one improvement to the way you work.
+
+## Workshop
+
+Run `pnpm slides:12` from the course root. The live demonstration continues in [Warm Wake, part 2](../module-11-planning-a-project/demo/01_warm_wake.md#part-2--getting-better-results). Keep the same working copy. If you missed Module 11, the run sheet includes a short handover.
+
+1. **Catch the bug.** Leave Plan mode when you're ready to approve edits. Ask for one test and no fix. Look for the failure you predicted. Without a test suite, record a repeatable command or user journey instead.
+2. **Make one change.** Have Claude run the focused check, then the project's wider checks. Run the original example yourself and check the behaviour you wanted to preserve.
+3. **Get unstuck.** Interrupt a repeated attempt with Esc. Ask for a new observation. Use `/compact` to summarise useful context or save the facts and use `/clear` for a fresh conversation. Neither undoes file edits. Check `git status` and the diff before deciding what to keep.
+4. **Review the diff.** Inspect new files as well as tracked changes. Ask a separate subagent or session to challenge the fix against your original goal. Verify its concerns before asking for more edits.
+5. **Keep one improvement.** A fact might belong in `CLAUDE.md`, a repeated procedure in a skill, a required behaviour in a test. Try it on another example.
+
+**Show and tell:** demonstrate the before and after. What did you overrule? What's still uncertain? If the bug isn't fixed, show the best evidence you have and ask the room what they'd try next.
+
+Claude Code reference: [Checkpoints](https://code.claude.com/docs/en/checkpointing) · [Subagents](https://code.claude.com/docs/en/sub-agents) · [Skills](https://code.claude.com/docs/en/skills) · [Hooks](https://code.claude.com/docs/en/hooks).
+
+---
+
+# Optional reference — Building It Right
+
+The material below accompanies Module 11's optional Corbel projects. It uses Cursor examples and goes further into testing, MCP tools, static analysis, dependencies and CI. You don't need to set up any of these tools for the workshop.
 
 > Delegates carry on with the piece of work they picked and planned in Module 11: the issue finder, CT or the environment checker, the software or its MCP tools. This module is tips, each followed by something to try on your own project. An agent writes code fast and says it works, whether or not it does; what it says is a claim, and a check that ran is evidence. So: turn each **acceptance criterion** into a test, written first and seen to fail, with a different kind of test for each project. Test the **MCP tools** without a model, and the **agent** on a golden set, several times. Switch on a **formatter, linter and type checker** from day one, because the agent reads their errors and fixes them itself. Check every **package** it adds, and keep **secrets** out of the code. Put the commands and the definition of done in `AGENTS.md`, but anything a check can enforce belongs in a check: **rules ask; hooks and CI make sure**. Run the same checks in a **pipeline** that nothing merges past. Work in **small steps**, a new chat for each, and read the diff, not the summary. It ends with the common problems, each with its fix, and a show and tell.
 
@@ -22,9 +44,7 @@ And how it feels to work with one is a poor guide. In METR's 2025 study, sixteen
 
 The answer isn't to trust it less and read every line. It's to give it **checks it can run itself**: tests from the acceptance criteria, a linter, a type checker, a golden set. An agent that can run the checks fixes its own mistakes before you see them, and the ones it can't fix show up red. Each tip in this module is a check, or a habit that makes checking easy.
 
-## How this module works
-
-There are no demos and no data. Delegates work on their own Module 11 project, in Cursor. Each section is a few tips on slides, then a **Try it on yours** slide with a prompt to paste into a new chat in **Agent** mode. The prompts are written to work on any of the three projects.
+## About the examples
 
 Facts about products were checked on 2 December 2026. By then **Cursor had been renamed Grok Build**, after SpaceX bought it, and its documentation had moved to docs.grok.com. Its settings still live in `.cursor/`, and the features this module uses (rules, hooks, Plan and Debug modes, the browser, checkpoints, Bugbot) are all in its documentation. This module calls it Cursor, as the client does. [4]
 
@@ -323,9 +343,3 @@ Checked on 2 December 2026.
 32. Grok Build (formerly Cursor), *Browser*: https://docs.grok.com/build/agents-window/agent/tools/browser
 
 **Couldn't check:** the date Cursor was renamed Grok Build, Bugbot's current price per review (the $1.00 to $1.50 is Cursor's May 2026 average), the full DORA report (the finding is from Google's announcement), and whether pytest-recording records the `openai` package's calls (VCR.py's documentation says it supports the library the package now uses, but we didn't run it).
-
-## Slides
-
-```bash
-pnpm slides:12
-```

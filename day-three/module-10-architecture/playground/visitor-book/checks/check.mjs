@@ -3,11 +3,17 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-const original = JSON.parse(readFileSync(new URL('../visits.json', import.meta.url), 'utf8'));
+const original = JSON.parse(
+  readFileSync(new URL('../visits.json', import.meta.url), 'utf8'),
+);
 
 async function get(path, status) {
   const response = await fetch(`http://127.0.0.1:5081${path}`);
-  assert.equal(response.status, status, `${path}: expected ${status}, got ${response.status}`);
+  assert.equal(
+    response.status,
+    status,
+    `${path}: expected ${status}, got ${response.status}`,
+  );
   assert.match(response.headers.get('content-type') ?? '', /^application\/json\b/i);
   return response.json();
 }
@@ -26,11 +32,18 @@ for (const [at, ids] of [
 ]) {
   test(`present at ${at}`, async () => {
     const rows = await get(`/present?at=${at}`, 200);
-    assert.deepEqual(rows, ids.map((id) => original.find((visit) => visit.id === id)));
+    assert.deepEqual(
+      rows,
+      ids.map((id) => original.find((visit) => visit.id === id)),
+    );
   });
 }
 
-for (const path of ['/present', '/present?at=tomorrow', '/present?at=2026-02-30T09:00:00Z']) {
+for (const path of [
+  '/present',
+  '/present?at=tomorrow',
+  '/present?at=2026-02-30T09:00:00Z',
+]) {
   test(`bad request: ${path}`, async () => {
     const body = await get(path, 400);
     assert.equal(typeof body.error, 'string');

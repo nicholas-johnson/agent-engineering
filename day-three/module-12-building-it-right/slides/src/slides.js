@@ -10,405 +10,233 @@ export const slides = [
   {
     type: 'title',
     content: {
-      title: 'Module 12 — Building It Right',
-      subtitle: 'Checks the agent can’t talk its way past',
-      icon: 'shield',
+      title: 'Module 12 — Getting Better Results',
+      subtitle: 'How do I know Claude’s done it right?',
+      icon: 'check-square',
     },
   },
   {
     type: 'standard',
     content: {
-      title: 'Carry on',
-      icon: 'wrench',
-      points: [
-        'The same project, and the same piece you picked in Module 11',
-        'Short tips, then back to building',
-        'Each tip ends with something to try on **yours**',
-      ],
-    },
-  },
-  {
-    type: 'standard',
-    content: {
-      title: 'Check in',
+      title: 'Check-in — Where are you?',
       icon: 'users',
       points: [
-        'How far has your project got?',
-        'What did the agent get wrong?',
-        'What did it get right that surprised you?',
-        'Where are you stuck?',
+        'Tell us what you’re fixing in one sentence',
+        'What should we be able to see **before** and **after**?',
+        'What’s the one thing you don’t want Claude to change?',
+        'Still investigating? What could someone here help you rule out?',
       ],
-    },
-  },
-  {
-    type: 'standard',
-    content: {
-      title: '“Done. All tests pass.”',
-      icon: 'alert-triangle',
-      points: [
-        'An agent writes fast and **sounds sure**, whether or not it works',
-        'What it says is a **claim**. A check that ran is **evidence**',
-        'Give it checks it can run itself, and it fixes its own mistakes',
-        'Every tip today is a check, or a habit that makes checking easy',
-      ],
-    },
-  },
-  {
-    type: 'standard',
-    content: {
-      title: 'Feeling fast',
-      icon: 'timer',
-      points: [
-        'Sixteen experienced developers, 246 tasks in their own open-source projects',
-        'They expected AI to make them **24% faster**, and afterwards believed it had made them **20% faster**',
-        'Measured: **19% slower**',
-        'Tools have improved since. The lesson hasn’t: how it feels isn’t a measurement, and neither is the agent’s summary',
-      ],
-      credit:
-        'Becker, Rush, Barnes and Rein (2025). “Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity.” METR. arXiv:2507.09089',
     },
   },
 
-  // ---- Section 1: Tests from your features ----
+  // 1. Make the failure visible.
   {
-    type: 'title',
+    type: 'description',
     content: {
-      title: '1. Tests from your features',
-      subtitle: 'Each acceptance criterion becomes a test',
-      icon: 'test-tube',
+      title: '“All 16 tests pass.”',
+      icon: 'question',
+      description: `They do. Flat 3B’s heating still comes on at **05:30**.
+
+If Claude ran those same tests after a fix, what would that tell us?
+
+What test would have caught the bug yesterday?`,
     },
   },
   {
     type: 'code',
     content: {
-      title: 'A criterion is a test',
-      code: `# Given "tap payments time out since the upgrade",
-# when I search with it, then CTS-1187 is in the top five.
-def test_tap_payments_finds_the_contactless_bug():
-    results = search("tap payments time out since the upgrade")
-    assert "CTS-1187" in [r.id for r in results[:5]]`,
+      title: 'Demo — Ask for the test only',
+      code: `Add one regression test for learned_rate.
+A gain of 2.5 degrees in 30 minutes means 5 degrees an hour.
+Use the existing test style. Run the test and show me
+the failure. Stop. Don't change the application yet.`,
       highlights: [
-        'From the worked example’s `features/find-similar-tickets.md`',
-        'Named after what it checks, so a failure says what broke',
-      ],
-    },
-  },
-  {
-    type: 'standard',
-    content: {
-      title: 'Tests first',
-      icon: 'check-square',
-      points: [
-        'Have the agent write the tests first, run them, and show you they **fail**',
-        'Commit them. Then: “Make these pass. Don’t change the tests.”',
-        'Any change to a test now shows in the diff, where you’ll see it',
-        'A test you’ve never seen fail hasn’t been shown to check anything',
-      ],
-    },
-  },
-  {
-    type: 'three-way',
-    content: {
-      title: 'A test for each project',
-      columns: [
-        {
-          label: 'Issue finder',
-          items: [
-            'A **golden set**: new tickets, and what each should find',
-            'A score with a pass mark, not pass or fail (Module 9)',
-          ],
-        },
-        {
-          label: 'CT',
-          items: [
-            '**Characterisation tests**: the same inputs through the old and the new',
-            'Record the old outputs once; the C# must match them',
-            'Snapshot tests do the recording: Verify, in .NET',
-          ],
-        },
-        {
-          label: 'Environment checker',
-          items: [
-            '**Fixture folders**: one complete release, and others each wrong in one way',
-            'A missing applet, an old test plan, an extra file',
-          ],
-        },
-      ],
-    },
-  },
-  {
-    type: 'standard',
-    content: {
-      title: 'Testing the tests',
-      icon: 'flask',
-      points: [
-        '**Property-based tests**: state a rule, and a library tries hundreds of inputs (Hypothesis; FsCheck or CsCheck)',
-        '*Any folder with every file on the checklist passes the check*',
-        '**Mutation testing** breaks your code on purpose, and a test should fail. If none does, nothing checks that line (mutmut, Stryker.NET)',
-        'Agents write tests that pass easily. These find the ones that check nothing',
-      ],
-    },
-  },
-  {
-    type: 'standard',
-    content: {
-      title: 'And the page',
-      icon: 'globe',
-      points: [
-        '**End-to-end tests** with Playwright, for the main journeys in `UX.md`',
-        'Only a few: they’re slow, and break when the page changes',
-        'Cursor’s browser lets the agent open its own page and look',
+        'Continue the Warm Wake demo, part 2. Leave **Plan mode** and review each edit',
+        'A **regression test** catches this bug if it comes back',
       ],
     },
   },
   {
     type: 'description',
     content: {
-      title: 'Try it on yours',
+      title: 'Your turn — Catch your bug',
       icon: 'rocket',
-      description: `A new chat, in **Agent** mode:
+      description: `“Write the smallest test that reproduces my example. Use the project’s existing test tools. Run it, show me expected and actual results, then stop. Leave the application alone.”
 
-*“Read PLAN.md and the feature files for the next step. Write one test for each acceptance criterion, named after it, with the criterion as a comment. Run them and show me they fail. Don’t write the feature yet.”*`,
-    },
-  },
+No test suite? Repeat a command or a short user journey and record what happens.
 
-  // ---- Section 2: The tools and the agent ----
-  {
-    type: 'title',
-    content: {
-      title: '2. The tools and the agent',
-      subtitle: 'Part two needs checks too',
-      icon: 'plug',
-    },
-  },
-  {
-    type: 'standard',
-    content: {
-      title: 'Test the tools without a model',
-      icon: 'plug',
-      points: [
-        'Call each tool from a test: no model, no cost, the same answer every time',
-        'Check the names, descriptions and inputs too: they’re all the model reads',
-        'Call it wrongly on purpose: the error should say what to do instead',
-        'Try them by hand first with the **MCP Inspector**',
-      ],
-    },
-  },
-  {
-    type: 'code',
-    content: {
-      title: 'A tool test',
-      code: `async def test_search_tickets_finds_the_bug():
-    async with Client(server) as client:
-        result = await client.call_tool(
-            "search_tickets",
-            {"text": "tap payments time out since the upgrade"},
-        )
-        assert "CTS-1187" in result.content[0].text`,
-      highlights: [
-        'From `features/tool-search-tickets.md`',
-        'The same kind of client Cursor uses, inside a test',
-      ],
-    },
-  },
-  {
-    type: 'standard',
-    content: {
-      title: 'Test the agent as in Module 9',
-      icon: 'bot',
-      points: [
-        'A golden set of jobs: new tickets, release folders, CT test plans',
-        'Run each several times and count **pass^k**: right every time',
-        'Check what it **did**, from its log: which tools, how many calls, nothing written',
-        'Write tools wait for a person’s yes (Module 8), and a test checks it asks',
-      ],
-    },
-  },
-  {
-    type: 'description',
-    content: {
-      title: 'Try it on yours',
-      icon: 'rocket',
-      description: `*“Write tests that start our MCP server, list its tools, and call each one with the example in its feature file. Then call each one with a bad input, and check the error says what to do instead.”*`,
-    },
-  },
-
-  // ---- Section 3: Static analysis ----
-  {
-    type: 'title',
-    content: {
-      title: '3. Static analysis',
-      subtitle: 'Checks that read the code without running it',
-      icon: 'search',
-    },
-  },
-  {
-    type: 'three-way',
-    content: {
-      title: 'Three checks, both languages',
-      columns: [
-        {
-          label: 'Format',
-          items: [
-            'Python: `ruff format`',
-            'C#: `dotnet format`',
-            'Diffs show changes in meaning, not layout',
-          ],
-        },
-        {
-          label: 'Lint',
-          items: [
-            'Python: `ruff check`',
-            'C#: the .NET analyzers',
-            'Mistakes with a known shape: unused code, swallowed errors',
-          ],
-        },
-        {
-          label: 'Types',
-          items: [
-            'Python: ty, pyright or mypy',
-            'C#: nullable reference types',
-            'The invented attribute and the forgotten None, before it runs',
-          ],
-        },
-      ],
-    },
-  },
-  {
-    type: 'code',
-    content: {
-      title: 'Strict from day one',
-      code: `# pyproject.toml
-[tool.ruff.lint]
-select = ["E", "F", "B", "BLE", "UP", "I"]
-
-[tool.pyright]
-typeCheckingMode = "strict"
-
-<!-- the .csproj file -->
-<Nullable>enable</Nullable>
-<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-<AnalysisLevel>latest-recommended</AnalysisLevel>
-<EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>`,
-      highlights: [
-        'Python above, C# below: the settings live in the project, not in your editor',
-        'Warnings as errors, so the agent can’t leave them for later',
-      ],
-    },
-  },
-  {
-    type: 'standard',
-    content: {
-      title: 'More so with an agent',
-      icon: 'zap',
-      points: [
-        'The agent reads the errors and fixes them, without you',
-        'Turn it on now: switched on later, it’s 500 warnings nobody fixes',
-        '**Architecture tests**: the page mustn’t reach into the database (import-linter; ArchUnitNET)',
-        '**If a rule can be a lint, make it a lint.** A line in `AGENTS.md` is only a request',
-      ],
-    },
-  },
-  {
-    type: 'description',
-    content: {
-      title: 'Try it on yours',
-      icon: 'rocket',
-      description: `*“Set up a formatter, a linter and a type checker for this project, strict, with the settings in the project file. Run them, and fix what they find in small commits, one kind of problem at a time. Add the commands to AGENTS.md.”*`,
-    },
-  },
-
-  // ---- Section 4: Dependencies and secrets ----
-  {
-    type: 'title',
-    content: {
-      title: '4. Dependencies and secrets',
-      subtitle: 'What it adds without asking',
-      icon: 'package',
-    },
-  },
-  {
-    type: 'standard',
-    content: {
-      title: 'Packages that don’t exist',
-      icon: 'alert-triangle',
-      points: [
-        'Code from 16 models named 2.2 million packages: **19.7%** didn’t exist',
-        'About 5% from commercial models, 22% from open ones',
-        'The same invented names come back: 43% turned up in all ten runs of a prompt',
-        'So attackers register them, with malware inside: **slopsquatting**',
-      ],
-      credit:
-        'Spracklen et al. (2025). “We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs.” USENIX Security 2025. arXiv:2406.10279',
-    },
-  },
-  {
-    type: 'standard',
-    content: {
-      title: 'Lock it down',
-      icon: 'lock',
-      points: [
-        'Commit the lock file: `uv.lock`, `packages.lock.json`',
-        'Check for known vulnerabilities: `pip-audit`; in .NET, NuGet Audit runs on every restore',
-        'In `AGENTS.md`: “Ask before adding a dependency”',
-        'Before you agree: does it exist, who maintains it, do we need it?',
-      ],
-    },
-  },
-  {
-    type: 'standard',
-    content: {
-      title: 'Secrets and security',
-      icon: 'key',
-      points: [
-        'Keys in `.env`, and `.env` in `.gitignore`',
-        'A secret scanner before each commit, and again in CI: gitleaks, or its successor Betterleaks',
-        'Push protection on the repository: GitHub or Azure DevOps, $19 a committer a month on private repos',
-        'Security scanning, such as CodeQL: AI-written code still had a flaw in **38%** of Veracode’s tests',
-      ],
-      credit:
-        'Veracode (October 2026). GenAI code security update: average pass rate 62% across 18 models',
-    },
-  },
-  {
-    type: 'description',
-    content: {
-      title: 'Try it on yours',
-      icon: 'rocket',
-      description: `*“List every dependency in this project: what we use it for, who maintains it, its licence, and whether the lock file pins it. Flag any we could do without.”*`,
-    },
-  },
-
-  // ---- Section 5: Rules for the agent ----
-  {
-    type: 'title',
-    content: {
-      title: '5. Rules for the agent',
-      subtitle: 'What to tell it, and what to check instead',
-      icon: 'book-open',
+**Bring back** the failure you want to fix.`,
     },
   },
   {
     type: 'comparison',
     content: {
-      title: 'AGENTS.md and Cursor rules',
+      title: 'Check-in — Did it fail for the right reason?',
       left: {
-        label: 'Put in',
+        label: 'Useful failure',
         items: [
-          'The commands: tests, lint, types, run',
-          'What **done** means',
-          'What to read first, and where the plan is',
-          'What it can’t guess: “Ask before adding a dependency”',
-          'Mistakes it has made here before',
+          'The test reached `learned_rate`',
+          'Expected **5**, got **0.0833…**',
+          'We can explain the difference',
         ],
       },
       right: {
-        label: 'Leave out',
+        label: 'What if it didn’t?',
         items: [
-          'Anything a formatter or linter enforces',
-          'What’s true of every project: “write clean code”',
-          'Long explanations: point to the file instead',
-          'Secrets',
+          'Import failed? Fix the test setup first',
+          'Already passes? Check the input and the assertion',
+          'Did a mock replace the very code we need to run?',
+        ],
+      },
+    },
+  },
+
+  // 2. Give Claude a short feedback loop.
+  {
+    type: 'standard',
+    content: {
+      title: 'What can Claude check without you?',
+      icon: 'refresh-cw',
+      points: [
+        'A **focused test** tells it quickly whether the change worked',
+        'The **wider suite** checks for damage elsewhere',
+        'Use the project’s existing lint and type checks. Note failures that were there before',
+        'You decide whether the original problem is solved',
+      ],
+    },
+  },
+  {
+    type: 'code',
+    content: {
+      title: 'Demo — Make one change',
+      code: `Make the rate test pass. Keep the test and the limit intact.
+Run the Warm Wake tests, then the full suite.
+Run both saved homes. Show the commands and results.
+If another change seems necessary, stop and explain why.`,
+      highlights: [
+        'Watch the edit. What is Claude asking permission to do?',
+        'Predict the two start times before reading the output',
+      ],
+    },
+  },
+  {
+    type: 'description',
+    content: {
+      title: 'Your turn — Make the fix',
+      icon: 'rocket',
+      description: `“Implement the first agreed change only. Keep the test intact. Run our focused check, then the wider checks we agreed. Show what ran, what failed and what you couldn’t check. Don’t commit.”
+
+Run your original example yourself. **Bring back** a before and after, or the first thing that still fails.`,
+    },
+  },
+  {
+    type: 'comparison',
+    content: {
+      title: 'Check-in — Would you accept it?',
+      left: {
+        label: 'Flat 3B',
+        items: [
+          'Before: **05:30**',
+          'Required: **06:36**',
+          'Does the original example now work?',
+        ],
+      },
+      right: {
+        label: '14 Mill Lane',
+        items: [
+          'Before: **05:00**',
+          'Required: **05:00**',
+          'What did you check that should stay the same?',
+        ],
+      },
+    },
+  },
+
+  // 3. Recover when an approach fails.
+  {
+    type: 'description',
+    content: {
+      title: 'Claude’s on its third attempt',
+      icon: 'alert-triangle',
+      description: `It’s edited the same function twice. The test still fails. It wants to try again.
+
+Press **Esc** to interrupt. Ask: “What new evidence would make a third attempt different?”
+
+If nothing’s changed, what would you do instead?`,
+    },
+  },
+  {
+    type: 'standard',
+    content: {
+      title: 'Keep the context or start again?',
+      icon: 'brain',
+      points: [
+        '**Long but useful?** `/compact` summarises the conversation. Say what to keep',
+        '**Wrong approach?** Save the facts, then `/clear` for a fresh conversation. File edits remain',
+        '**Wrong edit?** `/rewind` lets you review checkpoints. Shell changes may remain',
+        'Check `git status` and the diff before continuing',
+      ],
+    },
+  },
+  {
+    type: 'code',
+    content: {
+      title: 'Demo — Get a second opinion',
+      code: `Someone suggests reducing the limit to 30 minutes.
+Don't edit anything. Find a case where that looks like
+an improvement but still gives the wrong result.
+What check would settle it?`,
+      highlights: [
+        'Open a fresh **Plan mode** session. Give it the ticket, not the earlier explanation',
+        'Keep the working fix. Test the alternative on paper',
+      ],
+    },
+  },
+  {
+    type: 'description',
+    content: {
+      title: 'Your turn — Change the question',
+      icon: 'rocket',
+      description: `**Stuck?** “Here’s the failure and what we’ve tried. Which assumption haven’t we checked? Suggest one observation, not another edit.”
+
+**Working?** “Find an input where this fix might still give the wrong answer. Predict the result before we try it.”
+
+**Bring back** the next check you chose.`,
+    },
+  },
+  {
+    type: 'standard',
+    content: {
+      title: 'Check-in — What broke the loop?',
+      icon: 'users',
+      points: [
+        'What did you stop Claude doing?',
+        'Did a fresh session spot something the first one missed?',
+        'What context did you have to put back?',
+        'If you still need help, give us the symptom and one thing you’ve ruled out',
+      ],
+    },
+  },
+
+  // 4. Review the actual change.
+  {
+    type: 'comparison',
+    content: {
+      title: 'Could the tests pass for the wrong reason?',
+      left: {
+        label: 'Read the test',
+        items: [
+          'Did the expected answer change?',
+          'Was an assertion removed or a test skipped?',
+          'Does it call the real code?',
+        ],
+      },
+      right: {
+        label: 'Read the fix',
+        items: [
+          'Does it special-case the example?',
+          'Does it hide a failure and return a default?',
+          'What else changed, and why?',
         ],
       },
     },
@@ -416,325 +244,108 @@ typeCheckingMode = "strict"
   {
     type: 'code',
     content: {
-      title: 'AGENTS.md, a few steps in',
-      code: `## Commands
-- Tests: uv run pytest
-- Lint: uv run ruff check .
-- Types: uv run pyright
-- Golden set: uv run python golden.py  (8 of 10 or better)
-
-## Mistakes we've seen here
-- Changed a ticket number in a test to make it pass.
-- Added a library TECH.md doesn't mention.
-- Caught a failed search and returned an empty list.`,
+      title: 'Demo — Give a reviewer a job',
+      code: `Use a separate subagent to review the uncommitted changes.
+Give it the ticket and the diff. Ask it to check the units,
+the 90-minute cap and homes with no history.
+For each concern, give a file, a line and a way to test it.
+Report only. Don't make edits.`,
       highlights: [
-        'The worked example’s `AGENTS.md`, with its TODOs filled in',
-        'Each mistake gets a line the day it happens',
-      ],
-    },
-  },
-  {
-    type: 'standard',
-    content: {
-      title: 'Rules ask; checks make sure',
-      icon: 'shield',
-      points: [
-        'A rule can be missed, especially deep in a long chat',
-        '**Hooks** run every time: a formatter after each edit, a check before each shell command',
-        'CI checks whatever the agent did, or said',
-        'The same mistake twice? A check if you can, a rule if you can’t',
+        'A **subagent** works in its own context. Give it a question the builder might have missed',
+        'Check its strongest claim against the code',
       ],
     },
   },
   {
     type: 'description',
     content: {
-      title: 'Try it on yours',
+      title: 'Your turn — Review the diff',
       icon: 'rocket',
-      description: `*“Read AGENTS.md and the rules in .cursor/rules. Which lines could a linter, a test or a hook check instead? What mistakes have you made in this project that they should warn about? Suggest changes, but don't make them.”*`,
+      description: `Read the changes yourself first. Include new files. Then ask a subagent or a fresh Claude session:
+
+“Review this change against my original goal. Look for a weakened test, a missed case or an unrelated edit. Show evidence. Don’t fix anything.”
+
+**Bring back** one finding you accepted or challenged, and why.`,
+    },
+  },
+  {
+    type: 'standard',
+    content: {
+      title: 'Check-in — Who was right?',
+      icon: 'users',
+      points: [
+        'What did you notice that the reviewer missed?',
+        'Did Claude raise a concern that didn’t stand up? How did you check?',
+        'For a home with **no history**, the default is already in degrees per hour',
+        'Where could a conversion accidentally change that default?',
+      ],
     },
   },
 
-  // ---- Section 6: The pipeline ----
+  // 5. Turn a repeated correction into a working habit.
   {
-    type: 'title',
+    type: 'three-way',
     content: {
-      title: '6. The pipeline',
-      subtitle: 'The same checks, every time, for everyone',
-      icon: 'git-branch',
+      title: 'What have you told Claude three times?',
+      columns: [
+        {
+          label: 'A fact',
+          items: ['“Here’s how we run tests.”', 'Put the command in **CLAUDE.md**'],
+        },
+        {
+          label: 'A routine',
+          items: [
+            '“Review this change against the ticket.”',
+            'Save the steps as a **skill** you can call again',
+          ],
+        },
+        {
+          label: 'A requirement',
+          items: [
+            '“Never break the time limit.”',
+            'Write a test. A **hook** can run it locally; require it in CI',
+          ],
+        },
+      ],
     },
   },
   {
     type: 'code',
     content: {
-      title: 'When each check runs',
-      code: `Every edit      format                   a Cursor hook
-Every commit    lint, types, secrets     pre-commit
-Every PR        all of it, golden set    CI, required to merge
-Every release   live evals               the release pipeline`,
+      title: 'Demo — What should we keep?',
+      code: `Read CLAUDE.md and the files it imports.
+Which instruction already covers running the tests?
+Which mistake today belongs in a test instead?
+Suggest one improvement. Don't change anything.`,
       highlights: [
-        'Fast checks early, slow ones later',
-        'All of it again in CI: hooks can be skipped',
-      ],
-    },
-  },
-  {
-    type: 'code',
-    content: {
-      title: 'On every pull request',
-      code: `on: pull_request
-
-jobs:
-  check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
-      - run: uv run ruff format --check .
-      - run: uv run ruff check .
-      - run: uv run pyright
-      - run: uv run pytest`,
-      highlights: [
-        'GitHub Actions. Azure Pipelines is the same idea in its own YAML',
-        'The same commands as `AGENTS.md`',
-      ],
-    },
-  },
-  {
-    type: 'standard',
-    content: {
-      title: 'Make it count',
-      icon: 'lock',
-      points: [
-        '**Required** to merge: nothing goes in red (GitHub rulesets; Azure Repos branch policies)',
-        'Give the agent the failure, or the command that shows it',
-        'AI review of each pull request (Bugbot, on GitHub or Azure DevOps): another reader, not the approver',
-        'Tests of model calls replay recorded replies: no cost, the same answer',
+        'Dormouse already has a test command and a test for the limit',
+        'What does the new rate test do that a reminder couldn’t?',
       ],
     },
   },
   {
     type: 'description',
     content: {
-      title: 'Try it on yours',
+      title: 'Your turn — Save one useful thing',
       icon: 'rocket',
-      description: `*“Write a CI pipeline for GitHub Actions (or Azure Pipelines) that runs the same checks as AGENTS.md on every pull request. Then add a pre-commit config for the fast ones: format, lint and secrets.”*`,
-    },
-  },
+      description: `“What did I have to correct during this task? Suggest one change that would help next time. Check what the project already has before suggesting anything new.”
 
-  // ---- Section 7: Working habits ----
-  {
-    type: 'title',
-    content: {
-      title: '7. Working habits',
-      subtitle: 'Small steps you can check',
-      icon: 'clock',
-    },
-  },
-  {
-    type: 'standard',
-    content: {
-      title: 'Small steps',
-      icon: 'layers',
-      points: [
-        'One step of `PLAN.md` per chat: the files are the memory',
-        '**Plan** mode first, and read the plan before any code',
-        'Commit before each step, so undoing it is one command',
-        'If the diff is too big to read, the step was too big',
-      ],
-    },
-  },
-  {
-    type: 'standard',
-    content: {
-      title: 'Read what it did',
-      icon: 'eye',
-      points: [
-        'Read the **diff**, not the summary',
-        'Ask it to explain the change, and check the explanation against the diff',
-        'Run it yourself, once, before you believe it',
-        'Two failed fixes in a row? Stop. **Debug** mode, or a new chat with what you’ve learned',
-      ],
-    },
-  },
-  {
-    type: 'standard',
-    content: {
-      title: 'Keep the plan true',
-      icon: 'file-text',
-      points: [
-        'A decision changed? Change `TECH.md` or the feature file first, then the code',
-        'Mark steps done in `PLAN.md`, with the check that showed it',
-        'A criterion was wrong? Change it on purpose, never to make a test pass',
-      ],
-    },
-  },
+Keep one useful test, instruction or reusable prompt. Try it on a different example.
 
-  // ---- Section 8: Common problems ----
-  {
-    type: 'title',
-    content: {
-      title: '8. Common problems',
-      subtitle: 'And what to do about each',
-      icon: 'warning',
-    },
-  },
-  {
-    type: 'cards',
-    content: {
-      title: 'When it checks its own work',
-      cards: [
-        {
-          heading: 'Weakens a failing test',
-          points: ['Commit tests before code', 'Read every change to a test'],
-        },
-        {
-          heading: 'Special-cases the test',
-          points: [
-            '`if ticket == "48655":`',
-            'More examples, and a golden set it never sees',
-          ],
-        },
-        {
-          heading: 'Mocks everything',
-          points: [
-            'The tests test the mocks',
-            'Real files and fixtures; mutation testing',
-          ],
-        },
-        {
-          heading: 'Says “done” without running it',
-          points: ['“Done means” in `AGENTS.md`', 'A hook runs the tests; CI decides'],
-        },
-      ],
-    },
-  },
-  {
-    type: 'cards',
-    content: {
-      title: 'When it makes things up',
-      cards: [
-        {
-          heading: 'A function or parameter',
-          points: ['Types and lint catch it', 'Before it runs'],
-        },
-        {
-          heading: 'A package',
-          points: ['Check it exists, and who made it', 'Section 4'],
-        },
-        {
-          heading: 'An old version of a library',
-          points: [
-            'Its training is out of date',
-            'Versions in `TECH.md`; point it at the docs',
-          ],
-        },
-        {
-          heading: 'Success, by swallowing errors',
-          points: [
-            '`except Exception: return []`',
-            'Lint catches it: BLE001 in ruff, CA1031 in .NET',
-          ],
-        },
-      ],
-    },
-  },
-  {
-    type: 'cards',
-    content: {
-      title: 'When it does too much',
-      cards: [
-        {
-          heading: 'Huge diffs',
-          points: ['Files nobody asked about', 'One step per chat; undo and narrow it'],
-        },
-        {
-          heading: 'Libraries and layers',
-          points: [
-            'That nobody needs yet',
-            '“Ask before adding”; `TECH.md` says what’s allowed',
-          ],
-        },
-        {
-          heading: 'Copied code',
-          points: [
-            'Instead of reusing a function',
-            'Name the function to reuse; a duplication check',
-          ],
-        },
-        {
-          heading: 'Comments that repeat the code',
-          points: ['`# increment i`', 'Rule: comments say why, not what'],
-        },
-      ],
-    },
-  },
-  {
-    type: 'cards',
-    content: {
-      title: 'When it loses the thread',
-      cards: [
-        {
-          heading: 'Drifts from the plan',
-          points: ['Plan mode first', 'Check the diff against the feature file'],
-        },
-        {
-          heading: 'Forgets in a long chat',
-          points: ['Early decisions fade', 'A new chat for each step'],
-        },
-        {
-          heading: 'Loops on the same fix',
-          points: ['Stop after two tries', 'Debug mode, or a new chat'],
-        },
-        {
-          heading: 'Ignores your conventions',
-          points: [
-            'The formatter and linter enforce them',
-            'One example in the rules beats a paragraph',
-          ],
-        },
-      ],
-    },
-  },
-  {
-    type: 'description',
-    content: {
-      title: 'Try it on yours',
-      icon: 'rocket',
-      description: `*“Review the changes since the last commit for: weakened or deleted tests, special cases for test inputs, functions or packages that don't exist, swallowed errors, copied code, and dependencies TECH.md doesn't list. Report what you find, and don't fix anything yet.”*`,
-    },
-  },
-
-  // ---- Wrap-up ----
-  {
-    type: 'title',
-    content: {
-      title: 'Wrap-up',
-      subtitle: 'Checks the agent can’t talk its way past',
-      icon: 'check-circle',
+**Bring back** the thing you’ll use tomorrow.`,
     },
   },
   {
     type: 'standard',
-    content: {
-      title: 'What we learned',
-      icon: 'check-circle',
-      points: [
-        'Each acceptance criterion becomes a test, seen to fail first',
-        'Test the tools without a model, and the agent on a golden set, several times',
-        'Format, lint and types from day one; if a rule can be a lint, make it one',
-        'Check every new package, and keep keys out of the code',
-        'Rules ask; hooks and CI make sure',
-        'Small steps, a new chat for each, and read the diff',
-      ],
-    },
-  },
-  {
-    type: 'title',
     content: {
       title: 'Show and tell',
-      subtitle: 'What it does, and how you know it works',
       icon: 'party-popper',
+      points: [
+        'Show us the problem and what happens now',
+        'What evidence convinced you? What’s still unverified?',
+        'Where did you overrule Claude?',
+        'What will you ask differently next time?',
+      ],
     },
   },
 ];
