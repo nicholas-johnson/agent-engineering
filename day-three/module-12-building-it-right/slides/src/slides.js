@@ -4,29 +4,28 @@ export const slides = [
   {
     type: 'title',
     content: {
-      title: 'Agent Engineering',
-      subtitle: 'Nicholas Johnson',
+      title: 'Use the Codex desktop app on a real project',
+      subtitle: 'Agent Engineering — Nicholas Johnson',
       icon: 'sparkles',
     },
   },
   {
     type: 'title',
     content: {
-      title: 'Module 12 — Getting Better Results with Codex',
-      subtitle: 'How do I know the change works?',
+      title: 'Use desktop tools to plan, test and review',
+      subtitle: 'Module 12 — Getting Better Results with Codex',
       icon: 'check-square',
     },
   },
   {
     type: 'standard',
     content: {
-      title: 'Where are you starting?',
+      title: 'Open a local project for the workshop',
       icon: 'users',
       points: [
-        'Tell us what you’re fixing in one sentence',
-        'What should be different **after** the fix?',
-        'What’s the one thing you don’t want Codex to change?',
-        'Still investigating? What could someone here help you rule out?',
+        'Choose a local Git project you can edit. Use a spare copy with working tests and sample data',
+        'Type `/` in the message box to see what your app offers. Some options depend on the model and project',
+        'Describe one problem and one behaviour you want to preserve',
       ],
     },
   },
@@ -36,7 +35,7 @@ export const slides = [
   {
     type: 'comparison',
     content: {
-      title: '1. Choose the right test',
+      title: 'Choose a test to protect the right behaviour',
       left: {
         label: 'Fixing a bug?',
         items: [
@@ -58,9 +57,9 @@ export const slides = [
   {
     type: 'description',
     content: {
-      title: 'Try it — Ask for the test only',
+      title: 'Ask Codex for a test before the fix',
       icon: 'rocket',
-      description: `Leave **Plan mode**. If you selected read-only access, use **/permissions** to allow edits in your working copy.
+      description: `Once you agree on the plan, ask Codex to implement the test. Before editing, confirm that your session allows changes to the working copy.
 
 “Use our existing tools to write one test for this behaviour. Run it. Show me the expected and actual results. Stop before changing the application.”
 
@@ -70,7 +69,7 @@ No test suite? Record a repeatable command or user journey. **Bring back** the r
   {
     type: 'standard',
     content: {
-      title: 'Q&A — What does your test prove?',
+      title: 'Inspect the assertions to see what the test proves',
       icon: 'users',
       points: [
         'Did the result match your prediction? If it failed, did it reach the code you care about?',
@@ -86,7 +85,7 @@ No test suite? Record a repeatable command or user journey. **Bring back** the r
   {
     type: 'standard',
     content: {
-      title: '2. Keep one example back',
+      title: 'Use a second example to challenge the fix',
       icon: 'refresh-cw',
       points: [
         'Give Codex the rule and one example. Keep a second example to check yourself',
@@ -99,7 +98,7 @@ No test suite? Record a repeatable command or user journey. **Bring back** the r
   {
     type: 'description',
     content: {
-      title: 'Try it — Make one change',
+      title: 'Make one change to isolate its effect',
       icon: 'rocket',
       description: `“Make the first agreed change only. Keep the test intact. Run the focused check, then the wider checks. Show the commands, results and anything you couldn’t verify. Don’t commit.”
 
@@ -109,7 +108,7 @@ Run your second example yourself. **Bring back** the result you expected and the
   {
     type: 'standard',
     content: {
-      title: 'Q&A — Would you accept it?',
+      title: 'Compare test results to decide whether to accept the fix',
       icon: 'users',
       points: [
         'Did the fix work on the example you kept back?',
@@ -125,20 +124,20 @@ Run your second example yourself. **Bring back** the result you expected and the
   {
     type: 'standard',
     content: {
-      title: '3. Break the loop',
+      title: 'Review the diff after interrupting a fix',
       icon: 'brain',
       points: [
-        '**Same fix twice?** Press Esc. Ask what new evidence would justify another attempt',
-        '**Long but useful?** `/compact` summarises the conversation. Save key facts first',
-        '**Wrong approach?** Save the facts, then `/new` for a fresh conversation. File edits remain',
-        '**Wrong edit?** `/diff` shows what changed. Undo only the unwanted edits',
+        '**Same fix twice?** Use the Stop button. Ask what new evidence would justify another attempt',
+        '**Long but useful?** Ask for a short handover and save the key facts',
+        '**Wrong approach?** Save the facts, then start a new chat. File edits remain',
+        '**Wrong edit?** Open the review pane. Undo only the unwanted edits',
       ],
     },
   },
   {
     type: 'description',
     content: {
-      title: 'Try it — Change the question',
+      title: 'Question an assumption to break a loop',
       icon: 'rocket',
       description: `**Stuck?** “Here’s the failure and what we’ve tried. Which assumption haven’t we checked? Suggest one observation, not another edit.”
 
@@ -150,7 +149,7 @@ Run your second example yourself. **Bring back** the result you expected and the
   {
     type: 'standard',
     content: {
-      title: 'Q&A — What broke the loop?',
+      title: 'Compare attempts to see what changed',
       icon: 'users',
       points: [
         'What did you stop Codex doing?',
@@ -167,11 +166,11 @@ Run your second example yourself. **Bring back** the result you expected and the
   {
     type: 'comparison',
     content: {
-      title: '4. Give the reviewer a different job',
+      title: 'Use a second reviewer to find counterexamples',
       left: {
         label: 'You read the diff',
         items: [
-          'Check `git status` and `git diff HEAD`. Open new files too',
+          'Open the review pane and inspect changed files, including new ones',
           'Was an assertion removed or a test skipped?',
           'Does the fix handle the general case or just the test input?',
         ],
@@ -179,7 +178,7 @@ Run your second example yourself. **Bring back** the result you expected and the
       right: {
         label: 'Codex looks for a counterexample',
         items: [
-          'Use a separate **subagent** or a fresh session',
+          'Start a fresh chat in the same local checkout',
           'Give it the original goal and the changes, without the builder’s explanation',
           'Ask for one way the fix could still be wrong',
         ],
@@ -189,7 +188,7 @@ Run your second example yourself. **Bring back** the result you expected and the
   {
     type: 'description',
     content: {
-      title: 'Try it — Review the diff',
+      title: 'Ask for line numbers to verify review findings',
       icon: 'rocket',
       description: `“Review the changes against this goal. Look for a weakened test, a missed case or an unrelated edit. For each concern, give me a file, a line and a way to check it. If you find nothing, say so. Don’t edit anything.”
 
@@ -199,7 +198,7 @@ Check the strongest claim yourself. No findings? Try a case the reviewer missed.
   {
     type: 'standard',
     content: {
-      title: 'Q&A — Who was right?',
+      title: 'Reproduce a finding to settle a disagreement',
       icon: 'users',
       points: [
         'What did you notice that the reviewer missed?',
@@ -215,7 +214,7 @@ Check the strongest claim yourself. No findings? Try a case the reviewer missed.
   {
     type: 'three-way',
     content: {
-      title: '5. What have you told Codex three times?',
+      title: 'Use repeated corrections to improve your workflow',
       columns: [
         {
           label: 'A fact',
@@ -232,7 +231,7 @@ Check the strongest claim yourself. No findings? Try a case the reviewer missed.
           label: 'A requirement',
           items: [
             '“Never return stale results.”',
-            'Write a test. Run it locally and require it in CI',
+            'Ask Codex to add a regression test and run it locally',
           ],
         },
       ],
@@ -241,7 +240,7 @@ Check the strongest claim yourself. No findings? Try a case the reviewer missed.
   {
     type: 'description',
     content: {
-      title: 'Try it — Save one useful thing',
+      title: 'Ask Codex to turn feedback into a reusable fix',
       icon: 'rocket',
       description: `“What did I have to correct during this task? Suggest one change that would help next time. Check what the project already has before suggesting anything new.”
 
@@ -254,7 +253,7 @@ Keep one useful test, instruction or reusable prompt. Try it on a different exam
   {
     type: 'standard',
     content: {
-      title: 'Q&A — What will you use tomorrow?',
+      title: 'Pick one technique to try on your next task',
       icon: 'party-popper',
       points: [
         'What did you set out to fix? What happens now?',

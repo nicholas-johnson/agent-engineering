@@ -19,14 +19,13 @@ git commit -qm "Warm Wake before the fix"
 uv venv
 source .venv/bin/activate
 pwd
-codex
 ```
 
-Open a second terminal in the directory printed by `pwd` and run `source .venv/bin/activate` there too. Dormouse uses only the standard library. At the Codex prompt, enter `/plan` to start **Plan mode**. Keep the first session for the handover exercise.
+Open the directory printed by `pwd` as a local project in the desktop app. Dormouse uses only the standard library. At the Codex prompt, enter `/plan` to start **Plan mode**. Keep the first session for the handover exercise.
 
 ## Starting points
 
-In Module 11, give Codex the symptom in your own words. Ask it to interview you. Compare `@homes/flat-3b.json` with `@homes/house-14.json`. Run the tests and the two examples in your second terminal:
+In Module 11, give Codex the symptom in your own words. Ask it to interview you. Compare `@homes/flat-3b.json` with `@homes/house-14.json`. Run the tests and the two examples in the original terminal:
 
 ```bash
 python -m unittest

@@ -10,7 +10,7 @@ By the end you should be able to explain what needs to change, point to the code
 
 Use a project you're allowed to work on with Codex. Work on a clean branch or a spare copy, with local examples free of secrets and customer data. No suitable project? Pair up or use [Warm Wake](demo/01_warm_wake.md) from Module 7.
 
-In your project folder, check `git status` if you use Git. Start `codex` and enter `/plan`. In **Plan mode**, Codex can investigate and propose a change before you approve edits.
+In your project folder, check `git status` if you use Git. Open the project in the desktop app and enter `/plan`. In **Plan mode**, Codex can investigate and propose a change before you approve edits.
 
 Each round has a technique, a prompt to try and a question for the group. You can talk about what happened without showing anyone your code.
 
@@ -80,7 +80,7 @@ Give Codex a specific reason to stop. For example:
 
 **Watch for a plan that quietly changes the goal.** Showing a loading spinner sooner may be useful, but it won't get the first result to the user sooner. Check each proposed step against the symptom from section 1.
 
-A prompt describes your agreement. **Permissions** control which tool actions Codex can take without asking. Review `/permissions` separately. If a command needs approval, check what it will change and where it will run before agreeing.
+A prompt describes your agreement. **Permissions** control which tool actions Codex can take without asking. Review the permissions control below the message box. If a command needs approval, check what it will change and where it will run before agreeing.
 
 **Q&A:** Which part of the plan did you cut? What decision would you want to make yourself even if Codex could carry it out?
 
@@ -95,7 +95,7 @@ If you had to explain the same thing again tomorrow, where would you want to fin
 
 > Write a short handover for someone starting a fresh session. Separate observations from guesses. Include the steps to reproduce the problem, the expected result, what must stay the same, the agreed scope and the first check. Flag anything we haven't verified.
 
-Read it before passing it on. Open a second `codex` session in the same folder, enter `/plan`, paste the handover and ask:
+Read it before passing it on. Start a new chat in the same project, enter `/plan`, paste the handover and ask:
 
 > What would you do first, and why? What information are you missing? Don't edit anything.
 
@@ -119,17 +119,17 @@ First check and when to stop:
 
 Bring the handover to the next workshop so you can pick up in a fresh session. Continue with [Module 12 — Getting Better Results with Codex](../module-12-building-it-right/README.md).
 
-## Codex CLI quick reference
+## Codex desktop quick reference
 
-Run `codex` from your project folder. At the Codex prompt, use these controls during the workshop.
+Open your local project in the desktop app. Type `/` to see available commands.
 
 - `/plan` starts Plan mode. Stay here while you investigate and agree the scope.
 - `@` lets you select a file to include in your prompt.
-- `/permissions` lets you review or change what Codex can do without approval.
-- `/status` shows the current session settings.
-- To test a handover, start a fresh `codex` session in the same folder. To reopen a saved conversation, run `codex resume` from the shell.
+- The permissions control below the message box lets you review or change what Codex can do without approval.
+- `/status` shows context usage, rate limits and the chat ID.
+- To test a handover, start a fresh chat in the same project. Reopen a saved chat from the sidebar.
 
-See the [Codex CLI guide](https://developers.openai.com/codex/cli/), [commands](https://developers.openai.com/codex/cli/slash-commands/) and [project instructions](https://developers.openai.com/codex/guides/agents-md/).
+See the [desktop commands](https://learn.chatgpt.com/codex/reference/slash-commands) and [project instructions](https://developers.openai.com/codex/guides/agents-md/).
 
 ## Slides and optional practice
 

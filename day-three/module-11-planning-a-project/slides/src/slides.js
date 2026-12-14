@@ -58,7 +58,7 @@ export const slides = [
     content: {
       title: 'Try it — Get interviewed',
       icon: 'rocket',
-      description: `Run \`codex\` in your project. Enter \`/plan\` to start **Plan mode**. Describe the symptom in one sentence.
+      description: `Open your project in the desktop app. Enter \`/plan\` to start **Plan mode**. Describe the symptom in one sentence.
 
 “Ask me one question at a time. Wait for each answer. Find out who’s affected, what success looks like and what must stay the same. Sum it up before suggesting a fix.”
 
@@ -168,7 +168,7 @@ Run the check. **Bring back** the prediction and what actually happened.`,
         'Ask for two approaches, including one that reuses what you have',
         'Compare what each might break and how easily you could undo it',
         'Name a **stopping point**: “Ask before changing the public API or adding a package”',
-        'Use `/permissions` to review what Codex can do without asking',
+        'Use the permissions control below the message box to review what Codex can do without asking',
       ],
     },
   },

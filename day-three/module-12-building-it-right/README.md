@@ -11,11 +11,11 @@ Read your [handover from Module 11](../module-11-planning-a-project/README.md#ta
 
 For the slow search from Module 11, you might want the first result to appear sooner, but reject a fix that shows out-of-date results. You'll need to check both speed and freshness.
 
-Work on the same branch or spare copy. Check `git status` and note any existing changes. Run the relevant checks on the unchanged application so you can recognise old failures later. If you're joining now, [Warm Wake](../module-11-planning-a-project/demo/01_warm_wake.md) has a project and a short handover.
+Work on the same branch or spare copy. Open the local Git project in the desktop app. Note existing changes in the review pane. Type `/` to see the commands available in this chat. Run the relevant checks on the unchanged application so you can recognise old failures later. If you're joining now, [Warm Wake](../module-11-planning-a-project/demo/01_warm_wake.md) has a project and a short handover.
 
 ## 1. Choose the right test
 
-Should the first test pass or fail? That depends on what you're asking Codex to do. Leave Plan mode when you're ready to review edits. Check `/permissions` before allowing edits. Ask Codex to change only the test first.
+Should the first test pass or fail? That depends on what you're asking Codex to do. Move from planning to implementation when you're ready to review edits. Review access below the message box before allowing edits. Ask Codex to change only the test first.
 
 ### Fixing a bug
 
@@ -59,7 +59,7 @@ Start with a fast check Codex can repeat. Follow it with the relevant suite and 
 
 ## 3. Break the loop
 
-If Codex keeps editing the same function and getting the same failure, press `Esc` to interrupt. Look at what changed before asking it to try again. The next attempt should start with a new observation.
+If Codex keeps editing the same function and getting the same failure, use the Stop button to interrupt. Look at what changed before asking it to try again. The next attempt should start with a new observation.
 
 **Try it when you're stuck**
 
@@ -71,32 +71,25 @@ If Codex keeps editing the same function and getting the same failure, press `Es
 
 Choose what to keep:
 
-- **Long conversation:** save the failing example, measurements and next check in your notes. Use `/compact` to summarise the chat, then check that Codex still knows the constraints.
-- **Wrong direction:** use `/new` and give the fresh chat the symptom and evidence without the previous diagnosis.
-- **Wrong edit:** inspect `/diff`. Compare with your starting state and undo only the unwanted changes.
+- **Long conversation:** save the failing example, measurements and next check in your notes. Ask Codex to summarise the chat, then check that Codex still knows the constraints.
+- **Wrong direction:** start a new chat in the same project and give the fresh chat the symptom and evidence without the previous diagnosis.
+- **Wrong edit:** inspect the diff in the review pane. Compare with your starting state and undo only the unwanted changes.
 
-**Changing chats leaves files in place.** A fork shares the working directory too. Use separate worktrees if you want to edit two versions independently.
+**Changing chats leaves files in place.** Use separate project copies if you want to edit two versions independently.
 
 **Q&A:** What did you stop Codex doing? What evidence would make another attempt worthwhile?
 
 ## 4. Give the reviewer a different job
 
-Read the change before reading Codex's summary. In a Git project, these commands answer different questions:
+Open the review pane in your Git project. **Last turn** isolates the latest assistant changes. **Unstaged** and **Staged** show the working tree and index separately. Look for weakened tests, silent defaults, hard-coded answers or unrelated changes.
 
-```bash
-git status --short
-git diff HEAD
-```
-
-The first lists changed files, including untracked files. The second shows tracked changes since the last commit, staged and unstaged. Open new untracked files separately. If you've already committed the fix, compare it with the commit you started from instead.
-
-Look for a weakened test, an error that now returns a default, a special case for the example or an unrelated change. Then ask for a second opinion. A **subagent** can examine the work in its own context. A fresh session in the same folder works too.
+Ask Codex to review uncommitted changes or compare the branch against its base. For a second opinion without the previous discussion, open a fresh chat in the same local checkout.
 
 **Try it**
 
-> Use a separate subagent to review the changes against this requirement: [original goal and behaviour to preserve]. Give it the requirement and the changes, without our explanation of the fix. Ask for a concrete input that could still go wrong. For each concern, cite a file and line and suggest a way to check it. Report only. Don't edit anything.
+> Review the changes against this requirement: [original goal and behaviour to preserve]. Find a concrete input that could still go wrong. For each concern, cite a file and line and suggest a way to check it. Report only. Don't edit anything.
 
-If you're using a fresh session, ask it to do the review directly. Include the names of new files. Try the strongest counterexample yourself.
+Include the names of new files. Try the strongest counterexample yourself.
 
 **Watch for confident reviews.** Two sessions can make the same mistake. If a reviewer says a result will be stale, ask which sequence of reads and writes would produce it. Test that sequence before accepting the finding.
 
@@ -107,8 +100,8 @@ If you're using a fresh session, ask it to do the review directly. Include the n
 Think of the last correction you had to make twice. Where would it do the most good next time?
 
 - **A fact about the project:** put the exact command or a link to a good example in `AGENTS.md`. Check the existing instructions first.
-- **A repeated procedure:** keep a reusable prompt. If the team keeps using it, make it a **skill**. A project skill lives in `.agents/skills/<name>/SKILL.md`. Select it with `/skills`.
-- **A requirement:** write a test or configure an existing check. A **hook** can run a command at a particular point in Codex's work. A required continuous integration (CI) check can enforce it for changes made by anyone.
+- **A repeated procedure:** keep a reusable prompt. If the team keeps using it, make it a **skill**. A project skill lives in `.agents/skills/<name>/SKILL.md`. Describe when the skill should apply.
+- **A requirement:** write a test or configure an existing check. A required continuous integration (CI) check can enforce it for changes made by anyone.
 
 For search, the command for starting the local app is a fact. Comparing first and repeat searches is a procedure. Returning an updated record after an edit is behaviour a test can check.
 
@@ -130,15 +123,15 @@ For search, the command for starting the local app is a fact. Comparing first an
 
 If you're still stuck, bring the symptom, the best evidence you have and one question to the group. Nobody needs to show private code or logs.
 
-## Codex CLI tips and practice
+## Codex desktop tips and practice
 
 Pick one technique to try on your own change, then use one of the ICC challenges to test it on a second example.
 
 ### Before you ask for code
 
-- Use `/status` to check the working directory and session settings. Confirm the branch with `git status -sb`
-- Check `/permissions` before working in an unfamiliar repo. Start with read-only access for investigation
-- Use `/mention` to attach a failing test and a nearby passing one. Ask where their paths first differ
+- Confirm the selected project in the app. Use `/status` for context usage and rate limits. Use a spare project copy for experiments.
+- Use the [permissions control](https://learn.chatgpt.com/docs/permission-modes) below the message box to review access before starting.
+- Give Codex the project-relative paths of a failing test and a nearby passing one. Ask where their paths first differ
 - Try `/plan` with “Which decision would change your approach? Ask me that first.”
 
 ### Give Codex a concrete finish line
@@ -160,18 +153,18 @@ Pick one technique to try on your own change, then use one of the ICC challenges
 - Ask for the smallest set of files that need to change and a reason for each
 - Point to a working implementation. Ask Codex to reuse its error handling and naming conventions
 - Ask it to pause before adding a dependency or changing a public interface
-- Inspect `/diff` after the first change. Keep unrelated formatting out of the patch
+- Inspect the diff in the review pane after the first change. Keep unrelated formatting out of the patch
 
 ### Pick the right conversation
 
-- **Returning tomorrow?** Give the chat a useful name with `/rename`. Reopen it with `codex resume` from the shell
-- **Two plausible fixes?** Use `/fork` to explore the second plan. Both chats can still edit the same files
-- **Long investigation?** Save the key observations, then use `/compact` to shorten the history
-- **Fresh diagnosis?** Use `/new` and share only the symptoms, evidence and constraints
+- **Returning tomorrow?** Save a short handover before leaving the chat
+- **Two plausible fixes?** Use `/side` to discuss the second plan before editing
+- **Long investigation?** Save the key observations, then ask for a summary to carry into a fresh chat
+- **Fresh diagnosis?** Start a new chat and share only the symptoms, evidence and constraints
 
 ### Make the review earn its keep
 
-- Run `/review` on the change. Start with the finding most likely to affect a user
+- Ask Codex to review the change without editing. Start with the finding most likely to affect a user
 - Ask “What input reaches this line? Show the path from the caller.”
 - Turn the strongest finding into a failing test before asking for a fix
 - Ask for a final list of checks run, results and anything skipped. Follow up on missing evidence
@@ -180,31 +173,20 @@ Pick one technique to try on your own change, then use one of the ICC challenges
 
 - Put the shortest reliable test command in `AGENTS.md`. Include the directory to run it from
 - Keep local conventions near the code they apply to. Check for a nested `AGENTS.md` first
-- Browse `/skills` before writing a new routine. Try an existing skill on a small example
+- Ask Codex to outline a repeated task before turning it into a skill
 - Test your instructions in a fresh chat. See whether Codex can repeat the task without coaching
 
-### ICC — Challenge the search bot
+### Keep a task running
 
-- Give Codex a sample Jira issue and a Zendesk ticket about the same fault that use different words
-- Add a decoy that also says “timeout” but describes a different failure
-- Ask “Which sentence in each ticket supports the match? Link back to both records.”
-- Hide the resolution in one example. Does the bot admit when the fix is unknown?
+Enter `/goal` followed by an objective with a measurable finish. On supported models this enables Persistent mode. Otherwise it starts Goal mode. In Goal mode, use the progress row to pause, resume, edit or clear the goal. A requested retry count is guidance. Monitor the results if a limit matters.
 
-### ICC — Check the C# port of CT
+### ICC desktop practice
 
-- Capture one synthetic transaction and the verdict from the existing CT. Keep that result as your reference
-- Ask Codex to trace the decision and identify the smallest input change that should flip it
-- Run both inputs through the old and new code. Compare verdicts and reason codes side by side
-- If the results differ, ask for the first intermediate value that diverges. Check it before changing the port
+- **Issue finder.** Open the course project. Ask Codex to compare [Jira](../module-11-planning-a-project/data/issue-finder/jira.csv) and [Zendesk](../module-11-planning-a-project/data/issue-finder/zendesk.json) exports. Request one plausible match, the ticket IDs and the evidence for it.
+- **CT.** In `/plan`, supply a fictional reference case such as “T01, declined, expired card”. Ask for a table comparing expected and observed verdicts and reason codes. Leave the observed cells empty until you have a real run.
+- **Environment checker.** In a spare copy, ask Codex to create a temporary demo folder with dummy files for an applet and an ICC document. Include a test plan in the sample checklist but leave the file out. Ask for the missing path.
 
-### ICC — Catch a missing file
-
-- Start with a complete sample release. Ask Codex to predict what a clean report looks like
-- In a copy, move a required applet into the wrong folder. Can a filename-only check spot it?
-- Try an unreadable checklist. Make sure the tool distinguishes “could not check” from “all present”
-- Run the checker twice. Compare the reports and confirm the release files stayed unchanged
-
-See the [Codex CLI commands](https://developers.openai.com/codex/cli/slash-commands/), [project instructions](https://developers.openai.com/codex/guides/agents-md/) and [skills guide](https://developers.openai.com/codex/skills/).
+See the [desktop slash commands](https://learn.chatgpt.com/codex/reference/slash-commands), [review pane](https://developers.openai.com/codex/app/review/), and [skills guide](https://developers.openai.com/codex/skills/).
 
 ## Slides and optional reading
 
