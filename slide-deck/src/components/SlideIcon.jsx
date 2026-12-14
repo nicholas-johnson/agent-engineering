@@ -83,6 +83,7 @@ import {
   MessageSquare,
   Server,
   PenTool,
+  SprayCan,
   Image,
   List,
   Wifi,
@@ -141,6 +142,7 @@ const iconMap = {
 
   // Design & Styling
   'pen-tool': PenTool,
+  'spray-can': SprayCan,
   image: Image,
   palette: Palette,
   paintbrush: Palette,

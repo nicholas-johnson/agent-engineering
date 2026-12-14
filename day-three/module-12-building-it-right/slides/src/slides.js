@@ -62,7 +62,7 @@ export const slides = [
   {
     type: 'standard',
     content: {
-      icon: 'layers',
+      icon: 'spray-can',
       title: 'Sketch tips and tricks',
       points: [
         '**/sketch** — Draw a rough layout directly in the desktop app.',
