@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Slides: Module 11 — Working with Claude Code",
+  "description": "Slides: Module 11 — Working with Codex",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

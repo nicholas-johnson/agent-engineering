@@ -154,45 +154,6 @@ Then I expect 4 hours at rate 2 for the week of 07/12/2026`,
       ],
     },
   },
-  {
-    type: 'standard',
-    content: {
-      title: 'Why run the tests twice?',
-      icon: 'flask',
-      points: [
-        'On the **old script**, a failure asks whether we understood the behaviour',
-        'On the **replacement**, the same test can catch a change to that behaviour',
-        'If a figure differs, give Claude the input and both rows. Ask it to trace the difference',
-        'If the old script has a bug, agree a separate fix with payroll',
-      ],
-    },
-  },
-  {
-    type: 'description',
-    content: {
-      title: 'Missing requirements',
-      icon: 'warning',
-      description: `
-        Suppose the tests cover Sundays but miss the special dates in **IsDoubleTime**.
-
-        The replacement passes every test. But what happens to B. Okonkwo’s six hours on **Friday 25 December**?
-
-        Check the holiday rule against the old script. Add a test that would catch the missing double pay.
-      `,
-    },
-  },
-  {
-    type: 'standard',
-    content: {
-      title: 'What can we use in the next project?',
-      icon: 'lightbulb',
-      points: [
-        'The replacement command takes two paths: a shifts file in and an overtime file out',
-        '**BEHAVIOUR.md** explains the rules to the next Claude Code session',
-        'The original Friday file gives us something independent to check the API against',
-      ],
-    },
-  },
 
   // ---- 2. Endpoint ----
   {
@@ -227,23 +188,6 @@ Then I expect 4 hours at rate 2 for the week of 07/12/2026`,
         'Start Claude Code in **Plan mode** with `claude --permission-mode plan`',
         'Give Claude the Overtime command we just ran and the behaviour document',
         'Ask for a proposal. What needs a decision before Claude can build the route?',
-      ],
-    },
-  },
-  {
-    type: 'code',
-    content: {
-      title: 'Start with Ruth’s request',
-      code: `Read Program.cs, shifts.csv and BEHAVIOUR.md.
-Ruth wants one week's overtime from the staff API.
-The Friday program already calculates pay.
-
-How would you add that without changing GET /shifts?
-Tell me what you need me to decide.
-Propose a plan before writing any code.`,
-      highlights: [
-        'Discuss the proposal with Claude. Then approve the plan and ask it to build the route',
-        'We’ll finish by calling the running API and checking the response against Friday’s file',
       ],
     },
   },

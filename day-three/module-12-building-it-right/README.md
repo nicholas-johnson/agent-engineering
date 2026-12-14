@@ -1,10 +1,10 @@
-# Module 12 — Getting Better Results
+# Module 12 — Getting Better Results with Codex
 
-> How do I know Claude's done it right? Carry on with your own code from [Module 11](../module-11-planning-a-project/). Make one small change, check what happened and keep one improvement to the way you work.
+> How do I know Codex's done it right? Carry on with your own code from [Module 11](../module-11-planning-a-project/). Make one small change, check what happened and keep one improvement to the way you work.
 
 ## Start with the evidence you want
 
-Read your [handover from Module 11](../module-11-planning-a-project/README.md#take-this-into-module-12). Before Claude changes anything, finish these two sentences:
+Read your [handover from Module 11](../module-11-planning-a-project/README.md#take-this-into-module-12). Before Codex changes anything, finish these two sentences:
 
 - I'll know the change worked when …
 - I'll reject it, even if the tests pass, if …
@@ -15,11 +15,11 @@ Work on the same branch or spare copy. Check `git status` and note any existing 
 
 ## 1. Choose the right test
 
-Should the first test pass or fail? That depends on what you're asking Claude to do. Leave Plan mode when you're ready to review edits. At the Claude Code prompt, use `Shift+Tab` to select the mode you want.
+Should the first test pass or fail? That depends on what you're asking Codex to do. Leave Plan mode when you're ready to review edits. Check `/permissions` before allowing edits. Ask Codex to change only the test first.
 
 ### Fixing a bug
 
-A **regression test** catches a bug if it returns. On the old code you want to see it fail for the reason the user complained about. Decide the expected result yourself before Claude reads the implementation.
+A **regression test** catches a bug if it returns. On the old code you want to see it fail for the reason the user complained about. Decide the expected result yourself before Codex reads the implementation.
 
 **Try it**
 
@@ -43,7 +43,7 @@ For search, the order of results might matter while a generated request ID doesn
 
 ## 2. Keep one example back
 
-Give Claude the full requirement and a representative example. Choose a second example yourself, predict the outcome and keep it out of the implementation prompt. This helps you spot a change that works only for the example Claude saw.
+Give Codex the full requirement and a representative example. Choose a second example yourself, predict the outcome and keep it out of the implementation prompt. This helps you spot a change that works only for the example Codex saw.
 
 For search, try a new query. Then change a record in your local test data and repeat the original query. If the result comes back quickly but still shows the old value, you've learned something a timing check alone would miss.
 
@@ -51,15 +51,15 @@ For search, try a new query. Then change a record in your local test data and re
 
 > Make the first agreed change only. Keep the test and its expected result intact. Run [focused check] after the edit, then [wider checks]. Report the commands, results and anything you couldn't run. If you need to change the public behaviour or add a dependency, stop and explain why. Don't commit.
 
-Start with a fast check Claude can repeat. Follow it with the relevant suite and the project's existing lint and type checks. Run the original example and your second example yourself. If the second case exposes a bug, turn it into a test the team can keep.
+Start with a fast check Codex can repeat. Follow it with the relevant suite and the project's existing lint and type checks. Run the original example and your second example yourself. If the second case exposes a bug, turn it into a test the team can keep.
 
-**Watch for a moving target.** If Claude wants to relax an assertion, ask what requirement changed. A genuine misunderstanding is a reason to revisit the test together. A failing build on its own isn't.
+**Watch for a moving target.** If Codex wants to relax an assertion, ask what requirement changed. A genuine misunderstanding is a reason to revisit the test together. A failing build on its own isn't.
 
 **Q&A:** What did your second example reveal? Which failures were already present, and which did the change introduce?
 
 ## 3. Break the loop
 
-If Claude keeps editing the same function and getting the same failure, press `Esc` to interrupt. Look at what changed before asking it to try again. The next attempt should start with a new observation.
+If Codex keeps editing the same function and getting the same failure, press `Esc` to interrupt. Look at what changed before asking it to try again. The next attempt should start with a new observation.
 
 **Try it when you're stuck**
 
@@ -71,17 +71,17 @@ If Claude keeps editing the same function and getting the same failure, press `E
 
 Choose what to keep:
 
-- **Useful conversation, too much detail:** use `/compact Keep the failing example, measurements, rejected approaches and next check`. Read the summary for lost constraints.
-- **Wrong direction:** save the useful facts, then use `/clear`. Give the fresh conversation the symptom and evidence without the previous diagnosis.
-- **Wrong edit:** inspect the diff. `/rewind` offers checkpoints for code and conversation. Review what will be restored before selecting one.
+- **Long conversation:** save the failing example, measurements and next check in your notes. Use `/compact` to summarise the chat, then check that Codex still knows the constraints.
+- **Wrong direction:** use `/new` and give the fresh chat the symptom and evidence without the previous diagnosis.
+- **Wrong edit:** inspect `/diff`. Compare with your starting state and undo only the unwanted changes.
 
-**Watch for confusion between the conversation and your files.** `/clear` and `/compact` leave edits in place. A rewind may miss changes made only by shell commands or a subagent. Check `git status` and the diff afterwards. Keep your own work safe in version control.
+**Changing chats leaves files in place.** A fork shares the working directory too. Use separate worktrees if you want to edit two versions independently.
 
-**Q&A:** What did you stop Claude doing? What evidence would make another attempt worthwhile?
+**Q&A:** What did you stop Codex doing? What evidence would make another attempt worthwhile?
 
 ## 4. Give the reviewer a different job
 
-Read the change before reading Claude's summary. In a Git project, these commands answer different questions:
+Read the change before reading Codex's summary. In a Git project, these commands answer different questions:
 
 ```bash
 git status --short
@@ -106,9 +106,9 @@ If you're using a fresh session, ask it to do the review directly. Include the n
 
 Think of the last correction you had to make twice. Where would it do the most good next time?
 
-- **A fact about the project:** put the exact command or a link to a good example in `CLAUDE.md`. Check the existing instructions first.
-- **A repeated procedure:** keep a reusable prompt. If the team keeps using it, make it a **skill**. A project skill lives in `.claude/skills/<name>/SKILL.md` and can be invoked with `/<name>`.
-- **A requirement:** write a test or configure an existing check. A **hook** can run a command at a particular point in Claude's work. A required continuous integration (CI) check can enforce it for changes made by anyone.
+- **A fact about the project:** put the exact command or a link to a good example in `AGENTS.md`. Check the existing instructions first.
+- **A repeated procedure:** keep a reusable prompt. If the team keeps using it, make it a **skill**. A project skill lives in `.agents/skills/<name>/SKILL.md`. Select it with `/skills`.
+- **A requirement:** write a test or configure an existing check. A **hook** can run a command at a particular point in Codex's work. A required continuous integration (CI) check can enforce it for changes made by anyone.
 
 For search, the command for starting the local app is a fact. Comparing first and repeat searches is a procedure. Returning an updated record after an edit is behaviour a test can check.
 
@@ -130,19 +130,81 @@ For search, the command for starting the local app is a fact. Comparing first an
 
 If you're still stuck, bring the symptom, the best evidence you have and one question to the group. Nobody needs to show private code or logs.
 
-## Claude Code quick reference
+## Codex CLI tips and practice
 
-At the interactive prompt:
+Pick one technique to try on your own change, then use one of the ICC challenges to test it on a second example.
 
-- `Esc` interrupts the current attempt. It doesn't undo completed edits.
-- `/context` shows what's using the conversation's context window.
-- `/compact [instructions]` summarises the conversation. Say what to preserve.
-- `/clear` starts a fresh conversation. `/resume` lets you return to an earlier one.
-- `/diff` shows working tree changes. `/rewind` opens the checkpoint menu.
-- `/skills` lists available skills. `/hooks` shows hook configurations.
-- `/help` lists commands available in your installation.
+### Before you ask for code
 
-See [commands](https://code.claude.com/docs/en/commands), [checkpoint limitations](https://code.claude.com/docs/en/checkpointing), [subagents](https://code.claude.com/docs/en/sub-agents), [skills](https://code.claude.com/docs/en/skills) and [hooks](https://code.claude.com/docs/en/hooks).
+- Use `/status` to check the working directory and session settings. Confirm the branch with `git status -sb`
+- Check `/permissions` before working in an unfamiliar repo. Start with read-only access for investigation
+- Use `/mention` to attach a failing test and a nearby passing one. Ask where their paths first differ
+- Try `/plan` with “Which decision would change your approach? Ask me that first.”
+
+### Give Codex a concrete finish line
+
+- **Input** — “Use this sample folder and this version of the release checklist.”
+- **Result** — “List missing relative paths in alphabetical order, one per line.”
+- **Boundary** — “Leave the release folder untouched. Stop if the checklist is ambiguous.”
+- **Proof** — “Show the output for a complete folder and one missing a file.”
+
+### Get more from a failing test
+
+- Paste the exact command, working directory and first relevant error. Remove secrets from the output
+- Ask “Did the assertion fail, or did the test never reach it?” Fix setup problems separately
+- Run the same command twice with unchanged inputs. Investigate inconsistent results before editing
+- Ask Codex to predict the failure message. Compare it with the actual one
+
+### Keep the patch easy to review
+
+- Ask for the smallest set of files that need to change and a reason for each
+- Point to a working implementation. Ask Codex to reuse its error handling and naming conventions
+- Ask it to pause before adding a dependency or changing a public interface
+- Inspect `/diff` after the first change. Keep unrelated formatting out of the patch
+
+### Pick the right conversation
+
+- **Returning tomorrow?** Give the chat a useful name with `/rename`. Reopen it with `codex resume` from the shell
+- **Two plausible fixes?** Use `/fork` to explore the second plan. Both chats can still edit the same files
+- **Long investigation?** Save the key observations, then use `/compact` to shorten the history
+- **Fresh diagnosis?** Use `/new` and share only the symptoms, evidence and constraints
+
+### Make the review earn its keep
+
+- Run `/review` on the change. Start with the finding most likely to affect a user
+- Ask “What input reaches this line? Show the path from the caller.”
+- Turn the strongest finding into a failing test before asking for a fix
+- Ask for a final list of checks run, results and anything skipped. Follow up on missing evidence
+
+### Make the next session easier
+
+- Put the shortest reliable test command in `AGENTS.md`. Include the directory to run it from
+- Keep local conventions near the code they apply to. Check for a nested `AGENTS.md` first
+- Browse `/skills` before writing a new routine. Try an existing skill on a small example
+- Test your instructions in a fresh chat. See whether Codex can repeat the task without coaching
+
+### ICC — Challenge the search bot
+
+- Give Codex a sample Jira issue and a Zendesk ticket about the same fault that use different words
+- Add a decoy that also says “timeout” but describes a different failure
+- Ask “Which sentence in each ticket supports the match? Link back to both records.”
+- Hide the resolution in one example. Does the bot admit when the fix is unknown?
+
+### ICC — Check the C# port of CT
+
+- Capture one synthetic transaction and the verdict from the existing CT. Keep that result as your reference
+- Ask Codex to trace the decision and identify the smallest input change that should flip it
+- Run both inputs through the old and new code. Compare verdicts and reason codes side by side
+- If the results differ, ask for the first intermediate value that diverges. Check it before changing the port
+
+### ICC — Catch a missing file
+
+- Start with a complete sample release. Ask Codex to predict what a clean report looks like
+- In a copy, move a required applet into the wrong folder. Can a filename-only check spot it?
+- Try an unreadable checklist. Make sure the tool distinguishes “could not check” from “all present”
+- Run the checker twice. Compare the reports and confirm the release files stayed unchanged
+
+See the [Codex CLI commands](https://developers.openai.com/codex/cli/slash-commands/), [project instructions](https://developers.openai.com/codex/guides/agents-md/) and [skills guide](https://developers.openai.com/codex/skills/).
 
 ## Slides and optional reading
 

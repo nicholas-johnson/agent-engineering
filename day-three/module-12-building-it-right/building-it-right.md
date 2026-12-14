@@ -1,6 +1,6 @@
 # Building It Right
 
-This optional reference continues the [Corbel project exercise](../module-11-planning-a-project/planning-a-project.md). It keeps the original Cursor examples and dated sources. For the Claude Code workshop on your own code, see the [module handbook](README.md).
+This optional reference continues the [Corbel project exercise](../module-11-planning-a-project/planning-a-project.md). It keeps the original Cursor examples and dated sources. For the Codex workshop on your own code, see the [module handbook](README.md).
 
 ## Learning goals
 

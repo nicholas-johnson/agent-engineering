@@ -10,8 +10,8 @@ export const slides = [
   {
     type: 'title',
     content: {
-      title: 'Module 11 — Working with Claude Code',
-      subtitle: 'How do I get Claude to do the right thing?',
+      title: 'Module 11 — Working with Codex',
+      subtitle: 'How do I get Codex to do the right thing?',
       icon: 'target',
     },
   },
@@ -22,7 +22,7 @@ export const slides = [
       icon: 'users',
       points: [
         'Pick **one** thing you’d like to fix. Who would notice the difference?',
-        'Use code you’re allowed to share with Claude. Leave out secrets and customer data',
+        'Use code you’re allowed to share with Codex. Leave out secrets and customer data',
         'Start on a clean branch or a spare copy. Check `git status`',
         'No project? Try **Warm Wake** from Module 7 or pair up',
         'At each check-in, bring a question. You don’t need a finished fix',
@@ -30,16 +30,16 @@ export const slides = [
     },
   },
 
-  // 1. Get Claude to ask the questions.
+  // 1. Get Codex to ask the questions.
   {
     type: 'comparison',
     content: {
-      title: '1. Let Claude interview you',
+      title: '1. Let Codex interview you',
       left: {
         label: 'Start with a solution',
         items: [
           '“Cache the search results.”',
-          'Claude can do that without ever asking why',
+          'Codex can do that without ever asking why',
           'What if the slow bit happens before the search?',
         ],
       },
@@ -58,7 +58,7 @@ export const slides = [
     content: {
       title: 'Try it — Get interviewed',
       icon: 'rocket',
-      description: `Run \`claude\` in your project. Use **Shift+Tab** to select **Plan mode**. Describe the symptom in one sentence.
+      description: `Run \`codex\` in your project. Enter \`/plan\` to start **Plan mode**. Describe the symptom in one sentence.
 
 “Ask me one question at a time. Wait for each answer. Find out who’s affected, what success looks like and what must stay the same. Sum it up before suggesting a fix.”
 
@@ -72,7 +72,7 @@ export const slides = [
       icon: 'users',
       points: [
         'What did you ask for at first? What would you ask for now?',
-        'What did Claude assume that you had to correct?',
+        'What did Codex assume that you had to correct?',
         'Whose answer do you still need before you can make a decision?',
       ],
     },
@@ -85,7 +85,7 @@ export const slides = [
       title: '2. Point to a good example',
       icon: 'search',
       points: [
-        'Use `@` to point Claude at the file or test where the problem shows up',
+        'Use `@` to point Codex at the file or test where the problem shows up',
         'Give it a second example from your project that already works',
         'Ask where the two paths diverge and which existing code you could reuse',
         'If it used to work, ask what changed in the Git history of those files',
@@ -99,7 +99,7 @@ export const slides = [
       icon: 'rocket',
       description: `“Trace this example from input to result. Compare it with a working case in this project. Where do they first differ? Cite files and lines. Flag any guesses. Don’t edit anything.”
 
-No working case? Ask Claude to find the nearest equivalent and explain why it chose it.
+No working case? Ask Codex to find the nearest equivalent and explain why it chose it.
 
 **Bring back** one line you checked yourself.`,
     },
@@ -110,10 +110,10 @@ No working case? Ask Claude to find the nearest equivalent and explain why it ch
       title: 'Q&A — Where did you look?',
       icon: 'users',
       points: [
-        'What did Claude find that you didn’t know about?',
+        'What did Codex find that you didn’t know about?',
         'Did it follow the path your example actually takes?',
         'Which example would you point a new colleague at? Why?',
-        'If Claude picked the wrong path, what clue would put it back on track?',
+        'If Codex picked the wrong path, what clue would put it back on track?',
       ],
     },
   },
@@ -127,7 +127,7 @@ No working case? Ask Claude to find the nearest equivalent and explain why it ch
       points: [
         'Can you reproduce it with one request, one file or one row of data?',
         'Remove one thing at a time. Does the problem still happen?',
-        'Ask Claude for two possible causes and a prediction for each',
+        'Ask Codex for two possible causes and a prediction for each',
         'For a slow search, time the query and the wait before it starts separately',
       ],
     },
@@ -168,7 +168,7 @@ Run the check. **Bring back** the prediction and what actually happened.`,
         'Ask for two approaches, including one that reuses what you have',
         'Compare what each might break and how easily you could undo it',
         'Name a **stopping point**: “Ask before changing the public API or adding a package”',
-        'Use `/permissions` to review what Claude can do without asking',
+        'Use `/permissions` to review what Codex can do without asking',
       ],
     },
   },
@@ -190,8 +190,8 @@ Add your own “stop and ask” condition.
       title: 'Q&A — What did you leave out?',
       icon: 'users',
       points: [
-        'Which option did you choose? Did Claude agree?',
-        'What did Claude want to change that you’d leave alone?',
+        'Which option did you choose? Did Codex agree?',
+        'What did Codex want to change that you’d leave alone?',
         'Where should it stop and ask you? Where are you happy for it to carry on?',
       ],
     },
@@ -201,12 +201,12 @@ Add your own “stop and ask” condition.
   {
     type: 'comparison',
     content: {
-      title: '5. Decide what Claude should remember',
+      title: '5. Decide what Codex should remember',
       left: {
-        label: 'Every task: CLAUDE.md',
+        label: 'Every task: AGENTS.md',
         items: [
           'How to run the project and tests',
-          'Team conventions Claude can’t infer',
+          'Team conventions Codex can’t infer',
           'A good example to follow',
         ],
       },
@@ -239,9 +239,63 @@ Correct it. Paste it into a fresh **Plan mode** session and ask: “What would y
       icon: 'users',
       points: [
         'What would the new session do first? Is that what you intended?',
-        'What have you explained twice that belongs in `CLAUDE.md`?',
+        'What have you explained twice that belongs in `AGENTS.md`?',
         'What are you still unsure about? Ask the room',
         'Keep your example, your plan and your first check for **Module 12**',
+      ],
+    },
+  },
+
+  // ICC project workshop
+  {
+    type: 'standard',
+    content: {
+      title: 'ICC workshop — Plan a prototype',
+      icon: 'target',
+      points: [
+        'Choose one of three projects from ICC’s support, engineering and test teams',
+        'In **Plan mode**, ask Codex to interview you about one person’s day-to-day problem',
+        'Pick one example you can demonstrate with sample data. What can wait?',
+        '**Bring back** a short plan, a sketch of the result and a check that would convince the team',
+      ],
+    },
+  },
+  {
+    type: 'standard',
+    content: {
+      title: 'ICC 1 — Jira and Zendesk search bot',
+      icon: 'search',
+      points: [
+        '“Have we seen this contactless timeout before?” Support has to search two systems, often with different wording',
+        '**Prototype** a bot that searches sample exports from both systems and links to related tickets and recorded fixes',
+        '**Check** whether it finds a known Jira issue from a Zendesk description and explains why they match',
+        '**Next** group recurring issues so the team can see where to focus',
+      ],
+    },
+  },
+  {
+    type: 'standard',
+    content: {
+      title: 'ICC 2 — Move CT to C#',
+      icon: 'code',
+      points: [
+        'CT tests card transactions. It works, but understanding the legacy code has held up the rewrite for years',
+        '**Investigate** one transaction. Ask Codex to trace how CT reaches its verdict and flag any assumptions',
+        '**Prototype** just that decision in C# using recorded inputs and results',
+        '**Check** a passing case and a failing case in both versions. Can you explain every difference?',
+      ],
+    },
+  },
+  {
+    type: 'standard',
+    content: {
+      title: 'ICC 3 — Environment checker',
+      icon: 'check',
+      points: [
+        'Before packaging each release, testers manually check for card applets, ICC documents and test plans',
+        '**Prototype** a tool that compares a sample release folder with the team’s checklist',
+        '**Show** each missing file and where the tester expected to find it',
+        '**Check** a complete folder, then remove one test plan from a copy. Does the tool flag exactly that file?',
       ],
     },
   },

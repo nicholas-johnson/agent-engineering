@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Slides: Module 12 — Getting Better Results",
+  "description": "Slides: Module 12 — Getting Better Results with Codex",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

@@ -1,6 +1,6 @@
 # Planning a Project
 
-This optional exercise uses the original Cursor run sheets to plan new software at Corbel Test Systems. It is separate from the [Claude Code workshop](README.md). Continue with [Building It Right](../module-12-building-it-right/building-it-right.md) when you have a plan.
+This optional exercise uses the original Cursor run sheets to plan new software at Corbel Test Systems. It is separate from the [Codex workshop](README.md). Continue with [Building It Right](../module-12-building-it-right/building-it-right.md) when you have a plan.
 
 ## Learning goals
 

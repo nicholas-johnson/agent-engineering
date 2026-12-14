@@ -1,4 +1,4 @@
-# Optional exercise: Warm Wake with Claude Code
+# Optional exercise: Warm Wake with Codex
 
 Use this only if you need a project for the workshops. Start with the [support ticket](../../../day-two/module-07-ai-assisted-development/data/tickets/DOR-234.md). Why does the heating start too early in one home but look right in another? Use the **Try it** prompts on your copy of Dormouse. Bring your questions to the group.
 
@@ -19,14 +19,14 @@ git commit -qm "Warm Wake before the fix"
 uv venv
 source .venv/bin/activate
 pwd
-claude
+codex
 ```
 
-Open a second terminal in the directory printed by `pwd` and run `source .venv/bin/activate` there too. Dormouse uses only the standard library. In Claude Code select **Plan mode** with Shift+Tab. Keep the first session for the handover exercise.
+Open a second terminal in the directory printed by `pwd` and run `source .venv/bin/activate` there too. Dormouse uses only the standard library. At the Codex prompt, enter `/plan` to start **Plan mode**. Keep the first session for the handover exercise.
 
 ## Starting points
 
-In Module 11, give Claude the symptom in your own words. Ask it to interview you. Compare `@homes/flat-3b.json` with `@homes/house-14.json`. Run the tests and the two examples in your second terminal:
+In Module 11, give Codex the symptom in your own words. Ask it to interview you. Compare `@homes/flat-3b.json` with `@homes/house-14.json`. Run the tests and the two examples in your second terminal:
 
 ```bash
 python -m unittest
@@ -61,6 +61,6 @@ In Module 12, ask for one test before changing the application. Keep another exa
 2. **Make one change.** Keep the test. Run the focused check and the three commands above. Look for 06:36 and 05:00. Check the fallback too: `python -c "from dormouse.warm_wake import learned_rate; print(learned_rate([]))"` should still print `3`.
 3. **Get a second opinion.** Open a fresh Plan mode session with the ticket. Ask what would happen if you changed the limit to 30 minutes *instead of* fixing the units. Ask for a prediction only, without edits.
 4. **Give a reviewer a job.** Ask a subagent or a fresh session to review the changes against the ticket. Compare its findings with `git status --short` and `git diff HEAD`. Open any new untracked test files too. Choose one claim to verify.
-5. **What should we keep?** Open `CLAUDE.md`, then `AGENTS.md`. The test command is already there. The missing protection was the rate test. What will you take into your next change?
+5. **What should we keep?** Open `AGENTS.md`. The test command is already there. The missing protection was the rate test. What will you take into your next change?
 
 </details>
