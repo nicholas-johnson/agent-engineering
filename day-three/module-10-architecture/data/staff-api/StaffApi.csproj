@@ -8,4 +8,8 @@
   <ItemGroup>
     <Content Include="shifts.csv" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../overtime-dotnet/src/Overtime/Overtime.csproj" />
+  </ItemGroup>
 </Project>

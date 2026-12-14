@@ -1,4 +1,5 @@
 using System.Globalization;
+using Overtime;
 
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
@@ -22,6 +23,21 @@ app.MapGet("/shifts", () =>
             };
         });
     return Results.Ok(shifts);
+});
+
+// The extra pay owed for the shift file, worked out by the overtime rules ported from overtime.vbs.
+app.MapGet("/overtime", () =>
+{
+    var payments = OvertimeCalculator.CalculatePayments(File.ReadAllText(shiftsPath))
+        .Select(payment => new
+        {
+            name = payment.Name,
+            week = payment.Week.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+            hours = (double)payment.Hours,
+            rate = (double)payment.Rate,
+            pay = payment.Pay,
+        });
+    return Results.Ok(payments);
 });
 
 app.Run("http://127.0.0.1:5080");
