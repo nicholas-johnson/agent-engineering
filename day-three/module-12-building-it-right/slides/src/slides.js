@@ -1,3 +1,5 @@
+import { setup, tests, recovery, review, reuse, icc } from './tips.js';
+
 export const slides = [
   {
     type: 'title',
@@ -30,32 +32,7 @@ export const slides = [
   },
 
   // 1. Make the failure visible.
-  {
-    type: 'standard',
-    content: {
-      title: 'Before you ask for code',
-      icon: 'target',
-      points: [
-        'Use `/status` to check the working directory and session settings. Confirm the branch with `git status -sb`',
-        'Check `/permissions` before working in an unfamiliar repo. Start with read-only access for investigation',
-        'Use `/mention` to attach a failing test and a nearby passing one. Ask where their paths first differ',
-        'Try `/plan` with “Which decision would change your approach? Ask me that first.”',
-      ],
-    },
-  },
-  {
-    type: 'standard',
-    content: {
-      title: 'Give Codex a concrete finish line',
-      icon: 'target',
-      points: [
-        '**Input** — “Use this sample folder and this version of the release checklist.”',
-        '**Result** — “List missing relative paths in alphabetical order, one per line.”',
-        '**Boundary** — “Leave the release folder untouched. Stop if the checklist is ambiguous.”',
-        '**Proof** — “Show the output for a complete folder and one missing a file.”',
-      ],
-    },
-  },
+  ...setup,
   {
     type: 'comparison',
     content: {
@@ -83,7 +60,7 @@ export const slides = [
     content: {
       title: 'Try it — Ask for the test only',
       icon: 'rocket',
-      description: `Leave **Plan mode** when you’re ready to review edits.
+      description: `Leave **Plan mode**. If you selected read-only access, use **/permissions** to allow edits in your working copy.
 
 “Use our existing tools to write one test for this behaviour. Run it. Show me the expected and actual results. Stop before changing the application.”
 
@@ -105,32 +82,7 @@ No test suite? Record a repeatable command or user journey. **Bring back** the r
   },
 
   // 2. Give Codex a short feedback loop.
-  {
-    type: 'standard',
-    content: {
-      title: 'Get more from a failing test',
-      icon: 'code',
-      points: [
-        'Paste the exact command, working directory and first relevant error. Remove secrets from the output',
-        'Ask “Did the assertion fail, or did the test never reach it?” Fix setup problems separately',
-        'Run the same command twice with unchanged inputs. Investigate inconsistent results before editing',
-        'Ask Codex to predict the failure message. Compare it with the actual one',
-      ],
-    },
-  },
-  {
-    type: 'standard',
-    content: {
-      title: 'Keep the patch easy to review',
-      icon: 'code',
-      points: [
-        'Ask for the smallest set of files that need to change and a reason for each',
-        'Point to a working implementation. Ask Codex to reuse its error handling and naming conventions',
-        'Ask it to pause before adding a dependency or changing a public interface',
-        'Inspect `/diff` after the first change. Keep unrelated formatting out of the patch',
-      ],
-    },
-  },
+  ...tests,
   {
     type: 'standard',
     content: {
@@ -169,19 +121,7 @@ Run your second example yourself. **Bring back** the result you expected and the
   },
 
   // 3. Recover when an approach fails.
-  {
-    type: 'standard',
-    content: {
-      title: 'Pick the right conversation',
-      icon: 'brain',
-      points: [
-        '**Returning tomorrow?** Give the chat a useful name with `/rename`. Reopen it with `codex resume` from the shell',
-        '**Two plausible fixes?** Use `/fork` to explore the second plan. Both chats can still edit the same files',
-        '**Long investigation?** Save the key observations, then use `/compact` to shorten the history',
-        '**Fresh diagnosis?** Use `/new` and share only the symptoms, evidence and constraints',
-      ],
-    },
-  },
+  ...recovery,
   {
     type: 'standard',
     content: {
@@ -222,19 +162,7 @@ Run your second example yourself. **Bring back** the result you expected and the
   },
 
   // 4. Review the actual change.
-  {
-    type: 'standard',
-    content: {
-      title: 'Make the review earn its keep',
-      icon: 'search',
-      points: [
-        'Run `/review` on the change. Start with the finding most likely to affect a user',
-        'Ask “What input reaches this line? Show the path from the caller.”',
-        'Turn the strongest finding into a failing test before asking for a fix',
-        'Ask for a final list of checks run, results and anything skipped. Follow up on missing evidence',
-      ],
-    },
-  },
+  ...review,
   {
     type: 'comparison',
     content: {
@@ -282,19 +210,7 @@ Check the strongest claim yourself. No findings? Try a case the reviewer missed.
   },
 
   // 5. Turn a repeated correction into a working habit.
-  {
-    type: 'standard',
-    content: {
-      title: 'Make the next session easier',
-      icon: 'check',
-      points: [
-        'Put the shortest reliable test command in `AGENTS.md`. Include the directory to run it from',
-        'Keep local conventions near the code they apply to. Check for a nested `AGENTS.md` first',
-        'Browse `/skills` before writing a new routine. Try an existing skill on a small example',
-        'Test your instructions in a fresh chat. See whether Codex can repeat the task without coaching',
-      ],
-    },
-  },
+  ...reuse,
   {
     type: 'three-way',
     content: {
@@ -333,45 +249,7 @@ Keep one useful test, instruction or reusable prompt. Try it on a different exam
 **Bring back** the thing you’ll use tomorrow.`,
     },
   },
-  {
-    type: 'standard',
-    content: {
-      title: 'ICC — Challenge the search bot',
-      icon: 'search',
-      points: [
-        'Give Codex a sample Jira issue and a Zendesk ticket about the same fault that use different words',
-        'Add a decoy that also says “timeout” but describes a different failure',
-        'Ask “Which sentence in each ticket supports the match? Link back to both records.”',
-        'Hide the resolution in one example. Does the bot admit when the fix is unknown?',
-      ],
-    },
-  },
-  {
-    type: 'standard',
-    content: {
-      title: 'ICC — Check the C# port of CT',
-      icon: 'code',
-      points: [
-        'Capture one synthetic transaction and the verdict from the existing CT. Keep that result as your reference',
-        'Ask Codex to trace the decision and identify the smallest input change that should flip it',
-        'Run both inputs through the old and new code. Compare verdicts and reason codes side by side',
-        'If the results differ, ask for the first intermediate value that diverges. Check it before changing the port',
-      ],
-    },
-  },
-  {
-    type: 'standard',
-    content: {
-      title: 'ICC — Catch a missing file',
-      icon: 'check',
-      points: [
-        'Start with a complete sample release. Ask Codex to predict what a clean report looks like',
-        'In a copy, move a required applet into the wrong folder. Can a filename-only check spot it?',
-        'Try an unreadable checklist. Make sure the tool distinguishes “could not check” from “all present”',
-        'Run the checker twice. Compare the reports and confirm the release files stayed unchanged',
-      ],
-    },
-  },
+  ...icc,
   {
     type: 'standard',
     content: {
