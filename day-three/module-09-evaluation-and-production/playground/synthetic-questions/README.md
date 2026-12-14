@@ -32,6 +32,11 @@ def right_answer(item):
     ...
 ```
 
+**Your task:** take the first three questions in `output/questions.json`. Cover the answers and work them out from the [handbook](../../data/kerrick/handbook.md). Now compare your answers with the writer’s and the checker’s. Do `carrier_weight_t` and `material` match the actual question? If not, could the checker still pass it?
+
+<details>
+<summary>Compare with one batch of generated questions</summary>
+
 ```text
 gpt-6-luna wrote 20 questions, each with its own answer. Checked in code:
   answer right: 16
@@ -54,9 +59,11 @@ v2 answered the 16 questions whose answers were right: 15 right
 - **It wrote edge cases on purpose.** 2.4 t and 2.5 t sit either side of the KR 300 and KR 700 boundary, because the prompt asked for hard cases. But most questions follow one pattern, as in [messy-questions](../messy-questions/).
 - **The grader passed 15 of 16 replies.** The remaining reply described the correct tool for asphalt, a 160 mm moil point, without giving the part number `T160-M`. Would you have passed it?
 
+</details>
+
 ## Try this
 
-1. **More questions.** Set `HOW_MANY = 100`. Does the share of wrong answers change as the model writes more?
+1. **Check a boundary.** Compare the results of `right_answer` for limestone at 5.9, 5.95 and 6.0 tonnes. What does `None` mean here?
 2. **A bigger writer.** Set `WRITER = "gpt-6.1-terra"`. Are its answer keys better, its questions harder, or both?
 3. **Fix the checker.** Make `right_answer` handle "layered limestone" and "hard granite". How many words for materials does it take before every question is covered?
 4. **Claims, not selection.** Ask for warranty claim scenarios instead (a breaker's age, hours, carrier weight and service history), and check them with `decide` from `data/kerrick/policy.py`. Are model-written claims harder than demo 3's templates?

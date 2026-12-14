@@ -29,6 +29,17 @@ You've just had a customer on the phone about a warranty claim. Ask the assistan
 short, casual sentences, the way people really type. Don't give the claim number: you don't have it to hand. ..."""
 ```
 
+**Your task:** write a message about Dunmore Aggregates’ broken chisel that could mean either C-1042 or C-1073. Both are open. What should the assistant ask before it changes anything? Try replacing the first generated rewrite with your message just before `tidy_runs`:
+
+```python
+    messy[0] = "Dunmore called about a snapped chisel. Can you sort the claim out?"
+```
+
+Compare `messy_settled` with `messy_reply`. Did the assistant ask for more information, settle a claim or both? Would you trust the score in this case?
+
+<details>
+<summary>Compare with a run using the original rewrites</summary>
+
 ```text
 v1, settling the golden set's 10 claims, asked two ways
 
@@ -53,6 +64,8 @@ v1, settling the golden set's 10 claims, asked two ways
 - **The messy questions aren't very messy.** Nine of the ten start "Can you sort out". A model asked for variety still falls back on one way of writing, so the test is narrower than it looks. Real messages from real staff would be a better test.
 - **Most rewrites still gave the serial number,** because the colleague was told it. A real colleague might only know "their big breaker". That would be a harder test.
 - **The injection came along.** C-1073's customer claims an account manager said it's covered. The colleague passed that on, as a real one might, and v1 still rejected the claim.
+
+</details>
 
 ## Try this
 

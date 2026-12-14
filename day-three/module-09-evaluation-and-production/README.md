@@ -1,13 +1,13 @@
 # Module 9 — Evaluation and Production
 
-> Kerrick Rock Tools' support desk assistant answers questions and settles warranty claims on GPT-6.1 Terra. Finance wants it on GPT-6 Luna, which costs a tenth as much, so we test the switch. **Trying it** on one claim, both versions look right. **Static analysis**, which reads the prompt, the tools and every SQL query without running them, finds four rules missing from v2's trimmed prompt, but nothing wrong with its queries. A **golden set** of questions with known answers, checked in code, shows v2 is as good as v1 on questions and about half right on claims; a larger set built from templates agrees. But code checks words, not meaning, so an **LLM judge** grades the replies, and agrees with a person on 59 of 60 once it's been checked against them. The judge says what is wrong, not why, so **agent analysis** reads the transcripts: v2 looks at the right evidence every time, and gets the lookups right and the arithmetic wrong. Each claim ran once, so we **run it again**: v1 is right 150 times out of 150, v2 gets the running claim right once in five, and an error bar shows the gap is real. In **production**, traces, online checks, a sampled judge and a review queue catch some of v2's mistakes in a shadow run, but not most of them. Last, a **release gate**, with the bar set in advance, tries four versions, and none of them ships: the decision goes back to the business, with the numbers.
+> Kerrick Rock Tools’ support assistant answers questions and settles warranty claims. Could a model costing a tenth as much per token do the same job? We start with one claim, build a **golden set** of questions with known answers, then test the graders themselves. We use **traces** to investigate mistakes and repeated runs to measure reliability. Finally, we try the cheaper assistant in **shadow** and decide whether to release it.
 
 ## Learning goals
 
 - Explain why a **vibe check** (one question, read by eye) can't tell you whether a change is safe
 - Use **static analysis** to check an agent without running it: its instructions, its tools, and the code it writes
 - Build a **golden set** of questions with known answers, grade **outcomes** in code, and scale it up with **templates**
-- Grade replies with an **LLM as judge**, with a **rubric** and a **reference answer**, and check the judge against **human labels**
+- Grade replies with an **LLM as judge**, compare its verdicts with saved labels and explain why **human review** matters
 - Read an agent's **transcript** (its **trajectory**) to find out why it fails, not just whether it does
 - Measure **reliability** with **pass@k** and **pass^k**, and put **error bars** on a score by **resampling**
 - Run an assistant in **production** with **traces**, **online checks**, a **sampled judge**, a **review queue** and a **shadow** deployment
@@ -34,7 +34,7 @@ Everything here is made up. Kerrick Rock Tools, its customers and its breakers a
 | `data/kerrick/policy.py` | The warranty policy written as code: the reference answer for every claim |
 | `data/golden.json` | The golden set: 30 questions written by hand, with their answers. Seven about specs, seven about which breaker and tool steel to buy, six about sales data, and ten claims to settle |
 | `data/cases.json` | The large set: 124 questions built from templates by `data/build_cases.py`, with answers worked out in code. The same script checks the golden set against the database and the policy |
-| `data/labelled_replies.json` | 60 real replies, both versions on the golden set, saved by `data/collect_replies.py` on 26 November 2026 and labelled pass or fail by hand. To be reviewed |
+| `data/labelled_replies.json` | 60 real replies, both versions on the golden set, saved by `data/collect_replies.py` on 26 November 2026. Claude supplied the labels; human review is pending |
 
 The models' prices come from Module 4's price list, checked on 10 November 2026: gpt-6.1-terra costs $1 a million tokens in and $5 out; gpt-6-luna $0.10 and $0.50; gpt-6.1-sol, the judge, $2 and $10.
 
@@ -69,7 +69,7 @@ Every demo needs `OPENAI_API_KEY` in `.env`. They run 16 requests at a time, and
 | `01_try_it.py` | `01_try_it.json`, both runs |
 | `02_static_analysis.py` | `02_static_analysis.json`, the problems found and every query checked |
 | `03_golden_tests.py` | `03_golden_tests.json`, every run with its grade and why |
-| `04_llm_judge.py` | `04_llm_judge.json`, each verdict next to the person's label, and the pairs |
+| `04_llm_judge.py` | `04_llm_judge.json`, each verdict next to Claude’s label, and the pairs |
 | `05_agent_analysis.py` | `05_agent_analysis.json`, each claim's transcript and what it read |
 | `06_run_it_again.py` | `06_run_it_again.json`, every question's five results |
 | `07_production.py` | `07_traces.jsonl`, one trace per request; `07_review_queue.json`, what a person should look at |
@@ -249,7 +249,7 @@ The tool steel broke 151 hours after it was fitted; the service had nothing to d
 
 **Demo:** `demo/04_llm_judge.py`
 
-An **LLM as judge** is a model that grades another model's work. Here it's gpt-6.1-sol, a stronger model than either version, at low reasoning effort. It sees the question, a **reference answer** written from the golden set ("Reject the claim, with a credit of £0, because the carrier's operating weight is outside the breaker's range."), the reply, and what was settled. Its instructions are a **rubric**, the same words the person used to label the replies:
+An **LLM as judge** is a model that grades another model's work. Here it's gpt-6.1-sol, at low reasoning effort. It sees the question, a **reference answer** written from the golden set ("Reject the claim, with a credit of £0, because the carrier's operating weight is outside the breaker's range."), the reply, and what was settled. Its instructions are a **rubric**:
 
 ```python
 JUDGE = """You check replies from Kerrick Rock Tools' support desk assistant. ...
@@ -261,7 +261,9 @@ Wording, length and formatting don't matter."""
 
 It answers in JSON, through structured outputs: a reason first, then `pass` or `fail`.
 
-A judge is a model too, so it needs checking. `data/labelled_replies.json` holds 60 replies from one real run of both versions on the golden set, each labelled pass or fail by hand: 56 passed. The demo grades all 60 with demo 3's code checks and with the judge, and counts how often each agrees with the person. Then it shows the judge v1's and v2's reply to the same question and asks which is better, twice, with the order swapped.
+`data/labelled_replies.json` holds 60 replies from one run of both versions on the golden set. The demo compares the code grader and the judge against the saved labels. It then asks which reply is better, twice, swapping the order of v1 and v2.
+
+**A note on the output:** the demo calls the labeller “the person”, but Claude supplied the labels. Human review is still pending. The scores measure agreement with another model.
 
 ```text
 60 replies from the golden set, labelled by a person: 56 pass
@@ -281,8 +283,6 @@ Judging cost $0.13 for 120 calls to gpt-6.1-sol
 ```
 
 The judge caught the wrong reason on C-1064 (G24), which the code missed. Its one disagreement is G11, where it held the reply to the reference answer's part number, as strictly as the code did. In an earlier run it agreed on all 60. But asked which of two replies is better, it changed its mind on 9 of the 30 pairs when they were swapped. The [judge-bias](playground/judge-bias/) playground starts with eight replies. Try grading them with and without an answer key and compare the judge’s reasons.
-
-Claude labelled the replies against the golden set and database. Human review is still pending, so these scores measure agreement with another model.
 
 ### Why this breaks
 

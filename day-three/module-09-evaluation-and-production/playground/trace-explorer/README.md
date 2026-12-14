@@ -27,6 +27,11 @@ EXPENSIVE = 0.01  # dollars: alert on anything dearer
 REQUESTS_A_DAY = 500  # to turn the averages into a monthly bill
 ```
 
+**Your task:** the support lead can review three alerts a day. Run the script, then adjust `SLOW` and `EXPENSIVE` so v1 raises at most three alerts on these 60 requests. Use `output/alerts.json` to pick one request worth investigating. Would the same thresholds work for v2?
+
+<details>
+<summary>Compare with the original thresholds</summary>
+
 ```text
 120 traces: 60 from v1, 60 from v2
 
@@ -54,6 +59,8 @@ Alerts: 2 traces slower than 10 s or dearer than $0.01
 - **Almost all the tokens are going in.** v1 sent about 31 tokens in for every one that came out. Most of them are the same every time: the instructions and the handbook, about 1,500 tokens, sent again with every call. That's why demo 2 could estimate a call's cost without running it.
 - **The real calls were bigger than demo 2's estimate.** Demo 2 guessed about 1,443 tokens a call for v1, from the length of its prompt. A spec question, which is one call, really sent about 1,530. The average is higher again, 1,731, because later calls in a conversation also carry the tool results so far.
 - **Nothing was very slow.** The slowest request took ten seconds. An alert at 10 seconds catches two claims, both from v1, and an alert at a cent catches none. Whether those thresholds are right depends on who's waiting.
+
+</details>
 
 ## Try this
 
