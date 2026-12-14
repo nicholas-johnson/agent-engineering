@@ -1,4 +1,4 @@
-import { setup, tests, recovery, review, reuse, icc } from './tips.js';
+import { setup, tests, recovery, goals, review, reuse, icc } from './tips.js';
 
 export const slides = [
   {
@@ -20,7 +20,7 @@ export const slides = [
   {
     type: 'standard',
     content: {
-      title: 'Check-in — Where are you?',
+      title: 'Where are you starting?',
       icon: 'users',
       points: [
         'Tell us what you’re fixing in one sentence',
@@ -162,6 +162,7 @@ Run your second example yourself. **Bring back** the result you expected and the
   },
 
   // 4. Review the actual change.
+  ...goals,
   ...review,
   {
     type: 'comparison',
