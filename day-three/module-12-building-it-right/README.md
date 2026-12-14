@@ -1,6 +1,6 @@
 # Module 12 — Getting Better Results with Codex
 
-> How do I know Codex's done it right? Carry on with your own code from [Module 11](../module-11-planning-a-project/). Make one small change, check what happened and keep one improvement to the way you work.
+> How do I know the change works? Carry on with your own code from [Module 11](../module-11-planning-a-project/). Make one small change, check what happened and keep one improvement to the way you work.
 
 ## Start with the evidence you want
 
