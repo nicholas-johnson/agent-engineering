@@ -20,7 +20,7 @@
     "slides:10": "pnpm --filter @agent-engineering/module-10-slides dev",
     "slides:11": "pnpm --filter @agent-engineering/module-11-slides dev",
     "slides:12": "pnpm --filter @agent-engineering/module-12-slides dev",
-    "slides:day-one-closing": "pnpm --filter @agent-engineering/day-one-closing-slides dev",
+    "slides:day-01-closing": "pnpm --filter @agent-engineering/day-01-closing-slides dev",
     "slides:day-two-recap": "pnpm --filter @agent-engineering/day-two-recap-slides dev",
     "slides:day-two-closing": "pnpm --filter @agent-engineering/day-two-closing-slides dev",
     "slides:pdf": "node scripts/export-slides-pdf.mjs",

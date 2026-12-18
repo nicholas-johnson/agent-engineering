@@ -2,7 +2,7 @@
 
 When a long context has never been seen, **backoff** tries a shorter one: five words, then four, then three, then two, then one. You'll complete a sentence and see which window each word came from.
 
-From the module folder (`day-one/module-01-intro-to-language-models`):
+From the module folder (`day-01/module-01-intro-to-language-models`):
 
 ```bash
 uv run python playground/backoff/play.py
@@ -64,5 +64,5 @@ For discussion. There are no right answers.
 
 ## Further reading
 
-- **Katz, S. M. (1987). "Estimation of probabilities from sparse data for the language model component of a speech recognizer." *IEEE Transactions on Acoustics, Speech, and Signal Processing* 35(3):400–401.** Two pages that introduced backoff, and kept the probabilities adding up to 1. This playground is that idea.
-- **Brants, T., Popat, A. C., Xu, P., Och, F. J. & Dean, J. (2007). "Large Language Models in Machine Translation." *EMNLP-CoNLL 2007*.** Counting models trained on up to two trillion words. At that scale a version they called "stupid backoff" worked as well as the careful one.
+- **Katz, S. M. (1987). "Estimation of probabilities from sparse data for the language model component of a speech recognizer." _IEEE Transactions on Acoustics, Speech, and Signal Processing_ 35(3):400–401.** Two pages that introduced backoff, and kept the probabilities adding up to 1. This playground is that idea.
+- **Brants, T., Popat, A. C., Xu, P., Och, F. J. & Dean, J. (2007). "Large Language Models in Machine Translation." _EMNLP-CoNLL 2007_.** Counting models trained on up to two trillion words. At that scale a version they called "stupid backoff" worked as well as the careful one.

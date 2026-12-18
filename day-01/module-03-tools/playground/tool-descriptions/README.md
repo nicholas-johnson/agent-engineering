@@ -2,7 +2,7 @@
 
 A tool's description is all the model knows about it. You'll give the model the same square root function three times, each time with a different description.
 
-From the module folder (`day-one/module-03-tools`):
+From the module folder (`day-01/module-03-tools`):
 
 ```bash
 uv run python playground/tool-descriptions/play.py
@@ -21,11 +21,11 @@ Needs `OPENAI_API_KEY` in `.env`. The results are written to `playground/tool-de
 
 There's no MCP server here: tools are defined straight in the Responses API, which is all MCP was doing for us. The same function is offered three times:
 
-| Label | Description |
-|-------|-------------|
+| Label   | Description                                                       |
+| ------- | ----------------------------------------------------------------- |
 | `clear` | "Return the square root of a number, exactly, to full precision." |
-| `vague` | "Does a calculation." |
-| `wrong` | "Returns the cube root of a number." |
+| `vague` | "Does a calculation."                                             |
+| `wrong` | "Returns the cube root of a number."                              |
 
 ```text
 === clear: "Return the square root of a number, exactly, to full precision." ===
@@ -53,7 +53,7 @@ So descriptions matter less than you might think when there's one obvious tool, 
 2. **Make it decide.** Ask a question that doesn't need a tool at all ("What is the capital of France?"). Does it ever call the tool anyway?
 3. **Names matter too.** Rename the function from `calculate` to `square_root`, and keep the vague description. Does the name do the work the description wasn't doing?
 4. **Describe the arguments.** Add `"description": "The number to take the square root of"` to the `number` property. Does anything change?
-5. **Tell it when not to.** Write a description that says when *not* to use the tool, for example "Only for numbers over a million". Ask for the square root of 49.
+5. **Tell it when not to.** Write a description that says when _not_ to use the tool, for example "Only for numbers over a million". Ask for the square root of 49.
 
 ## Questions
 

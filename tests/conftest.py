@@ -39,7 +39,7 @@ load_dotenv(REPO_ROOT / ".env")
 
 
 def find_module(slug: str) -> str:
-    """Resolve a module folder by slug (e.g. 'tools' -> 'day-one/module-03-tools')."""
+    """Resolve a module folder by slug (e.g. 'tools' -> 'day-01/module-03-tools')."""
     matches = sorted(REPO_ROOT.glob(f"day-*/module-*-{slug}"))
     assert len(matches) == 1, f"Expected one module matching *-{slug}, found {matches}"
     return str(matches[0].relative_to(REPO_ROOT))

@@ -2,7 +2,7 @@
 
 A complete streaming chatbot, with every setting at the top of the file. You'll chat with it, change a setting, and see what that does to the replies.
 
-From the module folder (`day-one/module-02-building-a-chatbot`):
+From the module folder (`day-01/module-02-building-a-chatbot`):
 
 ```bash
 uv run python playground/chatbot/play.py
@@ -28,17 +28,17 @@ Bot: A token is a piece of text—such as a word, part of a word, or punctuation
 
 ## The settings
 
-| Setting | Default | What it does |
-|---------|---------|--------------|
-| `MODEL` | `"gpt-6-luna"` | Which model answers. Try `"gpt-6-sol"` |
-| `REASONING_EFFORT` | `"none"` | How much the model "thinks" before answering: `"none"`, `"low"`, `"medium"`, `"high"` |
-| `TEMPERATURE` | `1.0` | How adventurous its word choices are, from 0 to 2 |
-| `MAX_OUTPUT_TOKENS` | `500` | The longest reply it is allowed to write |
-| `INSTRUCTIONS` | a helpful assistant | Who it is and how it behaves |
+| Setting             | Default             | What it does                                                                          |
+| ------------------- | ------------------- | ------------------------------------------------------------------------------------- |
+| `MODEL`             | `"gpt-6-luna"`      | Which model answers. Try `"gpt-6-sol"`                                                |
+| `REASONING_EFFORT`  | `"none"`            | How much the model "thinks" before answering: `"none"`, `"low"`, `"medium"`, `"high"` |
+| `TEMPERATURE`       | `1.0`               | How adventurous its word choices are, from 0 to 2                                     |
+| `MAX_OUTPUT_TOKENS` | `500`               | The longest reply it is allowed to write                                              |
+| `INSTRUCTIONS`      | a helpful assistant | Who it is and how it behaves                                                          |
 
 ## Things to notice
 
-- Set `REASONING_EFFORT = "low"` and you get an error: *"Unsupported parameter: 'temperature' is not supported with this model."* The model is fine. Temperature only works when reasoning effort is `"none"`, so delete the `temperature=` line too.
+- Set `REASONING_EFFORT = "low"` and you get an error: _"Unsupported parameter: 'temperature' is not supported with this model."_ The model is fine. Temperature only works when reasoning effort is `"none"`, so delete the `temperature=` line too.
 - Set `MAX_OUTPUT_TOKENS = 20` and ask for a story. The reply just stops mid-sentence.
 
 ## Try this
@@ -59,5 +59,5 @@ For discussion. There are no right answers.
 
 ## Further reading
 
-- **Ouyang, L. et al. (2022). "Training language models to follow instructions with human feedback." *NeurIPS 2022*.** [arXiv:2203.02155](https://arxiv.org/abs/2203.02155). InstructGPT, the ancestor of this chatbot. Figure 2 is how a next-token predictor was trained to answer a question rather than continue it.
+- **Ouyang, L. et al. (2022). "Training language models to follow instructions with human feedback." _NeurIPS 2022_.** [arXiv:2203.02155](https://arxiv.org/abs/2203.02155). InstructGPT, the ancestor of this chatbot. Figure 2 is how a next-token predictor was trained to answer a question rather than continue it.
 - **OpenAI, [Text generation](https://developers.openai.com/api/docs/guides/text).** The settings at the top of `play.py` — model, instructions, temperature, length — as the API documents them.

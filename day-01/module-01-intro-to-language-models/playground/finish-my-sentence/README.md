@@ -2,7 +2,7 @@
 
 Type the start of a sentence and watch all four counting models finish it, side by side. When a model reaches a context it has never seen, it gives up and prints `[stuck]`.
 
-From the module folder (`day-one/module-01-intro-to-language-models`):
+From the module folder (`day-01/module-01-intro-to-language-models`):
 
 ```bash
 uv run python playground/finish-my-sentence/play.py
@@ -50,5 +50,5 @@ For discussion. There are no right answers.
 
 ## Further reading
 
-- **Shannon, C. E. (1948). "A Mathematical Theory of Communication." *Bell System Technical Journal* 27(3):379–423.** Look for *"The series of approximations to English"*. He generates text from letter counts, then from word counts, and it gets closer to English each time. This playground is that experiment.
-- **Jurafsky, D. & Martin, J. H. *Speech and Language Processing* (3rd edition draft).** The chapter on n-gram language models, free at [web.stanford.edu/~jurafsky/slp3](https://web.stanford.edu/~jurafsky/slp3/). The four counting models, with the maths written out.
+- **Shannon, C. E. (1948). "A Mathematical Theory of Communication." _Bell System Technical Journal_ 27(3):379–423.** Look for _"The series of approximations to English"_. He generates text from letter counts, then from word counts, and it gets closer to English each time. This playground is that experiment.
+- **Jurafsky, D. & Martin, J. H. _Speech and Language Processing_ (3rd edition draft).** The chapter on n-gram language models, free at [web.stanford.edu/~jurafsky/slp3](https://web.stanford.edu/~jurafsky/slp3/). The four counting models, with the maths written out.

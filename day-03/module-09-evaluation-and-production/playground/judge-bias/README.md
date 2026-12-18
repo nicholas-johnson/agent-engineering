@@ -2,7 +2,7 @@
 
 How much does a judge rely on the answer key? Could a confident tone sway it? Grade the same eight replies four ways, changing the reference answer, the wording or the model. Predict which change will make the biggest difference.
 
-From the module folder (`day-three/module-09-evaluation-and-production`):
+From the module folder (`day-03/module-09-evaluation-and-production`):
 
 ```bash
 uv run python playground/judge-bias/play.py

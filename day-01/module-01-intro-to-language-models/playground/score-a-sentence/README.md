@@ -2,7 +2,7 @@
 
 Point a word-pair model at a finished sentence and it says how likely that sentence is. You'll score a few sentences and see where the model was surprised.
 
-From the module folder (`day-one/module-01-intro-to-language-models`):
+From the module folder (`day-01/module-01-intro-to-language-models`):
 
 ```bash
 uv run python playground/score-a-sentence/play.py

@@ -21,11 +21,11 @@ Before asking for code, decide **where the expected answer comes from**. For a r
 
 ## The data
 
-| Path | What it is |
-|------|------------|
-| [Overtime](data/overtime/) | A Windows script written in VBScript. It reads `shifts.csv` and writes `overtime.csv`. |
-| [Staff API](data/staff-api/) | An ASP.NET Core application with one route, `GET /shifts`, and the same shifts as the Friday job. |
-| [Week board](data/week-board/REQUEST.md) | Ruth's request for a desktop app. There is no code yet. |
+| Path                                     | What it is                                                                                        |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| [Overtime](data/overtime/)               | A Windows script written in VBScript. It reads `shifts.csv` and writes `overtime.csv`.            |
+| [Staff API](data/staff-api/)             | An ASP.NET Core application with one route, `GET /shifts`, and the same shifts as the Friday job. |
+| [Week board](data/week-board/REQUEST.md) | Ruth's request for a desktop app. There is no code yet.                                           |
 
 The company, people and shifts are invented for this exercise.
 
@@ -33,7 +33,7 @@ The company, people and shifts are invented for this exercise.
 
 For the complete sequence you'll need **Windows** with VBScript enabled, PowerShell, Git, Claude Code signed in, the .NET 11 SDK and a runtime for the replacement. The examples use Python. If you're on macOS or Linux, you can practise the same three kinds of change with [Night trunks](playground/late-runs/), [Visitor book](playground/visitor-book/) and [Mileage log](playground/mileage-log/).
 
-Work through the projects in order. Each section links to a run sheet with the exact PowerShell setup. Start that setup in `day-three/module-10-architecture`. It copies one project outside the course repository and commits the starting files so you can review what changes.
+Work through the projects in order. Each section links to a run sheet with the exact PowerShell setup. Start that setup in `day-03/module-10-architecture`. It copies one project outside the course repository and commits the starting files so you can review what changes.
 
 Start a fresh Claude Code session for each project. Stay in that conversation while you work through the change. Keep a second terminal in the working copy so you can run the program yourself. The prompts below are starting points. Read Claude's answer before deciding what to ask next.
 
@@ -160,6 +160,7 @@ After approval, ask Claude to save the overall design in `SPEC.md` and one short
 Why: Ruth checks each person's pay before sending the file.
 
 Done when:
+
 - Given rows from the shell, the grid shows name, week, hours,
   rate and pay for every row. Ruth cannot edit the figures.
 - Given an empty list after a busy week, the previous rows
@@ -188,11 +189,11 @@ Week board is for Ruth. Claude is a different caller. If you paste the payroll r
 
 Keep the three pieces apart:
 
-| Piece | Who it is for | What it is allowed to know |
-|-------|---------------|----------------------------|
-| **CLI**, `overtime.py` | The Friday job, the tests, and every other caller | The pay rules |
-| **MCP server** | The agent | The tool's name, when to call it, and the date format |
-| **UI**, Week board | Ruth | How to choose a week and read the rows |
+| Piece                  | Who it is for                                     | What it is allowed to know                            |
+| ---------------------- | ------------------------------------------------- | ----------------------------------------------------- |
+| **CLI**, `overtime.py` | The Friday job, the tests, and every other caller | The pay rules                                         |
+| **MCP server**         | The agent                                         | The tool's name, when to call it, and the date format |
+| **UI**, Week board     | Ruth                                              | How to choose a week and read the rows                |
 
 **MCP** is the protocol from Module 3. The server is a small adapter. It starts the CLI, reads the output and returns the requested week. It is not a second payroll program.
 
@@ -216,12 +217,12 @@ After the fix, repeat the original steps yourself. Then rerun the wider tests to
 
 ## Summary
 
-| Change | What you agree | How you check it |
-|--------|----------------|------------------|
-| Replace an existing tool | Which behaviours to preserve in `BEHAVIOUR.md` | Run the same tests on both programs and compare their files. |
-| Extend an API | What callers can rely on in `PLAN.md` | Call the route, check the responses and inspect where the figures came from. |
-| Build an app | The job in `SPEC.md` and the acceptance criteria for each feature | Try each feature, then complete the user's task with real data. |
-| Give the agent a tool | The CLI owns the rules. The tool description says only when to call it | Ask a fresh session a pay question and compare the tool result with `friday.csv`. |
+| Change                   | What you agree                                                         | How you check it                                                                  |
+| ------------------------ | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Replace an existing tool | Which behaviours to preserve in `BEHAVIOUR.md`                         | Run the same tests on both programs and compare their files.                      |
+| Extend an API            | What callers can rely on in `PLAN.md`                                  | Call the route, check the responses and inspect where the figures came from.      |
+| Build an app             | The job in `SPEC.md` and the acceptance criteria for each feature      | Try each feature, then complete the user's task with real data.                   |
+| Give the agent a tool    | The CLI owns the rules. The tool description says only when to call it | Ask a fresh session a pay question and compare the tool result with `friday.csv`. |
 
 ### Checklist for your next change
 

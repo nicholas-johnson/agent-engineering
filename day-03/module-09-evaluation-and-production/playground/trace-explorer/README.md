@@ -2,7 +2,7 @@
 
 Which requests keep the support desk waiting? Which cost the most? Explore 120 traces from a simulated day at Kerrick’s support desk, then decide when you’d want an alert.
 
-From the module folder (`day-three/module-09-evaluation-and-production`):
+From the module folder (`day-03/module-09-evaluation-and-production`):
 
 ```bash
 uv run python playground/trace-explorer/play.py

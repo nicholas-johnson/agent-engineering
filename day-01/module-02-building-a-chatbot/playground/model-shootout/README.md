@@ -2,7 +2,7 @@
 
 The same questions, sent to four different OpenAI models. You'll compare how long each takes, how many tokens it uses, and what it answers.
 
-From the module folder (`day-one/module-02-building-a-chatbot`):
+From the module folder (`day-01/module-02-building-a-chatbot`):
 
 ```bash
 uv run python playground/model-shootout/play.py
@@ -54,5 +54,5 @@ For discussion. There are no right answers.
 
 ## Further reading
 
-- **Wei, J. et al. (2022). "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models." *NeurIPS 2022*.** [arXiv:2201.11903](https://arxiv.org/abs/2201.11903). Asking a model to work step by step before it answers. The reasoning tokens in `shootout.json` are that step, built into the model.
+- **Wei, J. et al. (2022). "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models." _NeurIPS 2022_.** [arXiv:2201.11903](https://arxiv.org/abs/2201.11903). Asking a model to work step by step before it answers. The reasoning tokens in `shootout.json` are that step, built into the model.
 - **OpenAI, [Reasoning](https://developers.openai.com/api/docs/guides/reasoning).** What the effort levels change, and which parameters stop working once reasoning is on.

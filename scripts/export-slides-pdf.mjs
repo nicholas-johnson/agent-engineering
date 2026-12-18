@@ -49,7 +49,7 @@ Usage:
   pnpm slides:pdf              all modules, plus pdf/slides.pdf
   pnpm slides:pdf 10           one module, by number
   pnpm slides:pdf 03 langchain several modules, concatenated when more than one
-  pnpm slides:pdf day-one-closing   a day's closing deck
+  pnpm slides:pdf day-01-closing   a day's closing deck
   pnpm slides:pdf day-two-recap     a day's opening recap deck
 `);
 }

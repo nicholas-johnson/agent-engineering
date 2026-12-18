@@ -31,7 +31,7 @@ Pause. Let the screen do the work.
 
 ### 2. The odd bit
 
-> "They all start off right, then drift away. It isn't calculating. It's guessing what a square root *looks like*."
+> "They all start off right, then drift away. It isn't calculating. It's guessing what a square root _looks like_."
 
 **Screen:** highlight the digits where each answer leaves the right one.
 
@@ -47,9 +47,9 @@ def square_root(number: float) -> float:
     return math.sqrt(number)
 ```
 
-> "But Python can't read a question. So we give this function to the AI as a tool. Now when I ask, it doesn't guess. It asks *me* to run `square_root` on 7,654,321. And this is a *tool call*. My code runs it and hands back the answer."
+> "But Python can't read a question. So we give this function to the AI as a tool. Now when I ask, it doesn't guess. It asks _me_ to run `square_root` on 7,654,321. And this is a _tool call_. My code runs it and hands back the answer."
 
-Put some warmth into "it asks *me*". The AI asking for help is the charming part. Then say "and this is a tool call" plainly, as the name for what just happened. The heading on screen changes from "It asks for help" to "A tool call" as you say it.
+Put some warmth into "it asks _me_". The AI asking for help is the charming part. Then say "and this is a tool call" plainly, as the name for what just happened. The heading on screen changes from "It asks for help" to "A tool call" as you say it.
 
 **Screen:** the transcript, with the `[tool]` line highlighted:
 
@@ -130,42 +130,42 @@ Cut. End the clip right there.
 
 The captions are the `<p class="cue">` lines in `index.html`. They are your autocue and the viewer's subtitles, so if you change the words, change them there too. Words in italics show in yellow.
 
-| Press | Caption: what you say | What else happens |
-|-------|-----------------------|-------------------|
-| — | I'm going to explain *MCP* to you in ninety seconds. | You, full-screen |
-| 1 | I asked an AI the same maths question three times. | — |
-| 2 | I got three different answers. | You shrink into the box at the bottom, the question appears, and three answers type themselves out |
-| 3 | All completely confident. | — |
-| 4 | All wrong. | The right answer, in green |
-| 5 | They all start off right, then drift away. | The wrong digits turn red, and the heading becomes "Right at first. Then guessing." |
-| 6 | It isn't calculating. | — |
-| 7 | It's guessing what a square root *looks like*. | — |
-| 8 | Python gets it right in one line. | The function, then its output types out |
-| 9 | But Python can't read a question. | The AI and Python side by side |
-| 10 | So we give this function to the AI as a *tool*. | "So we give the function to the AI as a **tool**." |
-| 11 | Now when I ask, it doesn't guess. | The question again |
-| 12 | It asks *me* to run square_root on 7,654,321. | The AI's request types out |
-| 13 | And this is a *tool call*. | The heading becomes "A tool call" |
-| 14 | My code runs it… | The result types out |
-| 15 | …and hands back the answer. | The AI's reply streams in, word by word |
-| 16 | Right first time. Every time. | — |
-| 17 | And that tool? It's the same function… | The function on its own |
-| 18 | …plus four lines. | The four lines open up around the function, and the heading becomes "An MCP server." |
-| 19 | That's an *MCP server*. | — |
-| 20 | So what does the wrapper give us? | "What the wrapper gives us" |
-| 21 | It's *discoverable*: any app can ask what tools it has. | The Discoverable card |
-| 22 | Each tool *describes itself*: its name, arguments and purpose. | The Described card |
-| 23 | It's a *standard*, so there's no custom glue for each app. | The Standard card |
-| 24 | And it's *separate*: the AI never sees your code. | The Separate card |
-| 25 | And here is what the AI *actually* sees. | "What the AI sees", with the tool's JSON |
-| 26 | Not your code. Just a name, a description and the arguments. | — |
-| 27 | Write it once, and Claude, Cursor and VS Code can all use it. | — |
-| 28 | Google has one for Gmail: your AI can search your inbox and draft replies. | "Real MCP servers", with a Gmail card |
-| 29 | And one for Calendar: it can find a free slot and book the meeting. | A Calendar card |
-| 30 | And now there's yours. | Your `maths` server joins them |
-| 31 | I'm Nicholas Johnson. I'm a principal dev working with AI. | You, full-screen again |
-| 32 | I'm doing a series on *AI fundamentals*. | — |
-| 33 | Follow if you'd like to know more. | — |
+| Press | Caption: what you say                                                      | What else happens                                                                                  |
+| ----- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| —     | I'm going to explain _MCP_ to you in ninety seconds.                       | You, full-screen                                                                                   |
+| 1     | I asked an AI the same maths question three times.                         | —                                                                                                  |
+| 2     | I got three different answers.                                             | You shrink into the box at the bottom, the question appears, and three answers type themselves out |
+| 3     | All completely confident.                                                  | —                                                                                                  |
+| 4     | All wrong.                                                                 | The right answer, in green                                                                         |
+| 5     | They all start off right, then drift away.                                 | The wrong digits turn red, and the heading becomes "Right at first. Then guessing."                |
+| 6     | It isn't calculating.                                                      | —                                                                                                  |
+| 7     | It's guessing what a square root _looks like_.                             | —                                                                                                  |
+| 8     | Python gets it right in one line.                                          | The function, then its output types out                                                            |
+| 9     | But Python can't read a question.                                          | The AI and Python side by side                                                                     |
+| 10    | So we give this function to the AI as a _tool_.                            | "So we give the function to the AI as a **tool**."                                                 |
+| 11    | Now when I ask, it doesn't guess.                                          | The question again                                                                                 |
+| 12    | It asks _me_ to run square_root on 7,654,321.                              | The AI's request types out                                                                         |
+| 13    | And this is a _tool call_.                                                 | The heading becomes "A tool call"                                                                  |
+| 14    | My code runs it…                                                           | The result types out                                                                               |
+| 15    | …and hands back the answer.                                                | The AI's reply streams in, word by word                                                            |
+| 16    | Right first time. Every time.                                              | —                                                                                                  |
+| 17    | And that tool? It's the same function…                                     | The function on its own                                                                            |
+| 18    | …plus four lines.                                                          | The four lines open up around the function, and the heading becomes "An MCP server."               |
+| 19    | That's an _MCP server_.                                                    | —                                                                                                  |
+| 20    | So what does the wrapper give us?                                          | "What the wrapper gives us"                                                                        |
+| 21    | It's _discoverable_: any app can ask what tools it has.                    | The Discoverable card                                                                              |
+| 22    | Each tool _describes itself_: its name, arguments and purpose.             | The Described card                                                                                 |
+| 23    | It's a _standard_, so there's no custom glue for each app.                 | The Standard card                                                                                  |
+| 24    | And it's _separate_: the AI never sees your code.                          | The Separate card                                                                                  |
+| 25    | And here is what the AI _actually_ sees.                                   | "What the AI sees", with the tool's JSON                                                           |
+| 26    | Not your code. Just a name, a description and the arguments.               | —                                                                                                  |
+| 27    | Write it once, and Claude, Cursor and VS Code can all use it.              | —                                                                                                  |
+| 28    | Google has one for Gmail: your AI can search your inbox and draft replies. | "Real MCP servers", with a Gmail card                                                              |
+| 29    | And one for Calendar: it can find a free slot and book the meeting.        | A Calendar card                                                                                    |
+| 30    | And now there's yours.                                                     | Your `maths` server joins them                                                                     |
+| 31    | I'm Nicholas Johnson. I'm a principal dev working with AI.                 | You, full-screen again                                                                             |
+| 32    | I'm doing a series on _AI fundamentals_.                                   | —                                                                                                  |
+| 33    | Follow if you'd like to know more.                                         | —                                                                                                  |
 
 Then press R to stop.
 
@@ -187,17 +187,17 @@ Repeat the promise, then the course plug:
 
 ## Where the material comes from
 
-From Module 4, `day-one/module-04-tools/`, except the two real servers:
+From Module 4, `day-01/module-04-tools/`, except the two real servers:
 
-| On screen | Source |
-|-----------|--------|
-| The three wrong answers and the right one | README, section 1 (`demo/01_maths.py`) |
-| The function | `demo/02_function.py` |
-| The transcript with the tool call | README, section 3 (`demo/03_agent.py`) |
-| The MCP server | `demo/03_maths_server.py` |
-| The four things the wrapper gives us | README, section 3: the server lists its tools, the name, description and arguments come from the function, any MCP client can use it, and the agent starts it as a separate program (`demo/03_agent.py`) |
-| The JSON the AI sees | The `tools` list built in `demo/03_agent.py` from the server's `list_tools()`, printed from a real run on 15 November 2026. Trimmed as described in the notes |
-| Reasoning taking 9 to 57 seconds | README, section 1, "What about reasoning?" |
-| Google's Gmail and Calendar MCP servers | Google's [Workspace MCP server announcement](https://workspaceupdates.googleblog.com/2026/05/agent-tools-and-security-updates-for-workspace-developers.html), May 2026: Gmail can search and draft, Calendar can find free times and manage events. Public developer preview. Checked 13 November 2026 |
+| On screen                                 | Source                                                                                                                                                                                                                                                                                                 |
+| ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The three wrong answers and the right one | README, section 1 (`demo/01_maths.py`)                                                                                                                                                                                                                                                                 |
+| The function                              | `demo/02_function.py`                                                                                                                                                                                                                                                                                  |
+| The transcript with the tool call         | README, section 3 (`demo/03_agent.py`)                                                                                                                                                                                                                                                                 |
+| The MCP server                            | `demo/03_maths_server.py`                                                                                                                                                                                                                                                                              |
+| The four things the wrapper gives us      | README, section 3: the server lists its tools, the name, description and arguments come from the function, any MCP client can use it, and the agent starts it as a separate program (`demo/03_agent.py`)                                                                                               |
+| The JSON the AI sees                      | The `tools` list built in `demo/03_agent.py` from the server's `list_tools()`, printed from a real run on 15 November 2026. Trimmed as described in the notes                                                                                                                                          |
+| Reasoning taking 9 to 57 seconds          | README, section 1, "What about reasoning?"                                                                                                                                                                                                                                                             |
+| Google's Gmail and Calendar MCP servers   | Google's [Workspace MCP server announcement](https://workspaceupdates.googleblog.com/2026/05/agent-tools-and-security-updates-for-workspace-developers.html), May 2026: Gmail can search and draft, Calendar can find free times and manage events. Public developer preview. Checked 13 November 2026 |
 
 The model's answers are random, so rerunning `demo/01_maths.py` gives different wrong answers. If you rerun it, update the numbers here.

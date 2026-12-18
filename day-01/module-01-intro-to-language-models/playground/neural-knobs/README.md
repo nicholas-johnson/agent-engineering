@@ -2,7 +2,7 @@
 
 The neural model from the module, with its settings out where you can change them. You'll train it, watch the loss fall, then complete sentences with the model you saved.
 
-From the module folder (`day-one/module-01-intro-to-language-models`):
+From the module folder (`day-01/module-01-intro-to-language-models`):
 
 ```bash
 uv run python playground/neural-knobs/train.py

@@ -2,7 +2,7 @@
 
 Every LLM API has a `temperature` setting. You'll complete the same sentence at five temperatures and see what that does to the probabilities.
 
-From the module folder (`day-one/module-01-intro-to-language-models`):
+From the module folder (`day-01/module-01-intro-to-language-models`):
 
 ```bash
 uv run python playground/temperature/play.py

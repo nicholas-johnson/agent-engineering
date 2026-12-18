@@ -2,7 +2,7 @@
 
 In demo 6, v1 beat v2 by 15 percentage points. How easy would it be to spot a smaller gap? Here we simulate two assistants, one right 90% of the time and the other 85%. Try predicting how often a test of just 30 questions will pick the better one.
 
-From the module folder (`day-three/module-09-evaluation-and-production`):
+From the module folder (`day-03/module-09-evaluation-and-production`):
 
 ```bash
 uv run python playground/how-many-questions/play.py

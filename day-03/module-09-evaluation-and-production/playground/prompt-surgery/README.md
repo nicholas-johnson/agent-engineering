@@ -2,7 +2,7 @@
 
 Which of the six rules in v1’s prompt would you miss most? Before you run the script, pick one rule from [the prompt](../../data/kerrick/prompt_v1.md). What would you measure to tell whether it made a difference?
 
-From the module folder (`day-three/module-09-evaluation-and-production`):
+From the module folder (`day-03/module-09-evaluation-and-production`):
 
 ```bash
 uv run python playground/prompt-surgery/play.py

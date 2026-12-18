@@ -2,7 +2,7 @@
 
 A small open model on your laptop, next to a hosted frontier model. You'll read both answers to the same four questions.
 
-From the module folder (`day-one/module-04-choosing-a-provider`):
+From the module folder (`day-01/module-04-choosing-a-provider`):
 
 ```bash
 uv run python playground/open-vs-closed/play.py
@@ -19,7 +19,7 @@ Needs `OPENAI_API_KEY` in `.env`, and Ollama running with `qwen3:1.7b` (`ollama 
 
 ---
 
-The four questions are a fact from *Alice*, a classic trick question, a translation and some code.
+The four questions are a fact from _Alice_, a classic trick question, a translation and some code.
 
 ```text
 === What is the March Hare's excuse for there being no room at the tea table? ===
@@ -48,7 +48,7 @@ The March Hare says there's **no room** because the table is already full—then
 1. **Your own questions.** Replace `QUESTIONS` with four things from your own work. Where is the small model good enough?
 2. **A fair fight.** Swap `gpt-6-luna` for a bigger open model through OpenRouter, such as `qwen/qwen3.8-max-0902` or `deepseek/deepseek-v4.1-flash`. Open versus closed, at the same size.
 3. **A judge.** Ask `gpt-6-luna` to read both answers to each question and say which is better, and why. Does it agree with you?
-4. **Give it the book.** Put the tea-party chapter of *Alice* (from Module 1's `data/`) in the instructions and ask the March Hare question again. Does the small model get it right when it has the text?
+4. **Give it the book.** Put the tea-party chapter of _Alice_ (from Module 1's `data/`) in the instructions and ask the March Hare question again. Does the small model get it right when it has the text?
 5. **Speed.** Time each answer. Which is faster: your laptop, or a data centre across the internet?
 
 ## Questions
@@ -61,5 +61,5 @@ For discussion. There are no right answers.
 
 ## Further reading
 
-- **Solaiman, I. (2023). "The Gradient of Generative AI Release: Methods and Considerations." *FAccT 2023*.** [arXiv:2302.04844](https://arxiv.org/abs/2302.04844). Figure 1. The two models here sit at different points on it: one you call, one you download.
+- **Solaiman, I. (2023). "The Gradient of Generative AI Release: Methods and Considerations." _FAccT 2023_.** [arXiv:2302.04844](https://arxiv.org/abs/2302.04844). Figure 1. The two models here sit at different points on it: one you call, one you download.
 - **Qwen Team (2025). "Qwen3 Technical Report."** [arXiv:2505.09388](https://arxiv.org/abs/2505.09388). The laptop model. Look for the small sizes, and how they are trained from the larger ones.

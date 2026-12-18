@@ -97,11 +97,7 @@
     {
       "name": "module-10-inbox",
       "runtimeExecutable": "uv",
-      "runtimeArgs": [
-        "run",
-        "python",
-        "day-three/module-10-architecture/app/start.py"
-      ],
+      "runtimeArgs": ["run", "python", "day-03/module-10-architecture/app/start.py"],
       "port": 8000
     }
   ]

@@ -14,7 +14,7 @@ For C-1045, the [database](../../data/kerrick/kerrick.sql) records a KR 2000 on 
 
 ## Run the starter
 
-From `day-three/module-09-evaluation-and-production`:
+From `day-03/module-09-evaluation-and-production`:
 
 ```bash
 uv run python playground/build-a-golden-test/play.py
@@ -75,4 +75,4 @@ For discussion. There are no right answers.
 
 ## Further reading
 
-**Ribeiro et al. (2020). [Beyond Accuracy: Behavioral Testing of NLP Models with CheckList](https://arxiv.org/abs/2005.04118). ACL 2020.** Look for *minimum functionality tests*. Which single behaviour does each of your checks test?
+**Ribeiro et al. (2020). [Beyond Accuracy: Behavioral Testing of NLP Models with CheckList](https://arxiv.org/abs/2005.04118). ACL 2020.** Look for _minimum functionality tests_. Which single behaviour does each of your checks test?

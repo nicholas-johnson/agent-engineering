@@ -4,7 +4,7 @@ Writing a large test set by hand takes time. Could a model do it for you?
 
 Ask a model to write 20 questions about choosing a breaker and tool steel, each with an answer. Python checks the answer key against the handbook’s rules. The assistant then tries the questions that pass.
 
-From the module folder (`day-three/module-09-evaluation-and-production`):
+From the module folder (`day-03/module-09-evaluation-and-production`):
 
 ```bash
 uv run python playground/synthetic-questions/play.py

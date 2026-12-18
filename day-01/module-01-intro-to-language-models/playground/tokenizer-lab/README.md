@@ -2,7 +2,7 @@
 
 How big should a token vocabulary be, and what happens to text the tokenizer wasn't trained on? You'll build vocabularies of 100, 500 and 2,000 tokens from _Alice_, then split some sample text with each one.
 
-From the module folder (`day-one/module-01-intro-to-language-models`):
+From the module folder (`day-01/module-01-intro-to-language-models`):
 
 ```bash
 uv run python playground/tokenizer-lab/play.py

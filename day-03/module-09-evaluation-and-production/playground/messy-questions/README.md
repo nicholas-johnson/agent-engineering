@@ -4,7 +4,7 @@
 
 A model plays the busy colleague and rewrites each of the ten claims in the golden set. Give v1 both versions of each request and see whether it finds the right claim and settles it correctly.
 
-From the module folder (`day-three/module-09-evaluation-and-production`):
+From the module folder (`day-03/module-09-evaluation-and-production`):
 
 ```bash
 uv run python playground/messy-questions/play.py

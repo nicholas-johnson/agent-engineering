@@ -2,7 +2,7 @@
 
 A chatbot with memory sends the whole conversation again on every turn. You'll play out ten turns of Alice telling a chatbot about her day, and watch what each turn costs.
 
-From the module folder (`day-one/module-02-building-a-chatbot`):
+From the module folder (`day-01/module-02-building-a-chatbot`):
 
 ```bash
 uv run python playground/cost-of-memory/play.py

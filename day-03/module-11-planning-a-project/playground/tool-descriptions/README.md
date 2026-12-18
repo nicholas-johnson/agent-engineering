@@ -2,7 +2,7 @@
 
 In section 4 we wrote the issue finder's three tools for their other user, the model. Here you'll find out how much that matters. The script gives a model the same three tools twice, once described as in `UX.md` and once described the way a hurried developer might (`search`: "Search."), and asks it twelve questions. It checks which tool the model reaches for. Nothing runs: the tools are only offered.
 
-From the module folder (`day-three/module-11-planning-a-project`):
+From the module folder (`day-03/module-11-planning-a-project`):
 
 ```bash
 uv run python playground/tool-descriptions/play.py
@@ -62,4 +62,4 @@ For discussion. There are no right answers.
 
 ## Further reading
 
-- **Anthropic (2025). *Writing effective tools for agents — with agents.*** https://www.anthropic.com/engineering/writing-tools-for-agents. The section on prompt-engineering tool descriptions is what this script measures.
+- **Anthropic (2025). _Writing effective tools for agents — with agents._** https://www.anthropic.com/engineering/writing-tools-for-agents. The section on prompt-engineering tool descriptions is what this script measures.

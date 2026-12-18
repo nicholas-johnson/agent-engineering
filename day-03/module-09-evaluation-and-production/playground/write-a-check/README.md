@@ -2,7 +2,7 @@
 
 Write a rule to flag a SQL query you’d want to review. Try it on 276 queries written by v1 and v2, then look at the matches. Which ones would you actually block?
 
-From the module folder (`day-three/module-09-evaluation-and-production`):
+From the module folder (`day-03/module-09-evaluation-and-production`):
 
 ```bash
 uv run python playground/write-a-check/play.py

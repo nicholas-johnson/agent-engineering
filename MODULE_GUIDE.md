@@ -1,11 +1,11 @@
 # Module guide
 
-How a module of the Agent Engineering course is put together. **Module 1, `day-one/module-01-intro-to-language-models/`, is the reference example.** When in doubt, look at how it does it.
+How a module of the Agent Engineering course is put together. **Module 1, `day-01/module-01-intro-to-language-models/`, is the reference example.** When in doubt, look at how it does it.
 
 ## Where modules live
 
 ```text
-day-one/
+day-01/
   README.md                          ← table of the day's modules
   module-01-intro-to-language-models/
   module-02-.../

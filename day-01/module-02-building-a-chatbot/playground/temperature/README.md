@@ -2,7 +2,7 @@
 
 The `temperature` setting from Module 1, now on a real model. You'll ask the same question eight times at each temperature from 0 to 2.
 
-From the module folder (`day-one/module-02-building-a-chatbot`):
+From the module folder (`day-01/module-02-building-a-chatbot`):
 
 ```bash
 uv run python playground/temperature/play.py
@@ -33,12 +33,12 @@ Asked for "one animal", the model is so sure about "Otter" that it takes tempera
 
 ## Things to notice
 
-- **Temperature needs reasoning effort `"none"`.** With any other reasoning effort the API says *"Unsupported parameter: 'temperature' is not supported with this model."* The message blames the model, but the cause is the reasoning setting.
+- **Temperature needs reasoning effort `"none"`.** With any other reasoning effort the API says _"Unsupported parameter: 'temperature' is not supported with this model."_ The message blames the model, but the cause is the reasoning setting.
 - **Temperature 0 is not a guarantee.** For a sentence rather than one word, even temperature 0 gives slightly different answers each time. The way models are run on GPUs adds tiny variations.
 
 ## Try this
 
-1. **A longer answer.** Change the prompt to *"Write the opening line of a story about a cat who can disappear."* Can you tell the temperatures apart? (We couldn't, much.)
+1. **A longer answer.** Change the prompt to _"Write the opening line of a story about a cat who can disappear."_ Can you tell the temperatures apart? (We couldn't, much.)
 2. **Top-p.** The API also has `top_p`, which keeps only the most likely tokens that add up to that much probability (Module 1's top-p, built in). Try `temperature=2.0, top_p=1.0`, then `top_p=0.1`.
 3. **More tries.** Set `TRIES = 30` at temperature 2. What is the full list of animals it ever says? Why so few, out of all the animals there are?
 4. **Find a prompt temperature does affect.** What kind of question has many equally good answers? Try a few and see which one makes temperature matter most.
@@ -53,5 +53,5 @@ For discussion. There are no right answers.
 
 ## Further reading
 
-- **Holtzman, A., Buys, J., Du, L., Forbes, M. & Choi, Y. (2020). "The Curious Case of Neural Text Degeneration." *ICLR 2020*.** [arXiv:1904.09751](https://arxiv.org/abs/1904.09751). How temperature and top-p reshape the probabilities. The top-p exercise is this paper's sampling method, on a real model.
+- **Holtzman, A., Buys, J., Du, L., Forbes, M. & Choi, Y. (2020). "The Curious Case of Neural Text Degeneration." _ICLR 2020_.** [arXiv:1904.09751](https://arxiv.org/abs/1904.09751). How temperature and top-p reshape the probabilities. The top-p exercise is this paper's sampling method, on a real model.
 - **OpenAI (2023). "GPT-4 Technical Report."** [arXiv:2303.08774](https://arxiv.org/abs/2303.08774). Figure 8. After training to be an assistant, the model is much more sure of itself than its hit rate justifies. That is why "Otter" survives until the temperature is high.

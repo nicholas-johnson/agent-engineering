@@ -20,6 +20,6 @@ Course materials for _Agent Engineering_, a hands-on Python course on building A
 
 ## Building or changing a module
 
-Follow the module guide. Module 1 (`day-one/module-01-intro-to-language-models/`) is the reference example.
+Follow the module guide. Module 1 (`day-01/module-01-intro-to-language-models/`) is the reference example.
 
 @MODULE_GUIDE.md

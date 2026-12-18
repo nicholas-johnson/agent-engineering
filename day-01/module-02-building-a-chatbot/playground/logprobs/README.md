@@ -2,7 +2,7 @@
 
 A real model's next-token probabilities, the same kind of vector the models in Module 1 produced. For each token it writes, you'll see the ones it nearly wrote instead.
 
-From the module folder (`day-one/module-02-building-a-chatbot`):
+From the module folder (`day-01/module-02-building-a-chatbot`):
 
 ```bash
 uv run python playground/logprobs/play.py

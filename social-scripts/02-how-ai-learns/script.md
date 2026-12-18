@@ -18,7 +18,7 @@ To camera, full-screen:
 
 > "Every AI starts out knowing nothing. Here's one neuron. Should I take an umbrella? It says 0.26. The right answer is 1."
 
-**Screen:** one neuron. Two inputs, *dark clouds* and *rain forecast*, both 1, joined to one output, *umbrella?*. Its two weights start random: −0.35 and −0.70. Data travels along them, and the answer comes out at 0.26.
+**Screen:** one neuron. Two inputs, _dark clouds_ and _rain forecast_, both 1, joined to one output, _umbrella?_. Its two weights start random: −0.35 and −0.70. Data travels along them, and the answer comes out at 0.26.
 
 ### 3. The reveal
 
@@ -34,7 +34,7 @@ To camera, full-screen:
 
 > "Train one on a book, and it learns to predict the next word… or the next part of a word, which we call a token. It gives every possible next word a chance."
 
-**Screen:** a model like Module 1's, after "the queen said to". Its inputs are the last three tokens, *queen*, *said* and *to*. Its outputs start as the five likeliest next words: *the* 16%, *alice* 13%, *"* 8%, *herself* 5%, *this* 3%. On "token", the same bars become tokens, and the words shorten to the pieces a tokeniser might cut them into: *the*, *al*, *"*, *her*, *th*. The tokens are illustrative: see the notes.
+**Screen:** a model like Module 1's, after "the queen said to". Its inputs are the last three tokens, _queen_, _said_ and _to_. Its outputs start as the five likeliest next words: _the_ 16%, _alice_ 13%, _"_ 8%, _herself_ 5%, _this_ 3%. On "token", the same bars become tokens, and the words shorten to the pieces a tokeniser might cut them into: _the_, _al_, _"_, _her_, _th_. The tokens are illustrative: see the notes.
 
 > "This little one has 48 weights to nudge. The big ones have billions. Same trick: be wrong, nudge, repeat."
 
@@ -50,29 +50,29 @@ Full-face again:
 
 The captions are the `<p class="cue">` lines in `index.html`, and the network's changes are in `scene.js`, keyed by the same steps. Words in italics show in yellow.
 
-| Press | Caption: what you say | What else happens |
-|-------|-----------------------|-------------------|
-| — | I'm going to show you how an AI *learns*, in sixty seconds. | You, full-screen |
-| 1 | Every AI starts out knowing nothing. | You shrink into the box. One neuron appears, with random weights −0.35 and −0.70. |
-| 2 | Here's one neuron. Should I take an umbrella? | Both inputs light up at 1, data travels forwards, and the answer counts up to 0.26 |
-| 3 | It says 0.26. The right answer is 1. | "The right answer: 1, take an umbrella" |
-| 4 | So we nudge each weight a little, towards the right answer. | The error travels back in red; the weights change to +0.39 and +0.04 |
-| 5 | Try again: 0.61. | Forwards again: 0.61 |
-| 6 | Nudge, and try again: 0.77. | Back and forwards: weights +0.78 and +0.44, answer 0.77 |
-| 7 | And again: 0.84. That's *learning*. | Weights +1.01 and +0.66, answer 0.84; the heading becomes "Wrong. Nudge. Repeat." |
-| 8 | Real networks have layers of these. | The neuron grows into four layers |
-| 9 | Data flows forwards, and the answer's wrong. | White dots travel forwards, lighting each layer |
-| 10 | The error flows backwards, and every weight gets a nudge. | Red dots travel back, and every weight shifts |
-| 11 | That's *backpropagation*. Then do it again. And again. | Forwards again; the heading becomes "Backpropagation" |
-| 12 | Train one on a book, and it learns to predict the next word… | A model like Module 1's: *queen*, *said*, *to* in, and bars for the next word out: *the*, *alice*, *"*, *herself*, *this* |
-| 13 | …or the next part of a word, which we call a *token*. | The heading becomes "The next token", and the outputs shorten to tokens: *the*, *al*, *"*, *her*, *th* |
-| 14 | It gives every possible next word a chance. | — |
-| 15 | This little one has 48 weights to nudge. | The labels and bars fade, and the camera pulls back three times as the network extends into a vast one around it |
-| 16 | The big ones have *billions*. | It keeps pulling back, to 24 times, over five seconds, until the whole vast network is on screen; the heading becomes "Billions" |
-| 17 | Same trick: be wrong, nudge, repeat. | — |
-| 18 | I'm Nicholas Johnson. I'm a principal dev working with AI. | You, full-screen again |
-| 19 | I'm doing a series on *AI fundamentals*. | — |
-| 20 | Follow if you'd like to know more. | — |
+| Press | Caption: what you say                                        | What else happens                                                                                                                |
+| ----- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| —     | I'm going to show you how an AI _learns_, in sixty seconds.  | You, full-screen                                                                                                                 |
+| 1     | Every AI starts out knowing nothing.                         | You shrink into the box. One neuron appears, with random weights −0.35 and −0.70.                                                |
+| 2     | Here's one neuron. Should I take an umbrella?                | Both inputs light up at 1, data travels forwards, and the answer counts up to 0.26                                               |
+| 3     | It says 0.26. The right answer is 1.                         | "The right answer: 1, take an umbrella"                                                                                          |
+| 4     | So we nudge each weight a little, towards the right answer.  | The error travels back in red; the weights change to +0.39 and +0.04                                                             |
+| 5     | Try again: 0.61.                                             | Forwards again: 0.61                                                                                                             |
+| 6     | Nudge, and try again: 0.77.                                  | Back and forwards: weights +0.78 and +0.44, answer 0.77                                                                          |
+| 7     | And again: 0.84. That's _learning_.                          | Weights +1.01 and +0.66, answer 0.84; the heading becomes "Wrong. Nudge. Repeat."                                                |
+| 8     | Real networks have layers of these.                          | The neuron grows into four layers                                                                                                |
+| 9     | Data flows forwards, and the answer's wrong.                 | White dots travel forwards, lighting each layer                                                                                  |
+| 10    | The error flows backwards, and every weight gets a nudge.    | Red dots travel back, and every weight shifts                                                                                    |
+| 11    | That's _backpropagation_. Then do it again. And again.       | Forwards again; the heading becomes "Backpropagation"                                                                            |
+| 12    | Train one on a book, and it learns to predict the next word… | A model like Module 1's: _queen_, _said_, _to_ in, and bars for the next word out: _the_, _alice_, _"_, _herself_, _this_        |
+| 13    | …or the next part of a word, which we call a _token_.        | The heading becomes "The next token", and the outputs shorten to tokens: _the_, _al_, _"_, _her_, _th_                           |
+| 14    | It gives every possible next word a chance.                  | —                                                                                                                                |
+| 15    | This little one has 48 weights to nudge.                     | The labels and bars fade, and the camera pulls back three times as the network extends into a vast one around it                 |
+| 16    | The big ones have _billions_.                                | It keeps pulling back, to 24 times, over five seconds, until the whole vast network is on screen; the heading becomes "Billions" |
+| 17    | Same trick: be wrong, nudge, repeat.                         | —                                                                                                                                |
+| 18    | I'm Nicholas Johnson. I'm a principal dev working with AI.   | You, full-screen again                                                                                                           |
+| 19    | I'm doing a series on _AI fundamentals_.                     | —                                                                                                                                |
+| 20    | Follow if you'd like to know more.                           | —                                                                                                                                |
 
 Then press R to stop.
 
@@ -88,19 +88,19 @@ For the description under the video, not on it. Repeat the promise, then the cou
 - **The neuron learns from a single example.** Real training uses many different examples. One is enough to show the nudge.
 - **The neuron's starting weights are random,** from seed 7, which was chosen so it starts out clearly wrong. Any seed learns the same way.
 - **The layered network is a diagram.** Its weights and lit neurons are made up, so you can see the shape. They're not from a trained model.
-- **The words are real; the tokens are illustrative.** "The next word" shows Module 1's real output after "the queen said to": *the* 16%, *alice* 13%, *"* 8%, *herself* 5%, *this* 3%. On "token", the same bars are relabelled with made-up word pieces (*al*, *her*, *th*), to show that a token is often part of a word. Module 1's own tokeniser actually keeps these particular words whole, because its 500-token vocabulary happens to include them.
+- **The words are real; the tokens are illustrative.** "The next word" shows Module 1's real output after "the queen said to": _the_ 16%, _alice_ 13%, _"_ 8%, _herself_ 5%, _this_ 3%. On "token", the same bars are relabelled with made-up word pieces (_al_, _her_, _th_), to show that a token is often part of a word. Module 1's own tokeniser actually keeps these particular words whole, because its 500-token vocabulary happens to include them.
 - **Module 1's model is squeezed to fit.** It really has 48 inputs (three tokens of 16 numbers each), 32 hidden neurons and 500 outputs. The diagram shows three tokens, six hidden neurons and five outputs.
 - **The vast network is illustrative.** It's about 93 layers of 261 neurons, each joined to the seven nearest in the next layer, to give a sense of scale. Real large models are far bigger, and connected differently.
 - **If the explanation runs over sixty seconds,** drop "It gives every possible next word a chance." first. It has no change on screen, so nothing else needs to move.
 
 ## Where the material comes from
 
-| On screen | Source |
-|-----------|--------|
-| The neuron's weights and answers: −0.35, −0.70 → 0.26; then 0.61, 0.77, 0.84 | [`neuron.py`](neuron.py), run 13 November 2026: `uv run python social-scripts/02-how-ai-learns/neuron.py` |
-| The context "the queen said to" | Module 1 README, section 5, "The result" (`day-one/module-01-intro-to-language-models/demo/05_neural_model.py`) |
-| The next-word chances: *the* 16%, *alice* 13%, *"* 8%, *herself* 5%, *this* 3% | Module 1 README, section 5, "The result" |
-| The tokens *the*, *al*, *"*, *her*, *th* | Made up: the same bars, relabelled with word pieces. See the notes. |
-| The inputs *queen*, *said*, *to* | The context split with Module 1's tokens (`data/tokens.json`) is *the*, *queen*, *said*, *to*; the model reads the last three |
-| 48 weights to nudge | The network on screen: 3 inputs × 6 hidden + 6 hidden × 5 outputs = 48 connections |
-| The big ones have billions | Module 1 README, section 5, "From here to a real language model": "billions to trillions" |
+| On screen                                                                      | Source                                                                                                                        |
+| ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| The neuron's weights and answers: −0.35, −0.70 → 0.26; then 0.61, 0.77, 0.84   | [`neuron.py`](neuron.py), run 13 November 2026: `uv run python social-scripts/02-how-ai-learns/neuron.py`                     |
+| The context "the queen said to"                                                | Module 1 README, section 5, "The result" (`day-01/module-01-intro-to-language-models/demo/05_neural_model.py`)                |
+| The next-word chances: _the_ 16%, _alice_ 13%, _"_ 8%, _herself_ 5%, _this_ 3% | Module 1 README, section 5, "The result"                                                                                      |
+| The tokens _the_, _al_, _"_, _her_, _th_                                       | Made up: the same bars, relabelled with word pieces. See the notes.                                                           |
+| The inputs _queen_, _said_, _to_                                               | The context split with Module 1's tokens (`data/tokens.json`) is _the_, _queen_, _said_, _to_; the model reads the last three |
+| 48 weights to nudge                                                            | The network on screen: 3 inputs × 6 hidden + 6 hidden × 5 outputs = 48 connections                                            |
+| The big ones have billions                                                     | Module 1 README, section 5, "From here to a real language model": "billions to trillions"                                     |

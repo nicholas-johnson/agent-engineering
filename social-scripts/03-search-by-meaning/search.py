@@ -21,7 +21,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 HERE = Path(__file__).parent
-BOOK = HERE / "../../day-one/module-01-intro-to-language-models/data/alice.txt"
+BOOK = HERE / "../../day-01/module-01-intro-to-language-models/data/alice.txt"
 PASSAGE_WORDS = 120  # paragraphs are joined until a passage has at least this many words
 MODEL = "text-embedding-3-small"
 QUESTIONS = {"angry": ("the angry queen", "angry"), "pipe": ("the creature with a pipe", "pipe")}

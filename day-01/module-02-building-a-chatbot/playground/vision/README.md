@@ -2,7 +2,7 @@
 
 Point a model at a folder of pictures and ask it about each one. You'll read the descriptions, then add pictures of your own.
 
-From the module folder (`day-one/module-02-building-a-chatbot`):
+From the module folder (`day-01/module-02-building-a-chatbot`):
 
 ```bash
 uv run python playground/vision/play.py
@@ -19,7 +19,7 @@ Needs `OPENAI_API_KEY` in `.env`.
 
 ---
 
-It describes every image in `playground/vision/images/` (PNG, JPEG, WebP or GIF) and writes the descriptions to `playground/vision/output/descriptions.txt`. The folder starts with four of John Tenniel's illustrations from *Alice* ([Project Gutenberg #114](https://www.gutenberg.org/ebooks/114), public domain). Add your own.
+It describes every image in `playground/vision/images/` (PNG, JPEG, WebP or GIF) and writes the descriptions to `playground/vision/output/descriptions.txt`. The folder starts with four of John Tenniel's illustrations from _Alice_ ([Project Gutenberg #114](https://www.gutenberg.org/ebooks/114), public domain). Add your own.
 
 ```text
 === caterpillar.png ===
@@ -38,7 +38,7 @@ Open `playground/vision/images/cat-fading.png`. It is the Cheshire Cat disappear
 1. **Your own pictures.** Try a photo of your desk, a chart, a whiteboard, a page of handwriting, or a screenshot of an error message. Change `QUESTION` to suit.
 2. **Ask it to read.** Give it a photo of a receipt or a sign. Can it read the text? Can it add up the receipt?
 3. **Debug from a screenshot.** Take a screenshot of some code with a bug in it, and ask what's wrong.
-4. **Give it a hint.** Change `QUESTION` to tell it the pictures are from *Alice in Wonderland*. Does it get `cat-fading.png` right now?
+4. **Give it a hint.** Change `QUESTION` to tell it the pictures are from _Alice in Wonderland_. Does it get `cat-fading.png` right now?
 5. **Detail.** Each image part can take `"detail": "low"` or `"detail": "high"`. Try both on a picture with small text. How do the answers, and the input tokens, change?
 6. **Compare two pictures.** Send two images in the same message and ask what's different between them.
 
@@ -52,5 +52,5 @@ For discussion. There are no right answers.
 
 ## Further reading
 
-- **Dosovitskiy, A. et al. (2021). "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale." *ICLR 2021*.** [arXiv:2010.11929](https://arxiv.org/abs/2010.11929). Figure 1. Cut a picture into small patches, turn each patch into a vector, and feed them in as if they were words. That is how a model sees `caterpillar.png`.
-- **Alayrac, J.-B. et al. (2022). "Flamingo: a Visual Language Model for Few-Shot Learning." *NeurIPS 2022*.** [arXiv:2204.14198](https://arxiv.org/abs/2204.14198). How an image model is plugged into a language model, so a picture and a question can go in the same message.
+- **Dosovitskiy, A. et al. (2021). "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale." _ICLR 2021_.** [arXiv:2010.11929](https://arxiv.org/abs/2010.11929). Figure 1. Cut a picture into small patches, turn each patch into a vector, and feed them in as if they were words. That is how a model sees `caterpillar.png`.
+- **Alayrac, J.-B. et al. (2022). "Flamingo: a Visual Language Model for Few-Shot Learning." _NeurIPS 2022_.** [arXiv:2204.14198](https://arxiv.org/abs/2204.14198). How an image model is plugged into a language model, so a picture and a question can go in the same message.

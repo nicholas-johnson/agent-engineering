@@ -2,19 +2,19 @@
 
 Choose a job and take it from a customer's request to a working result with **Claude Code**. Start with **Night trunks** if you have twenty minutes. For a longer session, try one job from each group. None needs the demos or a payroll file.
 
-| Job | Exercise | What you'll show | Needs |
-|-----|----------|------------------|-------|
-| Upgrade | [Night trunks](late-runs/) | The same delivery board without jQuery | Browser |
-| Upgrade | [Reorder](reorder/) | A replacement morning order and a separate buying decision | Runtime of your choice; IIS optional |
-| Upgrade | [Shelf life](shelf-life/) | A stock report you can reproduce on another day | Runtime of your choice; legacy PHP optional |
-| Extend | [Dispatch board](dispatch-board/) | A working loading door that can put a bay on hold | Node.js 22.12+, npm, desktop |
-| Extend | [Visitor book](visitor-book/) | A new endpoint on a running reception API | Node.js 22.12+ |
-| Build | [Bench list](bench-list/) | A packing window tested on two orders | UI toolkit of your choice |
-| Build | [Mileage log](mileage-log/) | A command-line audit that a nightly job can use | Runtime of your choice; Node.js for the checker |
+| Job     | Exercise                          | What you'll show                                           | Needs                                           |
+| ------- | --------------------------------- | ---------------------------------------------------------- | ----------------------------------------------- |
+| Upgrade | [Night trunks](late-runs/)        | The same delivery board without jQuery                     | Browser                                         |
+| Upgrade | [Reorder](reorder/)               | A replacement morning order and a separate buying decision | Runtime of your choice; IIS optional            |
+| Upgrade | [Shelf life](shelf-life/)         | A stock report you can reproduce on another day            | Runtime of your choice; legacy PHP optional     |
+| Extend  | [Dispatch board](dispatch-board/) | A working loading door that can put a bay on hold          | Node.js 22.12+, npm, desktop                    |
+| Extend  | [Visitor book](visitor-book/)     | A new endpoint on a running reception API                  | Node.js 22.12+                                  |
+| Build   | [Bench list](bench-list/)         | A packing window tested on two orders                      | UI toolkit of your choice                       |
+| Build   | [Mileage log](mileage-log/)       | A command-line audit that a nightly job can use            | Runtime of your choice; Node.js for the checker |
 
 ## Start with a clean project
 
-From `day-three/module-10-architecture`, run the setup for your exercise. For example:
+From `day-03/module-10-architecture`, run the setup for your exercise. For example:
 
 ```sh
 node playground/start.mjs late-runs
